@@ -199,7 +199,8 @@ h1 span { color: var(--accent); }
   margin-bottom: 3px;
 }
 .chip[data-k="tax"] small::before,
-.chip[data-k="dcf"] small::before {
+.chip[data-k="dcf"] small::before,
+.chip[data-k="jobtruth"] small::before {
   content: "";
   display: inline-block;
   width: 5px;
@@ -239,17 +240,18 @@ h1 span { color: var(--accent); }
   text-wrap: balance;
 }
 
-.stage { position: relative; height: 480px; margin: 0; }
+.stage { position: relative; height: 500px; margin: 0; }
 /* About me is the centerpiece in the center of the stage, larger than the rest */
 .n1 { --x: 50%; --y: 48%; --fs: 30px; }
-.n2 { --x: 23%; --y: 18%; --fs: 25px; }
+.n2 { --x: 24%; --y: 18%; --fs: 25px; }
 .n3 { --x: 50%; --y: 16%; --fs: 25px; }
-.n4 { --x: 77%; --y: 18%; --fs: 25px; }
-.n5 { --x: 18%; --y: 48%; --fs: 25px; }
-.n6 { --x: 82%; --y: 48%; --fs: 25px; }
-.n7 { --x: 23%; --y: 78%; --fs: 25px; }
-.n8 { --x: 50%; --y: 80%; --fs: 25px; }
-.n9 { --x: 77%; --y: 78%; --fs: 25px; }
+.n4 { --x: 76%; --y: 18%; --fs: 25px; }
+.n5 { --x: 17%; --y: 47%; --fs: 25px; }
+.n6 { --x: 83%; --y: 47%; --fs: 25px; }
+.n7 { --x: 21%; --y: 74%; --fs: 25px; }
+.n8 { --x: 79%; --y: 74%; --fs: 25px; }
+.n9 { --x: 37%; --y: 84%; --fs: 25px; }
+.n10 { --x: 63%; --y: 84%; --fs: 25px; }
 
 .stagefoot {
   display: flex;
@@ -367,6 +369,10 @@ h1 span { color: var(--accent); }
   transform: translate3d(100vw, 80vh, 0) rotate(22deg) !important;
   transition: transform 1.62s cubic-bezier(0.2, 0.9, 0.3, 1) 140ms, opacity 1.15s ease 140ms !important;
 }
+.wrap.flowing-out .node.n10 {
+  transform: translate3d(-60vw, 85vh, 0) rotate(-18deg) !important;
+  transition: transform 1.64s cubic-bezier(0.2, 0.9, 0.3, 1) 130ms, opacity 1.12s ease 130ms !important;
+}
 .wrap.flowing-out .node.is-expanding {
   z-index: 100 !important;
   opacity: 1 !important;
@@ -418,6 +424,9 @@ h1 span { color: var(--accent); }
 }
 .wrap.flowing-in .node.n9 {
   transition: transform 1.45s cubic-bezier(0.2, 0.9, 0.3, 1) 130ms, opacity 1.05s ease 130ms !important;
+}
+.wrap.flowing-in .node.n10 {
+  transition: transform 1.42s cubic-bezier(0.2, 0.9, 0.3, 1) 125ms, opacity 1.05s ease 125ms !important;
 }
 
 /* Detail page - full ledger page format aligned to 40px lines */
@@ -742,7 +751,7 @@ h1 span { color: var(--accent); }
 
   /* Stage: constellation height that fits naturally in phone viewport */
   .stage {
-    height: 480px;
+    height: 520px;
     margin: 0;
   }
   .node { max-width: 46%; }
@@ -784,23 +793,26 @@ h1 span { color: var(--accent); }
 
   /* 2D Balanced Constellation on mobile */
   /* Centerpiece */
-  .n1 { --x: 50%; --y: 50%; --fs: 16px; }
+  .n1 { --x: 50%; --y: 52%; --fs: 16px; }
 
   /* Top tier */
-  .n2 { --x: 27%; --y: 12%; --fs: 13px; }
-  .n3 { --x: 73%; --y: 14%; --fs: 13px; }
+  .n3 { --x: 50%; --y: 10%; --fs: 13px; }
 
-  /* Mid-upper flank */
-  .n4 { --x: 20%; --y: 31%; --fs: 13px; }
-  .n5 { --x: 80%; --y: 30%; --fs: 13px; }
+  /* Tier 1 */
+  .n2 { --x: 24%; --y: 22%; --fs: 13px; }
+  .n4 { --x: 76%; --y: 22%; --fs: 13px; }
 
-  /* Mid-lower flank */
-  .n6 { --x: 22%; --y: 69%; --fs: 13px; }
-  .n7 { --x: 78%; --y: 70%; --fs: 13px; }
+  /* Tier 2 */
+  .n5 { --x: 20%; --y: 38%; --fs: 13px; }
+  .n6 { --x: 80%; --y: 38%; --fs: 13px; }
 
-  /* Bottom tier */
-  .n8 { --x: 27%; --y: 88%; --fs: 13px; }
-  .n9 { --x: 73%; --y: 89%; --fs: 13px; }
+  /* Tier 3 */
+  .n7 { --x: 20%; --y: 69%; --fs: 13px; }
+  .n8 { --x: 80%; --y: 69%; --fs: 13px; }
+
+  /* Tier 4 */
+  .n9 { --x: 25%; --y: 88%; --fs: 13px; }
+  .n10 { --x: 75%; --y: 88%; --fs: 13px; }
 
   .stagefoot {
     height: 40px;
@@ -956,14 +968,15 @@ h1 span { color: var(--accent); }
 
     <main class="stage" id="stage" aria-label="Portfolio headings">
       <div class="node n1"><button class="chip" data-k="about"><small>Start here</small><b>About me</b></button></div>
-      <div class="node n2"><button class="chip" data-k="dcf"><small>Shipped · v1.0</small><b>FFC valuation model</b></button></div>
-      <div class="node n3"><button class="chip" data-k="tax"><small>Shipped · v1.3</small><b>Tax-slab calculator</b></button></div>
-      <div class="node n4"><button class="chip" data-k="work"><small>Experience</small><b>Payactiv</b></button></div>
-      <div class="node n5"><button class="chip" data-k="tedx"><small>Results · Closed</small><b>TEDx</b></button></div>
-      <div class="node n6"><button class="chip" data-k="nimun"><small>Results · Leadership</small><b>NIMUN</b></button></div>
-      <div class="node n7"><button class="chip" data-k="sciencebee"><small>Results · Corporate</small><b>Science Bee</b></button></div>
-      <div class="node n8"><button class="chip" data-k="volunteer"><small>Volunteer</small><b>Haami Campaign</b></button></div>
-      <div class="node n9"><button class="chip" data-k="tools"><small>Toolkit</small><b>What I work with</b></button></div>
+      <div class="node n2"><button class="chip" data-k="jobtruth"><small>Shipped · Live</small><b>JobTruth</b></button></div>
+      <div class="node n3"><button class="chip" data-k="dcf"><small>Shipped · v1.0</small><b>FFC valuation model</b></button></div>
+      <div class="node n4"><button class="chip" data-k="tax"><small>Shipped · v1.3</small><b>Tax-slab calculator</b></button></div>
+      <div class="node n5"><button class="chip" data-k="work"><small>Experience</small><b>Payactiv</b></button></div>
+      <div class="node n6"><button class="chip" data-k="tedx"><small>Results · Closed</small><b>TEDx</b></button></div>
+      <div class="node n7"><button class="chip" data-k="nimun"><small>Results · Leadership</small><b>NIMUN</b></button></div>
+      <div class="node n8"><button class="chip" data-k="sciencebee"><small>Results · Corporate</small><b>Science Bee</b></button></div>
+      <div class="node n9"><button class="chip" data-k="volunteer"><small>Volunteer</small><b>Haami Campaign</b></button></div>
+      <div class="node n10"><button class="chip" data-k="tools"><small>Toolkit</small><b>What I work with</b></button></div>
     </main>
     <div class="stagefoot">
       <button type="button" id="motion" class="motion" aria-pressed="true">Pause swimming</button>
@@ -1026,6 +1039,23 @@ h1 span { color: var(--accent); }
         ["Looking for", "Financial analyst, business analyst, and data analyst roles (remote or on-site)."]
       ],
       links: [["GitHub", "https://github.com/aliiarrshad"], ["LinkedIn", "https://www.linkedin.com/in/aliiarshad"], ["Email", "mailto:ali015421@gmail.com"]]
+    },
+    jobtruth: {
+      status: "Shipped · Live",
+      title: "JobTruth",
+      lede: "An open-source recruitment fraud investigator and scam detection engine with live web app, DNS/RDAP verifiers, and Chrome extension.",
+      rows: [
+        ["Live Website", "Deployed on Vercel at job-tru.vercel.app with link-first investigation and manual paste inspection."],
+        ["Core purpose", "Detects upfront fee traps, fake check equipment scams, crypto/gift card demands, Telegram/WhatsApp interview redirects, pre-interview banking requests, and disposable domain spoofing."],
+        ["Explainable AI", "Replaces opaque single-score classifiers with evidence-based breakdowns: verified facts, exact quoted suspicious text, unverified claims, and corroboration guardrails."],
+        ["Architecture", "FastAPI backend, deterministic rule detectors, asynchronous DNS (MX/SPF) lookups, RDAP domain-age queries with SQLite caching, and SSRF guardrails."],
+        ["Browser extension", "Manifest V3 extension for Chrome, Edge, and Brave to inspect job postings directly on LinkedIn, Indeed, and company career boards with one click."],
+        ["Testing & security", "46 automated tests with 88% test coverage, Bandit security scan passing with 0 vulnerabilities, and strict robots.txt compliance."]
+      ],
+      links: [
+        ["Live Website", "https://job-tru.vercel.app"],
+        ["Repository", "https://github.com/aliiarrshad/job-truth"]
+      ]
     },
     dcf: {
       status: "Shipped · v1.0",
@@ -1118,10 +1148,10 @@ h1 span { color: var(--accent); }
       title: "What I work with",
       lede: "Each one is listed by how far along I actually am with it.",
       rows: [
-        ["Python", "Working. Variables, control flow, loops, functions. Used in DCF valuation and tax-slab calculator."],
-        ["Git and GitHub", "Working. Feature branches, tagged releases, unit tests."],
+        ["Python", "Working. Variables, control flow, loops, functions, FastAPI. Used in DCF valuation, tax-slab calculator, and JobTruth."],
+        ["Git and GitHub", "Working. Feature branches, tagged releases, unit tests, CI workflows."],
         ["Accounting", "Rebuilding from first principles. Debit and credit derived from the accounting equation."],
-        ["SQL", "Learning. SQLite with a finance-themed database of accounts and transactions."],
+        ["SQL", "Working. SQLite caching, parameterized queries, and financial transaction schemas."],
         ["Excel", "Working. Dynamic financial modeling via openpyxl, native formulas, lookups, 2-way sensitivity tables."],
         ["Next", "pandas, financial econometrics, Power BI, and automated statement analysis."]
       ]
@@ -1147,14 +1177,15 @@ h1 span { color: var(--accent); }
 
   var entryNumbers = {
     about: "Ledger · Entry 01",
-    dcf: "Ledger · Entry 02",
-    tax: "Ledger · Entry 03",
-    work: "Ledger · Entry 04",
-    tedx: "Ledger · Entry 05",
-    nimun: "Ledger · Entry 06",
-    sciencebee: "Ledger · Entry 07",
-    volunteer: "Ledger · Entry 08",
-    tools: "Ledger · Entry 09"
+    jobtruth: "Ledger · Entry 02",
+    dcf: "Ledger · Entry 03",
+    tax: "Ledger · Entry 04",
+    work: "Ledger · Entry 05",
+    tedx: "Ledger · Entry 06",
+    nimun: "Ledger · Entry 07",
+    sciencebee: "Ledger · Entry 08",
+    volunteer: "Ledger · Entry 09",
+    tools: "Ledger · Entry 10"
   };
 
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
