@@ -1306,8 +1306,8 @@ window.addEventListener("DOMContentLoaded", function () {
         return { read: a, write: b, swap: function () { var t = this.read; this.read = this.write; this.write = t; } };
       }
 
-      var SIM = isTouch ? 64 : 112;
-      var DYE = isTouch ? 128 : 224;
+      var SIM = isTouch ? 72 : 112;
+      var DYE = isTouch ? 160 : 224;
       var velocity = createDouble(SIM, SIM, filterMode);
       var pressure = createDouble(SIM, SIM, gl.NEAREST);
       var dye = createDouble(DYE, DYE, filterMode);
@@ -1353,16 +1353,18 @@ window.addEventListener("DOMContentLoaded", function () {
       heroEl.addEventListener("touchend", function () { prevM = null; }, { passive: true });
 
       function splat(x, y, dx, dy) {
+        var radiusScale = aspect < 1 ? Math.max(0.26, aspect * aspect * 1.45) : 1;
+        var force = aspect < 1 ? 2600 : 4200;
         bindPos(splatP);
         gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, velocity.read.tex);
         gl.uniform1i(splatP.u.uTarget, 0); gl.uniform1f(splatP.u.uAspect, aspect);
-        gl.uniform2f(splatP.u.uPoint, x, y); gl.uniform3f(splatP.u.uColor, dx * 4200, dy * 4200, 0);
-        gl.uniform1f(splatP.u.uRadius, isTouch ? 0.0036 : 0.002);
+        gl.uniform2f(splatP.u.uPoint, x, y); gl.uniform3f(splatP.u.uColor, dx * force, dy * force, 0);
+        gl.uniform1f(splatP.u.uRadius, 0.002 * radiusScale);
         blit(velocity.write); velocity.swap();
 
         gl.bindTexture(gl.TEXTURE_2D, dye.read.tex);
         gl.uniform3f(splatP.u.uColor, 0.95, 0.95, 0.95);
-        gl.uniform1f(splatP.u.uRadius, isTouch ? 0.0046 : 0.0026);
+        gl.uniform1f(splatP.u.uRadius, 0.0026 * radiusScale);
         blit(dye.write); dye.swap();
       }
 
