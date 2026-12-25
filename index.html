@@ -802,15 +802,6 @@ img { display: block; max-width: 100%; }
 </style>
 </head>
 <body>
-<!-- SVG Metaball Filter for Liquid Paint Hero Mask -->
-<svg style="position:absolute;width:0;height:0;pointer-events:none" aria-hidden="true">
-  <defs>
-    <filter id="liquid-paint">
-      <feGaussianBlur in="SourceGraphic" stdDeviation="14" result="blur"/>
-      <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 26 -10" result="liquid"/>
-    </filter>
-  </defs>
-</svg>
 
 <!-- Preloader -->
 <div class="loader" id="loader" aria-hidden="true">
@@ -1400,7 +1391,10 @@ window.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  /* ---------- 2. MONOCHROME NOTH.IN HERO CURSOR-PAINT REVEAL (ZERO GREEN CUBES) ---------- */
+  /* ---------- 2. REAL WEBGL NAVIER-STOKES FLUID LIQUID-PAINT HERO REVEAL ----------
+     Exact noth.in fluid mask physics: GPU velocity/divergence/pressure/advection
+     + razor-sharp smoothstep(0.50, 0.515, dye * 3.9) liquid-paint edge reveal!
+  ------------------------------------------------------------------------------- */
   var revealCanvas = document.getElementById("hero-reveal-canvas");
   var heroEl = document.getElementById("top");
   var heroVisible = true;
@@ -1411,142 +1405,264 @@ window.addEventListener("DOMContentLoaded", function () {
   }
 
   if (revealCanvas && heroEl) {
-    var ctx = revealCanvas.getContext("2d");
-    var maskCanvas = document.createElement("canvas");
-    var mctx = maskCanvas.getContext("2d");
-    var bgCanvas = document.createElement("canvas");
-    var bctx = bgCanvas.getContext("2d");
-    var rw = 0, rh = 0, dpr = Math.min(window.devicePixelRatio || 1, 1.4);
-    var drops = [];
-    var lastPt = null;
+    (function initWebGLFluidReveal() {
+      var gl = revealCanvas.getContext("webgl2", { alpha: true, antialias: false, premultipliedAlpha: false, depth: false, stencil: false });
+      var isWebGL2 = !!gl;
+      if (!gl) gl = revealCanvas.getContext("webgl", { alpha: true, antialias: false, premultipliedAlpha: false, depth: false, stencil: false });
+      if (!gl) return;
 
-    function resizeHero() {
-      var r = heroEl.getBoundingClientRect();
-      rw = Math.max(1, r.width); rh = Math.max(1, r.height);
-      [revealCanvas, maskCanvas, bgCanvas].forEach(function (c) { c.width = rw * dpr; c.height = rh * dpr; });
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    resizeHero();
-    window.addEventListener("resize", resizeHero);
+      var extHalfFloat = isWebGL2 ? gl.getExtension("EXT_color_buffer_float") : gl.getExtension("OES_texture_half_float");
+      var extLinear = isWebGL2 ? gl.getExtension("OES_texture_float_linear") : gl.getExtension("OES_texture_half_float_linear");
+      var texType = isWebGL2 ? (extHalfFloat ? gl.HALF_FLOAT : gl.UNSIGNED_BYTE) : (extHalfFloat ? extHalfFloat.HALF_FLOAT_OES : gl.UNSIGNED_BYTE);
+      var internalFmt = isWebGL2 ? (extHalfFloat ? gl.RGBA16F : gl.RGBA8) : gl.RGBA;
+      var filterMode = extLinear || isWebGL2 ? gl.LINEAR : gl.NEAREST;
 
-    function addPaint(x, y) {
-      var baseR = isTouch ? 42 : 62;
-      if (!lastPt) {
-        lastPt = { x: x, y: y };
-        drops.push({ x: x, y: y, vx: 0, vy: 0, r: baseR, life: 1.0 });
-        return;
+      var baseVert = "attribute vec2 aPos; varying vec2 vUv; void main(){ vUv = aPos * 0.5 + 0.5; gl_Position = vec4(aPos, 0.0, 1.0); }";
+
+      var splatFrag = [
+        "precision highp float; varying vec2 vUv; uniform sampler2D uTarget; uniform float uAspect; uniform vec2 uPoint; uniform vec3 uColor; uniform float uRadius;",
+        "void main(){ vec2 p = vUv - uPoint; p.x *= uAspect; vec3 splat = exp(-dot(p, p) / uRadius) * uColor; vec3 base = texture2D(uTarget, vUv).xyz; gl_FragColor = vec4(base + splat, 1.0); }"
+      ].join("\n");
+
+      var advectFrag = [
+        "precision highp float; varying vec2 vUv; uniform sampler2D uVelocity; uniform sampler2D uSource; uniform vec2 uTexelSize; uniform float uDt; uniform float uDissipation;",
+        "void main(){ vec2 coord = vUv - uDt * texture2D(uVelocity, vUv).xy * uTexelSize; gl_FragColor = uDissipation * texture2D(uSource, coord); }"
+      ].join("\n");
+
+      var divFrag = [
+        "precision highp float; varying vec2 vUv; uniform sampler2D uVelocity; uniform vec2 uTexelSize;",
+        "void main(){ float L = texture2D(uVelocity, vUv - vec2(uTexelSize.x, 0.0)).x; float R = texture2D(uVelocity, vUv + vec2(uTexelSize.x, 0.0)).x; float T = texture2D(uVelocity, vUv + vec2(0.0, uTexelSize.y)).y; float B = texture2D(uVelocity, vUv - vec2(0.0, uTexelSize.y)).y; float div = 0.5 * (R - L + T - B); gl_FragColor = vec4(div, 0.0, 0.0, 1.0); }"
+      ].join("\n");
+
+      var pressFrag = [
+        "precision highp float; varying vec2 vUv; uniform sampler2D uPressure; uniform sampler2D uDivergence; uniform vec2 uTexelSize;",
+        "void main(){ float L = texture2D(uPressure, vUv - vec2(uTexelSize.x, 0.0)).x; float R = texture2D(uPressure, vUv + vec2(uTexelSize.x, 0.0)).x; float T = texture2D(uPressure, vUv + vec2(0.0, uTexelSize.y)).x; float B = texture2D(uPressure, vUv - vec2(0.0, uTexelSize.y)).x; float div = texture2D(uDivergence, vUv).x; float p = (L + R + B + T - div) * 0.25; gl_FragColor = vec4(p, 0.0, 0.0, 1.0); }"
+      ].join("\n");
+
+      var gradFrag = [
+        "precision highp float; varying vec2 vUv; uniform sampler2D uPressure; uniform sampler2D uVelocity; uniform vec2 uTexelSize;",
+        "void main(){ float L = texture2D(uPressure, vUv - vec2(uTexelSize.x, 0.0)).x; float R = texture2D(uPressure, vUv + vec2(uTexelSize.x, 0.0)).x; float T = texture2D(uPressure, vUv + vec2(0.0, uTexelSize.y)).x; float B = texture2D(uPressure, vUv - vec2(0.0, uTexelSize.y)).x; vec2 vel = texture2D(uVelocity, vUv).xy - vec2(R - L, T - B); gl_FragColor = vec4(vel, 0.0, 1.0); }"
+      ].join("\n");
+
+      // Exact noth.in smoothstep reveal + silky monochrome dark world inside the liquid paint
+      var displayFrag = [
+        "precision highp float; varying vec2 vUv; uniform sampler2D uDye; uniform float uTime; uniform float uAspect;",
+        "void main(){",
+        "  float dye = texture2D(uDye, vUv).r;",
+        "  float raw = dye * 3.9;",
+        "  float mask = smoothstep(0.46, 0.485, raw);",
+        "  if (mask < 0.005) discard;",
+        "  vec2 uv = vUv;",
+        "  vec2 c = vec2(0.5 + 0.14 * cos(uTime * 0.45), 0.5 + 0.12 * sin(uTime * 0.6));",
+        "  float d = length((uv - c) * vec2(uAspect, 1.0));",
+        "  float sheen = exp(-d * 2.1) * 0.24;",
+        "  float wave = sin(uv.x * 10.0 + uTime * 1.1 + sin(uv.y * 6.0 - uTime * 0.7)) * 0.5 + 0.5;",
+        "  float ribbon = smoothstep(0.94, 0.995, wave) * 0.18;",
+        "  float edge = smoothstep(0.46, 0.50, raw) - smoothstep(0.50, 0.58, raw);",
+        "  vec3 col = vec3(0.03 + sheen + ribbon + edge * 0.14);",
+        "  gl_FragColor = vec4(col, mask);",
+        "}"
+      ].join("\n");
+
+      function compile(type, src) {
+        var sh = gl.createShader(type);
+        gl.shaderSource(sh, src);
+        gl.compileShader(sh);
+        return sh;
       }
-      var dx = x - lastPt.x, dy = y - lastPt.y;
-      var dist = Math.hypot(dx, dy);
-      if (dist < 3) return;
-      var steps = Math.min(8, Math.max(1, Math.floor(dist / 16)));
-      var vx = Math.max(-18, Math.min(18, dx * 0.14));
-      var vy = Math.max(-18, Math.min(18, dy * 0.14));
-      for (var s = 1; s <= steps; s++) {
-        var frac = s / steps;
-        drops.push({
-          x: lastPt.x + dx * frac,
-          y: lastPt.y + dy * frac,
-          vx: vx * (0.6 + Math.random() * 0.5),
-          vy: vy * (0.6 + Math.random() * 0.5),
-          r: baseR * (0.78 + Math.random() * 0.36),
-          life: 1.0
-        });
-      }
-      if (drops.length > 75) drops.splice(0, drops.length - 75);
-      lastPt = { x: x, y: y };
-    }
-
-    heroEl.addEventListener("mouseenter", function () { lastPt = null; });
-    heroEl.addEventListener("mouseleave", function () { lastPt = null; });
-    heroEl.addEventListener("mousemove", function (e) {
-      var r = heroEl.getBoundingClientRect();
-      addPaint(e.clientX - r.left, e.clientY - r.top);
-    }, { passive: true });
-    heroEl.addEventListener("touchstart", function (e) {
-      if (!e.touches.length) return;
-      lastPt = null;
-      var r = heroEl.getBoundingClientRect();
-      addPaint(e.touches[0].clientX - r.left, e.touches[0].clientY - r.top);
-    }, { passive: true });
-    heroEl.addEventListener("touchmove", function (e) {
-      if (!e.touches.length) return;
-      var r = heroEl.getBoundingClientRect();
-      addPaint(e.touches[0].clientX - r.left, e.touches[0].clientY - r.top);
-    }, { passive: true });
-    heroEl.addEventListener("touchend", function () { lastPt = null; }, { passive: true });
-
-    var hTime = 0, lastHTs = performance.now();
-    function renderHero(ts) {
-      var dt = Math.min(0.05, (ts - lastHTs) / 1000);
-      lastHTs = ts;
-      if (heroVisible) {
-        if (drops.length === 0) {
-          ctx.clearRect(0, 0, rw, rh);
-        } else {
-          hTime += dt;
-
-          // Monochrome dark silk world revealed ONLY under liquid paint
-          bctx.fillStyle = "#060606";
-          bctx.fillRect(0, 0, rw, rh);
-          var grad = bctx.createRadialGradient(
-            rw * (0.5 + 0.14 * Math.cos(hTime * 0.45)),
-            rh * (0.5 + 0.12 * Math.sin(hTime * 0.6)),
-            10, rw * 0.5, rh * 0.5, Math.max(rw, rh) * 0.65
-          );
-          grad.addColorStop(0, "rgba(255,255,255,0.22)");
-          grad.addColorStop(0.45, "rgba(180,180,180,0.08)");
-          grad.addColorStop(1, "rgba(0,0,0,0)");
-          bctx.fillStyle = grad;
-          bctx.fillRect(0, 0, rw, rh);
-
-          for (var l = 0; l < 7; l++) {
-            bctx.beginPath();
-            for (var wx = 0; wx <= rw; wx += 24) {
-              var wy = rh * (0.28 + l * 0.08) + Math.sin(wx * 0.005 + hTime * 1.1 + l * 0.7) * 55 + Math.cos(wx * 0.009 - hTime * 0.8) * 20;
-              if (wx === 0) bctx.moveTo(wx, wy); else bctx.lineTo(wx, wy);
-            }
-            bctx.strokeStyle = "rgba(255,255,255," + (0.09 + l * 0.025).toFixed(3) + ")";
-            bctx.lineWidth = 1.25;
-            bctx.stroke();
-          }
-
-          // Viscous liquid paint metaball mask via SVG gooey threshold filter
-          mctx.clearRect(0, 0, rw, rh);
-          mctx.save();
-          mctx.filter = "url(#liquid-paint)";
-          mctx.fillStyle = "#000000";
-          for (var i = drops.length - 1; i >= 0; i--) {
-            var p = drops[i];
-            p.life -= dt * 0.52;
-            if (p.life <= 0) { drops.splice(i, 1); continue; }
-            // Thick viscous drag + subtle downward paint settle
-            p.vx *= 0.91;
-            p.vy = p.vy * 0.91 + 0.08;
-            p.x += p.vx;
-            p.y += p.vy;
-            var rad = p.r * Math.pow(p.life, 0.55);
-            if (rad > 1) {
-              mctx.beginPath();
-              mctx.arc(p.x, p.y, rad, 0, Math.PI * 2);
-              mctx.fill();
-            }
-          }
-          mctx.restore();
-
-          ctx.clearRect(0, 0, rw, rh);
-          ctx.globalCompositeOperation = "source-over";
-          ctx.drawImage(maskCanvas, 0, 0, rw, rh);
-          ctx.globalCompositeOperation = "source-in";
-          ctx.drawImage(bgCanvas, 0, 0, rw, rh);
-          ctx.globalCompositeOperation = "source-over";
+      function makeProg(fragSrc) {
+        var p = gl.createProgram();
+        gl.attachShader(p, compile(gl.VERTEX_SHADER, baseVert));
+        gl.attachShader(p, compile(gl.FRAGMENT_SHADER, fragSrc));
+        gl.linkProgram(p);
+        var u = {};
+        var cnt = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+        for (var i = 0; i < cnt; i++) {
+          var info = gl.getActiveUniform(p, i);
+          u[info.name] = gl.getUniformLocation(p, info.name);
         }
+        return { p: p, u: u };
       }
-      requestAnimationFrame(renderHero);
-    }
-    requestAnimationFrame(renderHero);
+
+      var splatP = makeProg(splatFrag);
+      var advectP = makeProg(advectFrag);
+      var divP = makeProg(divFrag);
+      var pressP = makeProg(pressFrag);
+      var gradP = makeProg(gradFrag);
+      var dispP = makeProg(displayFrag);
+
+      var buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+
+      function blit(target) {
+        gl.bindFramebuffer(gl.FRAMEBUFFER, target ? target.fbo : null);
+        gl.viewport(0, 0, target ? target.w : revealCanvas.width, target ? target.h : revealCanvas.height);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
+
+      function createFBO(w, h, filt) {
+        var tex = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, filt);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, filt);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texImage2D(gl.TEXTURE_2D, 0, internalFmt, w, h, 0, gl.RGBA, texType, null);
+        var fbo = gl.createFramebuffer();
+        gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+        return { tex: tex, fbo: fbo, w: w, h: h };
+      }
+      function createDouble(w, h, filt) {
+        var a = createFBO(w, h, filt), b = createFBO(w, h, filt);
+        return { read: a, write: b, swap: function () { var t = this.read; this.read = this.write; this.write = t; } };
+      }
+
+      var SIM = isTouch ? 96 : 160;
+      var DYE = isTouch ? 192 : 320;
+      var velocity = createDouble(SIM, SIM, filterMode);
+      var pressure = createDouble(SIM, SIM, gl.NEAREST);
+      var dye = createDouble(DYE, DYE, filterMode);
+      var divergence = createFBO(SIM, SIM, gl.NEAREST);
+
+      function bindPos(prog) {
+        gl.useProgram(prog.p);
+        var loc = gl.getAttribLocation(prog.p, "aPos");
+        gl.enableVertexAttribArray(loc);
+        gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      }
+
+      var aspect = 1;
+      function resizeFluid() {
+        var r = heroEl.getBoundingClientRect();
+        var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        revealCanvas.width = Math.max(1, Math.floor(r.width * dpr));
+        revealCanvas.height = Math.max(1, Math.floor(r.height * dpr));
+        aspect = revealCanvas.width / revealCanvas.height;
+      }
+      resizeFluid();
+      window.addEventListener("resize", resizeFluid);
+
+      var prevM = null;
+      var splatQueue = [];
+      function pushPointer(clientX, clientY) {
+        var r = heroEl.getBoundingClientRect();
+        var x = (clientX - r.left) / r.width;
+        var y = 1.0 - (clientY - r.top) / r.height;
+        if (!prevM) { prevM = { x: x, y: y }; return; }
+        var dx = x - prevM.x, dy = y - prevM.y;
+        if (Math.abs(dx) + Math.abs(dy) > 0.0005) {
+          splatQueue.push({ x: x, y: y, dx: dx, dy: dy });
+          if (splatQueue.length > 8) splatQueue.shift();
+        }
+        prevM = { x: x, y: y };
+      }
+
+      heroEl.addEventListener("mousemove", function (e) { pushPointer(e.clientX, e.clientY); }, { passive: true });
+      heroEl.addEventListener("mouseleave", function () { prevM = null; });
+      heroEl.addEventListener("touchstart", function (e) { if (e.touches.length) { prevM = null; pushPointer(e.touches[0].clientX, e.touches[0].clientY); } }, { passive: true });
+      heroEl.addEventListener("touchmove", function (e) { if (e.touches.length) pushPointer(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+      heroEl.addEventListener("touchend", function () { prevM = null; }, { passive: true });
+
+      function splat(x, y, dx, dy) {
+        // Splat velocity
+        bindPos(splatP);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, velocity.read.tex);
+        gl.uniform1i(splatP.u.uTarget, 0);
+        gl.uniform1f(splatP.u.uAspect, aspect);
+        gl.uniform2f(splatP.u.uPoint, x, y);
+        gl.uniform3f(splatP.u.uColor, dx * 4200, dy * 4200, 0);
+        gl.uniform1f(splatP.u.uRadius, isTouch ? 0.0032 : 0.0018);
+        blit(velocity.write);
+        velocity.swap();
+
+        // Splat dye
+        gl.bindTexture(gl.TEXTURE_2D, dye.read.tex);
+        gl.uniform3f(splatP.u.uColor, 0.95, 0.95, 0.95);
+        gl.uniform1f(splatP.u.uRadius, isTouch ? 0.0042 : 0.0024);
+        blit(dye.write);
+        dye.swap();
+      }
+
+      var fTime = 0, lastFTs = performance.now();
+      function stepFluid(ts) {
+        var dt = Math.min(0.033, (ts - lastFTs) / 1000);
+        lastFTs = ts;
+
+        if (heroVisible) {
+          fTime += dt;
+          while (splatQueue.length) {
+            var sp = splatQueue.shift();
+            splat(sp.x, sp.y, sp.dx, sp.dy);
+          }
+
+          // Divergence
+          bindPos(divP);
+          gl.activeTexture(gl.TEXTURE0);
+          gl.bindTexture(gl.TEXTURE_2D, velocity.read.tex);
+          gl.uniform1i(divP.u.uVelocity, 0);
+          gl.uniform2f(divP.u.uTexelSize, 1 / SIM, 1 / SIM);
+          blit(divergence);
+
+          // Jacobi Pressure Solve (14 iterations)
+          bindPos(pressP);
+          gl.uniform2f(pressP.u.uTexelSize, 1 / SIM, 1 / SIM);
+          gl.activeTexture(gl.TEXTURE1);
+          gl.bindTexture(gl.TEXTURE_2D, divergence.tex);
+          gl.uniform1i(pressP.u.uDivergence, 1);
+          for (var it = 0; it < 14; it++) {
+            gl.activeTexture(gl.TEXTURE0);
+            gl.bindTexture(gl.TEXTURE_2D, pressure.read.tex);
+            gl.uniform1i(pressP.u.uPressure, 0);
+            blit(pressure.write);
+            pressure.swap();
+          }
+
+          // Gradient Subtract
+          bindPos(gradP);
+          gl.uniform2f(gradP.u.uTexelSize, 1 / SIM, 1 / SIM);
+          gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, pressure.read.tex); gl.uniform1i(gradP.u.uPressure, 0);
+          gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, velocity.read.tex); gl.uniform1i(gradP.u.uVelocity, 1);
+          blit(velocity.write);
+          velocity.swap();
+
+          // Advect Velocity (dissipation 0.962 like noth.in)
+          bindPos(advectP);
+          gl.uniform2f(advectP.u.uTexelSize, 1 / SIM, 1 / SIM);
+          gl.uniform1f(advectP.u.uDt, dt);
+          gl.uniform1f(advectP.u.uDissipation, 0.962);
+          gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, velocity.read.tex); gl.uniform1i(advectP.u.uVelocity, 0);
+          gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, velocity.read.tex); gl.uniform1i(advectP.u.uSource, 1);
+          blit(velocity.write);
+          velocity.swap();
+
+          // Advect Dye (dissipation 0.985 like noth.in)
+          gl.uniform2f(advectP.u.uTexelSize, 1 / DYE, 1 / DYE);
+          gl.uniform1f(advectP.u.uDissipation, 0.985);
+          gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, velocity.read.tex); gl.uniform1i(advectP.u.uVelocity, 0);
+          gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, dye.read.tex); gl.uniform1i(advectP.u.uSource, 1);
+          blit(dye.write);
+          dye.swap();
+
+          // Display Masked Reveal onto Screen
+          gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+          gl.viewport(0, 0, revealCanvas.width, revealCanvas.height);
+          gl.clearColor(0, 0, 0, 0);
+          gl.clear(gl.COLOR_BUFFER_BIT);
+          bindPos(dispP);
+          gl.activeTexture(gl.TEXTURE0);
+          gl.bindTexture(gl.TEXTURE_2D, dye.read.tex);
+          gl.uniform1i(dispP.u.uDye, 0);
+          gl.uniform1f(dispP.u.uTime, fTime);
+          gl.uniform1f(dispP.u.uAspect, aspect);
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        }
+        requestAnimationFrame(stepFluid);
+      }
+      requestAnimationFrame(stepFluid);
+    })();
   }
 
   /* ---------- 3. Preloader + Hero Character Entrance ---------- */
