@@ -353,11 +353,13 @@ img { display: block; max-width: 100%; }
   padding: clamp(72px, 10vw, 140px) 0;
   border-bottom: 1px solid var(--line-light);
 }
-.showreel-head {
-  display: grid;
-  grid-template-columns: 220px 1fr;
-  gap: clamp(20px, 4vw, 60px);
-  margin-bottom: clamp(32px, 4.5vw, 64px);
+.showreel-head, .showreel-caption, .method-header, .exp-header {
+  display: block;
+  margin-bottom: clamp(28px, 4vw, 56px);
+}
+.showreel-caption {
+  margin-top: clamp(20px, 2.8vw, 32px);
+  margin-bottom: 0;
 }
 .h1-home {
   font-size: clamp(34px, 5.2vw, 82px);
@@ -655,9 +657,9 @@ img { display: block; max-width: 100%; }
 
 .toolkit-row {
   display: grid;
-  grid-template-columns: 220px 260px 1fr;
-  gap: clamp(14px, 2.5vw, 40px);
-  padding: clamp(20px, 2.2vw, 30px) 0;
+  grid-template-columns: 72px 240px 1fr;
+  gap: clamp(14px, 2.5vw, 36px);
+  padding: clamp(20px, 2.2vw, 28px) 0;
   align-items: baseline;
   transition: padding-left 0.3s var(--ease), background-color 0.25s ease;
 }
@@ -920,19 +922,19 @@ img { display: block; max-width: 100%; }
   <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
   <div class="hero-inner" id="hero-inner">
     <div class="hero-meta-top">
-      <span class="mono-label">Accounting &amp; Finance · NUST Islamabad · Class of 2028</span>
-      <span class="status-pill"><span class="status-dot"></span>Open to analyst roles</span>
+      <span></span>
+      <span class="status-pill"><span class="status-dot"></span>Open to roles</span>
     </div>
 
     <div class="hero-wordmark-wrap">
       <h1 class="hero-wordmark" id="hero-wordmark">ali arshad<span class="dot-accent">.</span></h1>
       <p class="hero-subline" data-split-words>
-        Accounting and finance student building real valuation models, tax tools, and web apps—verified against actual annual reports and accounting truth.
+        Accounting and finance at NUST. I build valuation models, tax tools, and web apps from real numbers.
       </p>
     </div>
 
     <div class="hero-bottom">
-      <div class="hero-bottom-left">Finance · Models · AI-Directed Building</div>
+      <div class="hero-bottom-left">Islamabad · NUST '28</div>
       <div class="hero-scroll-cue">Scroll ↓</div>
       <div class="hero-bottom-right">
         <a href="https://github.com/aliiarrshad" target="_blank" rel="noopener">GitHub ↗</a>
@@ -947,9 +949,8 @@ img { display: block; max-width: 100%; }
 <section class="section-showreel">
   <div class="container">
     <div class="showreel-head">
-      <div class="mono-label">01 / Showreel</div>
       <h2 class="h1-home" data-split-words>
-        Most students stop at lecture slides. <span class="muted-span">I build and verify the work.</span>
+        Less theory. <span class="muted-span">More built work.</span>
       </h2>
     </div>
 
@@ -957,20 +958,19 @@ img { display: block; max-width: 100%; }
       <canvas class="showreel-canvas" id="showreel-canvas" aria-label="Animated portfolio showreel"></canvas>
       <div class="showreel-hud">
         <div class="showreel-hud-row">
-          <span class="reel-badge"><span class="reel-rec"></span><span id="reel-scene-label">SCENE 01 · AMANAH 3D ENGINE</span></span>
+          <span class="reel-badge"><span class="reel-rec"></span><span id="reel-scene-label">Amanah</span></span>
           <button type="button" class="reel-btn" id="reel-toggle">Pause</button>
         </div>
         <div class="showreel-hud-row">
-          <span>ALI ARSHAD · 2026 REEL</span>
+          <span></span>
           <span id="reel-tc">00:00:00</span>
         </div>
       </div>
     </div>
 
     <div class="showreel-caption" data-fade-up>
-      <div class="mono-label">( The step aside )</div>
       <p>
-        I focus on high-level planning, financial math, and verification—using real PSX annual reports, FBR ordinances, and automated unit tests—while directing AI coding agents to handle low-level implementation.
+        I work from real PSX filings and FBR rules, check every formula myself, and use AI to move faster on code.
       </p>
     </div>
   </div>
@@ -988,122 +988,122 @@ img { display: block; max-width: 100%; }
     </div>
 
     <div class="works-subbar" data-fade-up>
-      <h2 class="works-tagline">Selected projects—live motion previews, click any card to inspect.</h2>
-      <span class="works-count">(05 SHIPPED)</span>
+      <h2 class="works-tagline">Five things I built and shipped.</h2>
+      <span class="works-count">(05)</span>
     </div>
 
     <div class="works-grid">
       <!-- 01 AMANAH -->
-      <button type="button" class="work-card is-wide" data-case="amanah" data-cursor="Inspect Amanah →" data-tilt data-card-reveal>
+      <button type="button" class="work-card is-wide" data-case="amanah" data-cursor="Open Amanah →" data-tilt data-card-reveal>
         <div class="work-card-head">
-          <span class="title-work">01 — Amanah</span>
-          <span class="work-status">Shipped · Live</span>
+          <span class="title-work">01 / Amanah</span>
+          <span class="work-status">Live</span>
         </div>
         <div class="work-visual v-dark">
           <canvas class="card-canvas" data-reel="amanah"></canvas>
           <div class="work-scrim"></div>
           <div class="work-visual-top">
-            <span class="work-kpi">24 Tracks · 10 Calculators · 26 Live Benchmarks</span>
-            <span class="work-live-tag">Playing · 3D Cubes</span>
+            <span class="work-kpi">amanah-fi.vercel.app</span>
+            <span></span>
           </div>
           <div class="work-visual-bottom">
             <div class="work-bottom-left">
               <div class="work-big-title">Amanah.</div>
-              <p class="work-visual-desc">Conventional &amp; Islamic personal finance platform for Pakistan—integer-paisa math, FBR tax, Zakat Nisab, KMI-30 screening, and 131 tests.</p>
+              <p class="work-visual-desc">Conventional and Islamic personal finance platform for Pakistan with 10 calculators, 24 learning tracks, and integer-paisa math.</p>
             </div>
-            <span class="work-arrow">Open case →</span>
+            <span class="work-arrow">Open →</span>
           </div>
         </div>
       </button>
 
       <!-- 02 FFC DCF -->
-      <button type="button" class="work-card" data-case="dcf" data-cursor="Inspect Model →" data-tilt data-card-reveal>
+      <button type="button" class="work-card" data-case="dcf" data-cursor="Open FFC DCF →" data-tilt data-card-reveal>
         <div class="work-card-head">
-          <span class="title-work">02 — FFC Valuation Model</span>
-          <span class="work-status">Shipped · v2.0</span>
+          <span class="title-work">02 / FFC DCF Model</span>
+          <span class="work-status">v2.0</span>
         </div>
         <div class="work-visual v-light">
           <canvas class="card-canvas" data-reel="dcf"></canvas>
           <div class="work-scrim"></div>
           <div class="work-visual-top">
-            <span class="work-kpi">PKR 486.27 Fair Value · 16.34% WACC</span>
-            <span class="work-live-tag">Playing · DCF Bridge</span>
+            <span class="work-kpi">PSX: FFC · PKR 486.27</span>
+            <span></span>
           </div>
           <div class="work-visual-bottom">
             <div class="work-bottom-left">
               <div class="work-big-title">FFC DCF.</div>
-              <p class="work-visual-desc">9M 2026 rebased DCF, Market SOTP bridge, ex-dividend deduction, Reverse DCF, and 8-tab Excel workbook.</p>
+              <p class="work-visual-desc">Valuation model built from FFC's annual and 9M 2026 filings in Python and an 8-tab Excel workbook.</p>
             </div>
-            <span class="work-arrow">Open case →</span>
+            <span class="work-arrow">Open →</span>
           </div>
         </div>
       </button>
 
       <!-- 03 NIMUN'27 HUB -->
-      <button type="button" class="work-card" data-case="nimun27" data-cursor="Inspect Hub →" data-tilt data-card-reveal>
+      <button type="button" class="work-card" data-case="nimun27" data-cursor="Open NIMUN'27 →" data-tilt data-card-reveal>
         <div class="work-card-head">
-          <span class="title-work">03 — NIMUN'27 Outreach Hub</span>
-          <span class="work-status">Shipped · Live</span>
+          <span class="title-work">03 / NIMUN'27 Hub</span>
+          <span class="work-status">Live</span>
         </div>
         <div class="work-visual v-dark">
           <canvas class="card-canvas" data-reel="nimun27"></canvas>
           <div class="work-scrim"></div>
           <div class="work-visual-top">
-            <span class="work-kpi">3 Isolated Portals · 276 Institutions</span>
-            <span class="work-live-tag">Playing · Starfield</span>
+            <span class="work-kpi">nimun.vercel.app</span>
+            <span></span>
           </div>
           <div class="work-visual-bottom">
             <div class="work-bottom-left">
               <div class="work-big-title">NIMUN'27.</div>
-              <p class="work-visual-desc">Public 3D sponsorship site + role-based multi-portal CRM for Sponsorships, ER, and International Linkages.</p>
+              <p class="work-visual-desc">Outreach site and multi-portal CRM built for NIMUN '27 across Sponsorships, External Relations, and International Linkages.</p>
             </div>
-            <span class="work-arrow">Open case →</span>
+            <span class="work-arrow">Open →</span>
           </div>
         </div>
       </button>
 
       <!-- 04 JOBTRUTH -->
-      <button type="button" class="work-card" data-case="jobtruth" data-cursor="Inspect JobTruth →" data-tilt data-card-reveal>
+      <button type="button" class="work-card" data-case="jobtruth" data-cursor="Open JobTruth →" data-tilt data-card-reveal>
         <div class="work-card-head">
-          <span class="title-work">04 — JobTruth</span>
-          <span class="work-status">Shipped · Live</span>
+          <span class="title-work">04 / JobTruth</span>
+          <span class="work-status">Live</span>
         </div>
         <div class="work-visual v-light">
           <canvas class="card-canvas" data-reel="jobtruth"></canvas>
           <div class="work-scrim"></div>
           <div class="work-visual-top">
-            <span class="work-kpi">Explainable Scoring · DNS/RDAP · Extension</span>
-            <span class="work-live-tag">Playing · Scanner</span>
+            <span class="work-kpi">job-tru.vercel.app</span>
+            <span></span>
           </div>
           <div class="work-visual-bottom">
             <div class="work-bottom-left">
               <div class="work-big-title">JobTruth.</div>
-              <p class="work-visual-desc">Recruitment scam investigator with corporate intelligence dossier, SSRF guardrails, and Chrome extension.</p>
+              <p class="work-visual-desc">Checks job postings for scam signals, verifies company domains and DNS records, and shows the exact evidence.</p>
             </div>
-            <span class="work-arrow">Open case →</span>
+            <span class="work-arrow">Open →</span>
           </div>
         </div>
       </button>
 
       <!-- 05 TAX-SLAB CALCULATOR -->
-      <button type="button" class="work-card" data-case="tax" data-cursor="Inspect Tool →" data-tilt data-card-reveal>
+      <button type="button" class="work-card" data-case="tax" data-cursor="Open Tax-Slab →" data-tilt data-card-reveal>
         <div class="work-card-head">
-          <span class="title-work">05 — Tax-Slab Calculator</span>
-          <span class="work-status">Shipped · v1.3</span>
+          <span class="title-work">05 / Tax-Slab Calculator</span>
+          <span class="work-status">v1.3</span>
         </div>
         <div class="work-visual v-dark">
           <canvas class="card-canvas" data-reel="tax"></canvas>
           <div class="work-scrim"></div>
           <div class="work-visual-top">
-            <span class="work-kpi">FBR FY 2025–26 · Pure Python + Tests</span>
-            <span class="work-live-tag">Playing · Slabs</span>
+            <span class="work-kpi">Python · FBR FY 2025–26</span>
+            <span></span>
           </div>
           <div class="work-visual-bottom">
             <div class="work-bottom-left">
               <div class="work-big-title">Tax-Slab.</div>
-              <p class="work-visual-desc">Salaried progressive income tax calculator with 9% high-income surcharge, frozen dataclass, and boundary tests.</p>
+              <p class="work-visual-desc">Python salaried income tax calculator with FBR slabs, 9% surcharge, and unit tests for every bracket.</p>
             </div>
-            <span class="work-arrow">Open case →</span>
+            <span class="work-arrow">Open →</span>
           </div>
         </div>
       </button>
@@ -1115,51 +1115,48 @@ img { display: block; max-width: 100%; }
 <section class="section-method" id="method">
   <div class="container">
     <div class="method-header">
-      <div class="mono-label">02 / What I Work With</div>
-      <div>
-        <h2 class="method-h2" data-split-words>High-level planning. Verified truth.</h2>
-        <p class="method-lede" data-fade-up>
-          I focus on high-level planning, financial logic, and verification, and use AI agents to handle low-level implementation. Every skill below is listed honestly by how I actually use it.
-        </p>
-      </div>
+      <h2 class="method-h2" data-split-words>What I work with.</h2>
+      <p class="method-lede" data-fade-up>
+        I handle the finance, structure, and verification, and use AI for the repetitive code.
+      </p>
     </div>
 
     <div class="toolkit-list">
       <span data-sep></span>
       <div class="toolkit-row" data-fade-up>
-        <span class="toolkit-idx">01 / Core</span>
+        <span class="toolkit-idx">01</span>
         <span class="toolkit-name">Accounting &amp; Finance</span>
-        <p class="toolkit-desc">Reading real annual reports, DCF &amp; SOTP valuation, WACC/CAPM, and FBR tax rules—verified against accounting truth.</p>
+        <p class="toolkit-desc">Reading annual reports, DCF and SOTP valuation, WACC, and FBR tax rules checked against real filings.</p>
       </div>
       <span data-sep></span>
       <div class="toolkit-row" data-fade-up>
-        <span class="toolkit-idx">02 / Modeling</span>
+        <span class="toolkit-idx">02</span>
         <span class="toolkit-name">Excel</span>
-        <p class="toolkit-desc">Dynamic multi-tab financial models, native formulas, valuation bridges, lookups, and 2-way sensitivity tables.</p>
+        <p class="toolkit-desc">Linked multi-tab financial models, formulas, valuation bridges, lookups, and 2-way sensitivity tables.</p>
       </div>
       <span data-sep></span>
       <div class="toolkit-row" data-fade-up>
-        <span class="toolkit-idx">03 / Logic</span>
+        <span class="toolkit-idx">03</span>
         <span class="toolkit-name">Python</span>
-        <p class="toolkit-desc">Core logic, financial scripts, and unit tests. I own and audit the math (tax-slab calculator, FFC DCF) and use AI to speed up boilerplate.</p>
+        <p class="toolkit-desc">Calculation scripts and unit tests. I write and check the math myself (tax-slab calculator, FFC DCF) and use AI to speed up boilerplate.</p>
       </div>
       <span data-sep></span>
       <div class="toolkit-row" data-fade-up>
-        <span class="toolkit-idx">04 / Data</span>
+        <span class="toolkit-idx">04</span>
         <span class="toolkit-name">SQL &amp; Data</span>
-        <p class="toolkit-desc">Relational schemas, querying data, and structuring financial records in SQLite and Turso.</p>
+        <p class="toolkit-desc">Tables, joins, and queries for organizing financial and CRM records in SQLite and Turso.</p>
       </div>
       <span data-sep></span>
       <div class="toolkit-row" data-fade-up>
-        <span class="toolkit-idx">05 / Execution</span>
+        <span class="toolkit-idx">05</span>
         <span class="toolkit-name">AI-Directed Building</span>
-        <p class="toolkit-desc">Product specs, system design, QA, and shipping. I define the rules, user flows, and edge cases while directing AI agents to write the low-level web code (Amanah, NIMUN'27 Hub, JobTruth).</p>
+        <p class="toolkit-desc">Planning, specs, testing, and shipping. I set the rules and edge cases while AI handles low-level web code on Amanah, NIMUN'27, and JobTruth.</p>
       </div>
       <span data-sep></span>
       <div class="toolkit-row" data-fade-up>
-        <span class="toolkit-idx">06 / Shipping</span>
+        <span class="toolkit-idx">06</span>
         <span class="toolkit-name">Git &amp; GitHub</span>
-        <p class="toolkit-desc">Feature branches, reviewing diffs, tagged releases, and keeping repos tested and live.</p>
+        <p class="toolkit-desc">Branches, diffs, tagged releases, and keeping projects tested and live.</p>
       </div>
       <span data-sep></span>
     </div>
@@ -1171,16 +1168,13 @@ img { display: block; max-width: 100%; }
   <div class="container">
     <div class="glitch-grid">
       <div class="glitch-item">
-        <div class="glitch-kicker">Standard 01</div>
-        <div class="glitch-text" data-scramble="REAL FILINGS">REAL FILINGS</div>
+        <div class="glitch-text" data-scramble="READ THE FILINGS">READ THE FILINGS</div>
       </div>
       <div class="glitch-item">
-        <div class="glitch-kicker">Standard 02</div>
-        <div class="glitch-text" data-scramble="ACCOUNTING TRUTH">ACCOUNTING TRUTH</div>
+        <div class="glitch-text" data-scramble="CHECK THE MATH">CHECK THE MATH</div>
       </div>
       <div class="glitch-item">
-        <div class="glitch-kicker">Standard 03</div>
-        <div class="glitch-text" data-scramble="SHIPPED &amp; TESTED">SHIPPED &amp; TESTED</div>
+        <div class="glitch-text" data-scramble="SHIP THE WORK">SHIP THE WORK</div>
       </div>
     </div>
   </div>
@@ -1190,45 +1184,44 @@ img { display: block; max-width: 100%; }
 <section class="section-black" id="experience">
   <div class="container">
     <div class="exp-header">
-      <div class="mono-label">03 / Track Record</div>
-      <h2 class="exp-h2" data-split-words>Operations, deals, and execution.</h2>
+      <h2 class="exp-h2" data-split-words>Where I've worked.</h2>
     </div>
 
     <div class="exp-list">
       <span data-sep></span>
-      <button type="button" class="exp-row" data-case="work" data-cursor="Read role →" data-cursor-light="1" data-fade-up>
+      <button type="button" class="exp-row" data-case="work" data-cursor="Open →" data-cursor-light="1" data-fade-up>
         <span class="exp-org">Payactiv</span>
-        <span class="exp-summary">Fintech operations &amp; technical workflows across U.S. earned wage access apps and portals.</span>
+        <span class="exp-summary">Handled U.S. earned wage access operations, payment issues, and portal escalations from Islamabad.</span>
         <span class="exp-metric">~1,800 cases / mo</span>
-        <span class="exp-open">Details →</span>
+        <span class="exp-open">Open →</span>
       </button>
       <span data-sep></span>
-      <button type="button" class="exp-row" data-case="nimun" data-cursor="Read results →" data-cursor-light="1" data-fade-up>
+      <button type="button" class="exp-row" data-case="nimun" data-cursor="Open →" data-cursor-light="1" data-fade-up>
         <span class="exp-org">NIMUN</span>
-        <span class="exp-summary">External Relations Executive — cold-called 100+ institutes and ran 20 partnership meetings.</span>
-        <span class="exp-metric">PKR 2,000,000 raised</span>
-        <span class="exp-open">Details →</span>
+        <span class="exp-summary">External Relations Executive. Cold-called 100+ institutes and sat in 20 partnership meetings.</span>
+        <span class="exp-metric">PKR 2,000,000</span>
+        <span class="exp-open">Open →</span>
       </button>
       <span data-sep></span>
-      <button type="button" class="exp-row" data-case="tedx" data-cursor="Read results →" data-cursor-light="1" data-fade-up>
+      <button type="button" class="exp-row" data-case="tedx" data-cursor="Open →" data-cursor-light="1" data-fade-up>
         <span class="exp-org">TEDx</span>
-        <span class="exp-summary">Sponsorship Executive — pitched corporate sponsors and owned event-day deliverables.</span>
+        <span class="exp-summary">Sponsorship Executive. Closed corporate sponsors and delivered everything promised on event day.</span>
         <span class="exp-metric">PKR 1,000,000 · 5 deals</span>
-        <span class="exp-open">Details →</span>
+        <span class="exp-open">Open →</span>
       </button>
       <span data-sep></span>
-      <button type="button" class="exp-row" data-case="sciencebee" data-cursor="Read results →" data-cursor-light="1" data-fade-up>
+      <button type="button" class="exp-row" data-case="sciencebee" data-cursor="Open →" data-cursor-light="1" data-fade-up>
         <span class="exp-org">Science Bee</span>
-        <span class="exp-summary">Team Sponsorships — 150+ calls, 250+ proposals, landed Haval as title automotive sponsor.</span>
-        <span class="exp-metric">Title sponsor closed</span>
-        <span class="exp-open">Details →</span>
+        <span class="exp-summary">Team Sponsorships. 150+ calls, 250+ proposals, and brought Haval on campus as title sponsor.</span>
+        <span class="exp-metric">Haval title deal</span>
+        <span class="exp-open">Open →</span>
       </button>
       <span data-sep></span>
-      <button type="button" class="exp-row" data-case="volunteer" data-cursor="Read impact →" data-cursor-light="1" data-fade-up>
+      <button type="button" class="exp-row" data-case="volunteer" data-cursor="Open →" data-cursor-light="1" data-fade-up>
         <span class="exp-org">Haami Campaign</span>
-        <span class="exp-summary">Volunteer fundraising and corporate donor outreach for student welfare campaigns.</span>
-        <span class="exp-metric">PKR 100,000 raised</span>
-        <span class="exp-open">Details →</span>
+        <span class="exp-summary">Volunteer fundraising and corporate donor outreach for student welfare.</span>
+        <span class="exp-metric">PKR 100,000</span>
+        <span class="exp-open">Open →</span>
       </button>
       <span data-sep></span>
     </div>
@@ -1250,7 +1243,6 @@ img { display: block; max-width: 100%; }
       </div>
 
       <div>
-        <div class="mono-label" style="margin-bottom: 18px;">04 / About</div>
         <h2 class="about-lede" data-split-words>
           Accounting and Finance student at NUST Islamabad (Class of 2028), figuring out how finance and code fit together.
         </h2>
@@ -1263,17 +1255,17 @@ img { display: block; max-width: 100%; }
           <span data-sep></span>
           <div class="about-row" data-fade-up>
             <dt>Coursework</dt>
-            <dd>Financial Management, Management Accounting, Financial Econometrics (regression and time series), Business Mathematics.</dd>
+            <dd>Financial Management, Management Accounting, Financial Econometrics, Business Mathematics.</dd>
           </div>
           <span data-sep></span>
           <div class="about-row" data-fade-up>
             <dt>Philosophy</dt>
-            <dd>Done is better than perfect. Shipping &gt; perfecting. 1% better today than yesterday.</dd>
+            <dd>Done is better than perfect. Shipping beats overthinking. 1% better every day.</dd>
           </div>
           <span data-sep></span>
           <div class="about-row" data-fade-up>
             <dt>How I learn</dt>
-            <dd>1. Understand why (discipline &gt; motivation). 2. Master fundamentals first. 3. Build small projects (projects &gt; tutorials). 4. Use, break, and fix.</dd>
+            <dd>Understand why first. Learn the basics. Build small projects instead of watching tutorials. Use, break, and fix.</dd>
           </div>
           <span data-sep></span>
           <div class="about-row" data-fade-up>
@@ -1295,8 +1287,7 @@ img { display: block; max-width: 100%; }
 <!-- SECTION 7: FOOTER -->
 <footer class="section-footer" id="contact">
   <div class="container">
-    <div class="footer-cta-label">05 / Contact · Open to finance &amp; business roles</div>
-    <h2 class="footer-cta-title" data-split-words>Let’s start from scratch.</h2>
+    <h2 class="footer-cta-title" data-split-words>Let’s talk.</h2>
     <div class="footer-actions" data-fade-up>
       <a href="mailto:ali015421@gmail.com" class="pill-btn primary" data-magnetic>Email me →</a>
       <a href="https://github.com/aliiarrshad" target="_blank" rel="noopener" class="pill-btn outline" data-magnetic>GitHub ↗</a>
@@ -1305,7 +1296,7 @@ img { display: block; max-width: 100%; }
 
     <span data-sep></span>
     <div class="footer-bottom">
-      <span>©2026 — Ali Arshad — Islamabad, Pakistan</span>
+      <span>©2026 Ali Arshad · Islamabad</span>
       <span>BS Accounting &amp; Finance · NUST '28</span>
     </div>
   </div>
@@ -1764,10 +1755,10 @@ window.addEventListener("DOMContentLoaded", function () {
     var reelTime = 0;
     var lastReelTs = performance.now();
     var sceneNames = [
-      "SCENE 01 · AMANAH · INTEGER-PAISA & 3D CUBES",
-      "SCENE 02 · FFC DCF · PKR 486.27 MARKET SOTP BRIDGE",
-      "SCENE 03 · NIMUN'27 · 3-PORTAL OUTREACH HUB",
-      "SCENE 04 · JOBTRUTH · EXPLAINABLE SCAM SCANNER"
+      "Amanah",
+      "FFC DCF Model",
+      "NIMUN'27 Hub",
+      "JobTruth"
     ];
 
     function drawReel(ts) {
