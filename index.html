@@ -1619,14 +1619,14 @@ window.addEventListener("DOMContentLoaded", function () {
   function playHeroEntrance() {
     if (!heroChars.length || !hasGsap) return;
     var shuffled = heroChars.slice().sort(function () { return Math.random() - 0.5; });
-    window.gsap.to(shuffled, { yPercent: 0, duration: 1.25, ease: "power4.inOut", stagger: 0.04 });
+    window.gsap.to(shuffled, { yPercent: 0, duration: 1.55, ease: "power4.inOut", stagger: 0.065 });
   }
 
   if (loader) {
     if (hasGsap) {
       var obj = { val: 0 };
       window.gsap.to(obj, {
-        val: 100, duration: 0.85, ease: "power3.inOut",
+        val: 100, duration: 2.1, ease: "power2.inOut",
         onUpdate: function () {
           var v = Math.round(obj.val);
           loaderNbr.textContent = String(v).padStart(3, "0");
@@ -1634,8 +1634,8 @@ window.addEventListener("DOMContentLoaded", function () {
         },
         onComplete: function () {
           window.gsap.to(loader, {
-            yPercent: -100, duration: 0.8, ease: "power4.inOut", delay: 0.04,
-            onStart: function () { setTimeout(playHeroEntrance, 160); },
+            yPercent: -100, duration: 1.15, ease: "power4.inOut", delay: 0.25,
+            onStart: function () { setTimeout(playHeroEntrance, 320); },
             onComplete: function () { loader.style.display = "none"; }
           });
         }
