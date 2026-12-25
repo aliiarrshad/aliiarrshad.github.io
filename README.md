@@ -4,8 +4,8 @@ Personal portfolio website for **Ali Arshad** (Accounting & Finance student at N
 
 ## Design & Architecture
 
-- **Accounting-Pad Aesthetic**: Single-file static site (`index.html`) styled like an accounting ledger with 40px green ruled lines, a double red margin rule, paper grain texture, and draggable interactive project chips.
-- **Zero Build Dependencies**: Pure HTML, CSS, and vanilla JavaScript with responsive desktop floating physics and mobile 2D constellation layout.
+- **Swiss Editorial Aesthetic**: Single-file static site (`index.html`) alternating crisp pure-white (`#FFFFFF`) and pure-black (`#000000`) editorial sections with a fixed `mix-blend-mode: difference` navbar, `Plus Jakarta Sans` + `IBM Plex Mono` typography, opening `000 → 100` preloader, scroll-driven `W O R K S` typography, floating hover cursor pill, and slide-over case study sheets.
+- **Zero Build Dependencies**: Pure HTML, CSS, and vanilla JavaScript with full mobile responsiveness and `prefers-reduced-motion` support.
 
 ## Featured Work
 
