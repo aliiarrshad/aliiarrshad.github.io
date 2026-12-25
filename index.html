@@ -417,11 +417,14 @@ img { display: block; max-width: 100%; }
   grid-template-columns: repeat(12, 1fr);
   gap: clamp(24px, 2.8vw, 38px);
 }
+/* Unified Editorial Video-Like Project Cards (noth.in gallery cohesion) */
 .work-card {
   grid-column: span 6;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
 }
 .work-card.is-wide { grid-column: span 12; }
 
@@ -455,220 +458,92 @@ img { display: block; max-width: 100%; }
 }
 .work-status::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--green); }
 
-/* Interactive Live-Site Browser Frame */
-.live-frame {
+.reel-card {
   position: relative;
   width: 100%;
-  border-radius: 10px;
+  aspect-ratio: 16 / 10;
+  border-radius: 8px;
   overflow: hidden;
   border: 1px solid var(--line-light);
-  background: #0a0a0a;
-  color: #ffffff;
   display: flex;
   flex-direction: column;
-  transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease), border-color 0.3s ease;
-}
-.live-frame.is-light {
-  background: #f6f6f4;
-  color: #0a0a0a;
-}
-.live-frame:hover {
-  border-color: var(--black);
-  box-shadow: 0 24px 54px -22px rgba(0, 0, 0, 0.22);
-}
-
-.browser-chrome {
-  display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding: 10px 14px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.03);
+  padding: clamp(20px, 2.6vw, 34px);
+  text-align: left;
+  transition: border-color 0.35s ease, box-shadow 0.45s var(--ease);
+}
+.work-card.is-wide .reel-card { aspect-ratio: 21 / 9; }
+.reel-card.is-dark { background: #070708; color: #ffffff; border-color: #1c1c1f; }
+.reel-card.is-light { background: #f4f3ef; color: #0a0a0a; border-color: var(--line-light); }
+.reel-card:hover {
+  border-color: var(--black);
+  box-shadow: 0 28px 60px -24px rgba(0, 0, 0, 0.24);
+}
+.reel-card-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+  transition: transform 0.7s var(--ease);
+}
+.reel-card:hover .reel-card-canvas { transform: scale(1.04); }
+
+.reel-card-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.reel-card.is-dark .reel-card-scrim {
+  background: linear-gradient(180deg, rgba(7,7,8,0.22) 0%, rgba(7,7,8,0.04) 45%, rgba(7,7,8,0.72) 100%);
+}
+.reel-card.is-light .reel-card-scrim {
+  background: linear-gradient(180deg, rgba(244,243,239,0.28) 0%, rgba(244,243,239,0.04) 45%, rgba(244,243,239,0.78) 100%);
+}
+.reel-card-top, .reel-card-bottom {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+.reel-card-top { align-items: flex-start; }
+.reel-meta {
   font-family: var(--font-mono);
   font-size: 11px;
-  color: var(--muted);
-}
-.live-frame.is-light .browser-chrome {
-  border-bottom-color: var(--line-light);
-  background: #ffffff;
-}
-.chrome-dots { display: flex; gap: 6px; }
-.chrome-dots span { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.22); }
-.live-frame.is-light .chrome-dots span { background: #d4d4d0; }
-.chrome-url {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  max-width: 60%;
-}
-.chrome-tabs {
-  display: flex;
-  gap: 4px;
-}
-.chrome-tab {
-  font-family: var(--font-mono);
-  font-size: 10px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  padding: 4px 9px;
-  border-radius: 999px;
-  color: var(--muted);
-  border: 1px solid transparent;
-  transition: background 0.2s, color 0.2s, border-color 0.2s;
+  opacity: 0.72;
 }
-.chrome-tab.is-active {
-  background: #ffffff;
-  color: #000000;
-}
-.live-frame.is-light .chrome-tab.is-active {
-  background: #000000;
-  color: #ffffff;
-}
-
-/* Interactive Viewport Inside Card */
-.live-viewport {
-  position: relative;
-  min-height: 290px;
-  padding: clamp(18px, 2.4vw, 28px);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 18px;
-  overflow: hidden;
-}
-.work-card.is-wide .live-viewport { min-height: 330px; }
-
-/* Animated live-site preview panes */
-.preview-pane { display: none; flex-direction: column; gap: 14px; animation: paneIn 0.35s var(--ease); }
-.preview-pane.is-active { display: flex; }
-@keyframes paneIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-
-.ui-hero-title {
-  font-size: clamp(24px, 3vw, 42px);
-  font-weight: 800;
+.reel-title {
+  font-size: clamp(26px, 3.2vw, 48px);
+  font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 0.98;
+  margin-bottom: 6px;
+  transition: transform 0.4s var(--ease);
 }
-.ui-sub { font-size: 13.5px; line-height: 1.45; opacity: 0.72; max-width: 52ch; font-weight: 400; }
-
-/* Mini interactive UI widgets inside cards */
-.ui-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.ui-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-.ui-box {
-  padding: 12px 14px;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.04);
-}
-.live-frame.is-light .ui-box {
-  border-color: var(--line-light);
-  background: #ffffff;
-}
-.ui-box-k {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 5px;
-}
-.ui-box-v {
-  font-size: clamp(15px, 1.4vw, 19px);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-.ui-box-v.mono { font-family: var(--font-mono); font-size: 13.5px; }
-
-/* Auto-scrolling live ticker inside Amanah */
-.ticker-track {
-  overflow: hidden;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 8px 0;
-  white-space: nowrap;
-}
-.ticker-inner {
-  display: inline-flex;
-  gap: 28px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.03em;
-  color: rgba(255, 255, 255, 0.76);
-  animation: tickerScroll 18s linear infinite;
-}
-@keyframes tickerScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-
-/* Live JobTruth iframe container (real live site!) */
-.live-iframe-wrap {
-  position: relative;
-  width: 100%;
-  height: 290px;
-  overflow: hidden;
-  background: #ffffff;
-}
-.live-iframe-wrap iframe {
-  width: 200%;
-  height: 200%;
-  border: 0;
-  transform: scale(0.5);
-  transform-origin: 0 0;
-  background: #ffffff;
-}
-
-/* Interactive Tax Slider inside Tax-Slab Card */
-.tax-slider-row {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.tax-slider-top {
-  display: flex;
-  justify-content: space-between;
-  font-family: var(--font-mono);
-  font-size: 12px;
-}
-.tax-slider {
-  width: 100%;
-  accent-color: #ffffff;
-  cursor: pointer;
-}
-
-/* Card Footer Bar (Open Case + Live Site) */
-.card-foot {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.02);
-}
-.live-frame.is-light .card-foot {
-  border-top-color: var(--line-light);
-  background: #ffffff;
-}
-.card-foot-desc {
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.72);
+.work-card.is-wide .reel-title { font-size: clamp(32px, 4.4vw, 64px); }
+.reel-card:hover .reel-title { transform: translateX(6px); }
+.reel-desc {
+  font-size: clamp(13px, 1vw, 14.5px);
+  line-height: 1.45;
+  opacity: 0.8;
+  max-width: 48ch;
   font-weight: 400;
-  line-height: 1.4;
 }
-.live-frame.is-light .card-foot-desc { color: #3f3f46; }
-.card-foot-btn {
-  flex-shrink: 0;
+.reel-arrow {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 11.5px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  padding: 7px 14px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  transition: background 0.2s, color 0.2s;
+  white-space: nowrap;
+  transition: transform 0.35s var(--ease);
 }
-.card-foot-btn:hover { background: #ffffff; color: #000000; }
-.live-frame.is-light .card-foot-btn { border-color: #000000; color: #000000; }
-.live-frame.is-light .card-foot-btn:hover { background: #000000; color: #ffffff; }
+.reel-card:hover .reel-arrow { transform: translateX(5px); }
 
 /* ---------- SECTION 4: TOOLKIT + MONOCHROME REPULSION FIELD ---------- */
 .section-method {
@@ -917,11 +792,7 @@ img { display: block; max-width: 100%; }
   .hero-bottom-right { justify-content: flex-start; }
   .cinema-pin-wrap, .showreel-player { height: 54svh; min-height: 300px; }
   .works-stage { height: 110px; }
-  .ui-grid-3 { grid-template-columns: 1fr; }
-  .ui-grid-2 { grid-template-columns: 1fr; }
-  .chrome-url { display: none; }
-  .card-foot { flex-direction: column; align-items: flex-start; }
-  .card-foot-btn { width: 100%; text-align: center; }
+  .work-card.is-wide .reel-card, .reel-card { aspect-ratio: 4 / 3; }
   .about-row, .sheet-row { grid-template-columns: 1fr; gap: 5px; }
   .cursor-pill { display: none !important; }
   .pill-btn { width: 100%; justify-content: center; }
@@ -1051,61 +922,33 @@ img { display: block; max-width: 100%; }
 
     <div class="works-grid">
 
-      <!-- AMANAH: Interactive Live Site Preview -->
+      <!-- AMANAH -->
       <article class="work-card is-wide" data-card-reveal>
         <div class="work-card-head">
           <span class="title-work">Amanah</span>
           <div class="work-head-actions">
-            <a href="https://amanah-fi.vercel.app" target="_blank" rel="noopener" class="work-live-link">Visit live site ↗</a>
+            <a href="https://amanah-fi.vercel.app" target="_blank" rel="noopener" class="work-live-link">amanah-fi.vercel.app ↗</a>
             <span class="work-status">Live</span>
           </div>
         </div>
-        <div class="live-frame" data-auto-tabs="amanah">
-          <div class="browser-chrome">
-            <div class="chrome-dots"><span></span><span></span><span></span></div>
-            <span class="chrome-url">https://amanah-fi.vercel.app</span>
-            <div class="chrome-tabs">
-              <button type="button" class="chrome-tab is-active" data-tab="0">Home</button>
-              <button type="button" class="chrome-tab" data-tab="1">Tools</button>
-              <button type="button" class="chrome-tab" data-tab="2">Markets</button>
-            </div>
+        <button type="button" class="reel-card is-dark" data-case="amanah" data-cursor="Open Amanah →">
+          <canvas class="reel-card-canvas" data-art="amanah"></canvas>
+          <div class="reel-card-scrim"></div>
+          <div class="reel-card-top">
+            <span class="reel-meta">24 Tracks · 10 Tools · 100 Paisa Math</span>
+            <span class="reel-meta">Next.js · Finance</span>
           </div>
-          <div class="live-viewport">
-            <div class="preview-pane is-active" data-pane="0">
-              <div class="ui-hero-title">Amanah.</div>
-              <p class="ui-sub">Making finance and money easier. Conventional and Shariah-compliant literacy for Pakistan, 24 tracks, 45 lessons, 131 passing tests.</p>
-              <div class="ticker-track">
-                <div class="ticker-inner">
-                  <span>KMI-30 · LIVE</span><span>SBP POLICY RATE · 12.61%</span><span>GOLD 24K · 7.5 TOLA NISAB</span><span>1 PKR = 100 PAISA</span><span>FBR FY 2025–26</span>
-                  <span>KMI-30 · LIVE</span><span>SBP POLICY RATE · 12.61%</span><span>GOLD 24K · 7.5 TOLA NISAB</span><span>1 PKR = 100 PAISA</span><span>FBR FY 2025–26</span>
-                </div>
-              </div>
+          <div class="reel-card-bottom">
+            <div>
+              <div class="reel-title">Amanah.</div>
+              <p class="reel-desc">Conventional and Islamic personal finance platform for Pakistan with live benchmarks and 131 passing tests.</p>
             </div>
-            <div class="preview-pane" data-pane="1">
-              <div class="ui-grid-3">
-                <div class="ui-box"><div class="ui-box-k">Tax &amp; Wealth</div><div class="ui-box-v">FBR Salary &amp; CGT</div></div>
-                <div class="ui-box"><div class="ui-box-k">Shariah</div><div class="ui-box-v">Zakat &amp; KMI-30</div></div>
-                <div class="ui-box"><div class="ui-box-k">Everyday</div><div class="ui-box-v">Ledger &amp; Budget</div></div>
-              </div>
-              <p class="ui-sub">All 10 calculators run in discrete integer paisas (no floating-point drift) with local-first privacy in your browser.</p>
-            </div>
-            <div class="preview-pane" data-pane="2">
-              <div class="ui-grid-3">
-                <div class="ui-box"><div class="ui-box-k">Pakistan</div><div class="ui-box-v mono">13 Benchmarks</div></div>
-                <div class="ui-box"><div class="ui-box-k">Global &amp; FX</div><div class="ui-box-v mono">13 Corridors</div></div>
-                <div class="ui-box"><div class="ui-box-k">Fallback</div><div class="ui-box-v mono">Versioned JSON</div></div>
-              </div>
-              <p class="ui-sub">Automated hourly sync via /api/sync-rates with verified local fallback snapshots when upstream feeds go offline.</p>
-            </div>
+            <span class="reel-arrow">Open →</span>
           </div>
-          <div class="card-foot">
-            <p class="card-foot-desc">Conventional and Islamic personal finance platform for Pakistan.</p>
-            <button type="button" class="card-foot-btn" data-case="amanah">Read details →</button>
-          </div>
-        </div>
+        </button>
       </article>
 
-      <!-- FFC DCF: Interactive Valuation Sheet Preview -->
+      <!-- FFC DCF -->
       <article class="work-card" data-card-reveal>
         <div class="work-card-head">
           <span class="title-work">FFC DCF Model</span>
@@ -1114,116 +957,76 @@ img { display: block; max-width: 100%; }
             <span class="work-status">v2.0</span>
           </div>
         </div>
-        <div class="live-frame is-light" data-auto-tabs="dcf">
-          <div class="browser-chrome">
-            <div class="chrome-dots"><span></span><span></span><span></span></div>
-            <span class="chrome-url">FFC_DCF_Valuation_Model.xlsx</span>
-            <div class="chrome-tabs">
-              <button type="button" class="chrome-tab is-active" data-tab="0">Summary</button>
-              <button type="button" class="chrome-tab" data-tab="1">Bridge</button>
-              <button type="button" class="chrome-tab" data-tab="2">Reverse</button>
-            </div>
+        <button type="button" class="reel-card is-light" data-case="dcf" data-cursor="Open FFC DCF →">
+          <canvas class="reel-card-canvas" data-art="dcf"></canvas>
+          <div class="reel-card-scrim"></div>
+          <div class="reel-card-top">
+            <span class="reel-meta">PSX: FFC · PKR 486.27</span>
+            <span class="reel-meta">Python · Excel</span>
           </div>
-          <div class="live-viewport">
-            <div class="preview-pane is-active" data-pane="0">
-              <div class="ui-grid-2">
-                <div class="ui-box"><div class="ui-box-k">Market SOTP Fair Value</div><div class="ui-box-v mono">PKR 486.27</div></div>
-                <div class="ui-box"><div class="ui-box-k">Reference Price</div><div class="ui-box-v mono">PKR 574.00 (-15.3%)</div></div>
-                <div class="ui-box"><div class="ui-box-k">WACC Hurdle Rate</div><div class="ui-box-v mono">16.34%</div></div>
-                <div class="ui-box"><div class="ui-box-k">Book Bridge Floor</div><div class="ui-box-v mono">PKR 415.41</div></div>
-              </div>
+          <div class="reel-card-bottom">
+            <div>
+              <div class="reel-title">FFC DCF.</div>
+              <p class="reel-desc">9M 2026 rebased valuation model with Market SOTP bridge, Reverse DCF, and 8 linked Excel tabs.</p>
             </div>
-            <div class="preview-pane" data-pane="1">
-              <div class="ui-grid-2">
-                <div class="ui-box"><div class="ui-box-k">Operating EV</div><div class="ui-box-v mono">PKR 440.25 B</div></div>
-                <div class="ui-box"><div class="ui-box-k">T-Bills + Cash</div><div class="ui-box-v mono">+PKR 175.98 B</div></div>
-                <div class="ui-box"><div class="ui-box-k">Strategic SOTP</div><div class="ui-box-v mono">+PKR 212.40 B</div></div>
-                <div class="ui-box"><div class="ui-box-k">Debt + 17 Nov Div</div><div class="ui-box-v mono">-PKR 128.88 B</div></div>
-              </div>
-            </div>
-            <div class="preview-pane" data-pane="2">
-              <div class="ui-grid-2">
-                <div class="ui-box"><div class="ui-box-k">Implied g at 16.34%</div><div class="ui-box-v mono">8.38% (+338 bps)</div></div>
-                <div class="ui-box"><div class="ui-box-k">Implied WACC at 5%</div><div class="ui-box-v mono">13.87% (-247 bps)</div></div>
-              </div>
-              <p class="ui-sub">Rebased on 9M 2026 actuals across 1,439.02M diluted shares with 6 passing unit tests and 8 linked Excel tabs.</p>
-            </div>
+            <span class="reel-arrow">Open →</span>
           </div>
-          <div class="card-foot">
-            <p class="card-foot-desc">DCF and SOTP valuation of Fauji Fertilizer (PSX: FFC).</p>
-            <button type="button" class="card-foot-btn" data-case="dcf">Read details →</button>
-          </div>
-        </div>
+        </button>
       </article>
 
-      <!-- NIMUN'27: Interactive Multi-Portal Preview -->
+      <!-- NIMUN'27 HUB -->
       <article class="work-card" data-card-reveal>
         <div class="work-card-head">
           <span class="title-work">NIMUN'27 Hub</span>
           <div class="work-head-actions">
-            <a href="https://nimun.vercel.app" target="_blank" rel="noopener" class="work-live-link">Visit live site ↗</a>
+            <a href="https://nimun.vercel.app" target="_blank" rel="noopener" class="work-live-link">nimun.vercel.app ↗</a>
             <span class="work-status">Live</span>
           </div>
         </div>
-        <div class="live-frame" data-auto-tabs="nimun27">
-          <div class="browser-chrome">
-            <div class="chrome-dots"><span></span><span></span><span></span></div>
-            <span class="chrome-url">https://nimun.vercel.app/portal</span>
-            <div class="chrome-tabs">
-              <button type="button" class="chrome-tab is-active" data-tab="0">Portals</button>
-              <button type="button" class="chrome-tab" data-tab="1">CRM</button>
-            </div>
+        <button type="button" class="reel-card is-dark" data-case="nimun27" data-cursor="Open NIMUN'27 →">
+          <canvas class="reel-card-canvas" data-art="nimun27"></canvas>
+          <div class="reel-card-scrim"></div>
+          <div class="reel-card-top">
+            <span class="reel-meta">3 Portals · 276 Institutions</span>
+            <span class="reel-meta">CRM · PWA</span>
           </div>
-          <div class="live-viewport">
-            <div class="preview-pane is-active" data-pane="0">
-              <div class="ui-hero-title">NIMUN'27.</div>
-              <div class="ui-grid-3">
-                <div class="ui-box"><div class="ui-box-k">/app</div><div class="ui-box-v">Sponsorships</div></div>
-                <div class="ui-box"><div class="ui-box-k">/er</div><div class="ui-box-v">Ext. Relations</div></div>
-                <div class="ui-box"><div class="ui-box-k">/il</div><div class="ui-box-v">Int. Linkages</div></div>
-              </div>
+          <div class="reel-card-bottom">
+            <div>
+              <div class="reel-title">NIMUN'27.</div>
+              <p class="reel-desc">Outreach site and role-based multi-portal CRM across Sponsorships, External Relations, and International Linkages.</p>
             </div>
-            <div class="preview-pane" data-pane="1">
-              <div class="ui-grid-2">
-                <div class="ui-box"><div class="ui-box-k">Institutions</div><div class="ui-box-v mono">276 Verified</div></div>
-                <div class="ui-box"><div class="ui-box-k">Security</div><div class="ui-box-v mono">Server RBAC</div></div>
-              </div>
-              <p class="ui-sub">Team isolation across 3 wings, IMAP/SMTP official mail, signed MoUs, deliverables, and installable PWA.</p>
-            </div>
+            <span class="reel-arrow">Open →</span>
           </div>
-          <div class="card-foot">
-            <p class="card-foot-desc">Outreach site and 3-portal CRM built for NIMUN '27.</p>
-            <button type="button" class="card-foot-btn" data-case="nimun27">Read details →</button>
-          </div>
-        </div>
+        </button>
       </article>
 
-      <!-- JOBTRUTH: Real Live Embedded Site (allows iframe!) -->
+      <!-- JOBTRUTH -->
       <article class="work-card" data-card-reveal>
         <div class="work-card-head">
           <span class="title-work">JobTruth</span>
           <div class="work-head-actions">
-            <a href="https://job-tru.vercel.app" target="_blank" rel="noopener" class="work-live-link">Visit live site ↗</a>
+            <a href="https://job-tru.vercel.app" target="_blank" rel="noopener" class="work-live-link">job-tru.vercel.app ↗</a>
             <span class="work-status">Live</span>
           </div>
         </div>
-        <div class="live-frame is-light">
-          <div class="browser-chrome">
-            <div class="chrome-dots"><span></span><span></span><span></span></div>
-            <span class="chrome-url">https://job-tru.vercel.app</span>
-            <span class="mono-label" style="font-size:10px;">Live Embed</span>
+        <button type="button" class="reel-card is-light" data-case="jobtruth" data-cursor="Open JobTruth →">
+          <canvas class="reel-card-canvas" data-art="jobtruth"></canvas>
+          <div class="reel-card-scrim"></div>
+          <div class="reel-card-top">
+            <span class="reel-meta">DNS · RDAP · Extension</span>
+            <span class="reel-meta">FastAPI · Security</span>
           </div>
-          <div class="live-iframe-wrap">
-            <iframe src="https://job-tru.vercel.app" title="JobTruth live website preview" loading="lazy"></iframe>
+          <div class="reel-card-bottom">
+            <div>
+              <div class="reel-title">JobTruth.</div>
+              <p class="reel-desc">Checks job postings for scam signals, verifies employer domains, and shows exact quoted evidence.</p>
+            </div>
+            <span class="reel-arrow">Open →</span>
           </div>
-          <div class="card-foot">
-            <p class="card-foot-desc">Checks job postings for scam signals and verifies employer domains.</p>
-            <button type="button" class="card-foot-btn" data-case="jobtruth">Read details →</button>
-          </div>
-        </div>
+        </button>
       </article>
 
-      <!-- TAX-SLAB CALCULATOR: Real Live Interactive Calculator right in the card! -->
+      <!-- TAX-SLAB CALCULATOR -->
       <article class="work-card" data-card-reveal>
         <div class="work-card-head">
           <span class="title-work">Tax-Slab Calculator</span>
@@ -1232,31 +1035,21 @@ img { display: block; max-width: 100%; }
             <span class="work-status">v1.3</span>
           </div>
         </div>
-        <div class="live-frame">
-          <div class="browser-chrome">
-            <div class="chrome-dots"><span></span><span></span><span></span></div>
-            <span class="chrome-url">python3 main.py · FBR FY 2025–26</span>
-            <span class="mono-label" style="font-size:10px;">Interactive</span>
+        <button type="button" class="reel-card is-dark" data-case="tax" data-cursor="Open Tax-Slab →">
+          <canvas class="reel-card-canvas" data-art="tax"></canvas>
+          <div class="reel-card-scrim"></div>
+          <div class="reel-card-top">
+            <span class="reel-meta">FBR FY 2025–26 · 6 Slabs</span>
+            <span class="reel-meta">Python · CLI</span>
           </div>
-          <div class="live-viewport">
-            <div class="tax-slider-row">
-              <div class="tax-slider-top">
-                <span>Monthly Salary</span>
-                <strong id="tax-monthly-val">PKR 150,000</strong>
-              </div>
-              <input type="range" class="tax-slider" id="tax-slider" min="50000" max="1000000" step="10000" value="150000" aria-label="Monthly salary in PKR">
+          <div class="reel-card-bottom">
+            <div>
+              <div class="reel-title">Tax-Slab.</div>
+              <p class="reel-desc">Progressive salaried income tax calculator with 9% surcharge and unit tests for every bracket.</p>
             </div>
-            <div class="ui-grid-3">
-              <div class="ui-box"><div class="ui-box-k">Annual Tax</div><div class="ui-box-v mono" id="tax-owed">PKR 72,000</div></div>
-              <div class="ui-box"><div class="ui-box-k">Effective Rate</div><div class="ui-box-v mono" id="tax-rate">4.0%</div></div>
-              <div class="ui-box"><div class="ui-box-k">Take-Home / Yr</div><div class="ui-box-v mono" id="tax-net">PKR 1,728,000</div></div>
-            </div>
+            <span class="reel-arrow">Open →</span>
           </div>
-          <div class="card-foot">
-            <p class="card-foot-desc">Drag the slider to test FBR FY 2025–26 salaried slabs live.</p>
-            <button type="button" class="card-foot-btn" data-case="tax">Read details →</button>
-          </div>
-        </div>
+        </button>
       </article>
 
     </div>
@@ -1903,58 +1696,138 @@ window.addEventListener("DOMContentLoaded", function () {
     requestAnimationFrame(drawReel);
   }
 
-  /* ---------- 5. INTERACTIVE LIVE-SITE TABS + AUTO-DEMO WALKTHROUGH ---------- */
-  document.querySelectorAll("[data-auto-tabs]").forEach(function (frame) {
-    var tabs = Array.prototype.slice.call(frame.querySelectorAll(".chrome-tab"));
-    var panes = Array.prototype.slice.call(frame.querySelectorAll(".preview-pane"));
-    var cur = 0, paused = false;
-
-    function showTab(i) {
-      cur = i % tabs.length;
-      tabs.forEach(function (t, idx) { t.classList.toggle("is-active", idx === cur); });
-      panes.forEach(function (p, idx) { p.classList.toggle("is-active", idx === cur); });
+  /* ---------- 5. UNIFIED MONOCHROME VIDEO-LIKE ARTWORK FOR ALL 5 CARDS ----------
+     Single lightweight rAF loop, pauses off-screen, reacts smoothly to hover/cursor!
+  --------------------------------------------------------------------------- */
+  var cardArts = Array.prototype.slice.call(document.querySelectorAll(".reel-card-canvas")).map(function (cv) {
+    var card = cv.closest(".reel-card");
+    var st = { cv: cv, ctx: cv.getContext("2d"), art: cv.getAttribute("data-art"), w: 0, h: 0, t: Math.random() * 10, mx: 0.5, my: 0.5, speed: 1, visible: false };
+    if (card && !isTouch) {
+      card.addEventListener("mouseenter", function () { st.speed = 2.1; });
+      card.addEventListener("mouseleave", function () { st.speed = 1.0; st.mx = 0.5; st.my = 0.5; });
+      card.addEventListener("mousemove", function (e) {
+        var r = card.getBoundingClientRect();
+        st.mx = (e.clientX - r.left) / r.width;
+        st.my = (e.clientY - r.top) / r.height;
+      }, { passive: true });
     }
-    tabs.forEach(function (t, idx) {
-      t.addEventListener("click", function () { paused = true; showTab(idx); });
-    });
-    frame.addEventListener("mouseenter", function () { paused = true; });
-    frame.addEventListener("mouseleave", function () { paused = false; });
-
-    setInterval(function () {
-      if (!paused) showTab(cur + 1);
-    }, 3600);
+    return st;
   });
 
-  /* ---------- 6. LIVE FBR FY 2025-26 TAX SLIDER INSIDE CARD ---------- */
-  var taxSlider = document.getElementById("tax-slider");
-  if (taxSlider) {
-    var mVal = document.getElementById("tax-monthly-val");
-    var tOwed = document.getElementById("tax-owed");
-    var tRate = document.getElementById("tax-rate");
-    var tNet = document.getElementById("tax-net");
-
-    function updateTax() {
-      var monthly = parseInt(taxSlider.value, 10);
-      var annual = monthly * 12;
-      var tax = 0;
-      if (annual <= 600000) tax = 0;
-      else if (annual <= 1200000) tax = (annual - 600000) * 0.01;
-      else if (annual <= 2200000) tax = 6000 + (annual - 1200000) * 0.11;
-      else if (annual <= 3200000) tax = 116000 + (annual - 2200000) * 0.23;
-      else if (annual <= 4100000) tax = 346000 + (annual - 3200000) * 0.30;
-      else tax = 616000 + (annual - 4100000) * 0.35;
-      if (annual > 10000000) tax += tax * 0.09;
-      var rate = ((tax / annual) * 100).toFixed(1);
-      var net = Math.round(annual - tax);
-
-      mVal.textContent = "PKR " + monthly.toLocaleString("en-PK");
-      tOwed.textContent = "PKR " + Math.round(tax).toLocaleString("en-PK");
-      tRate.textContent = rate + "%";
-      tNet.textContent = "PKR " + net.toLocaleString("en-PK");
-    }
-    taxSlider.addEventListener("input", updateTax);
-    updateTax();
+  function resizeCardArts() {
+    var d = Math.min(window.devicePixelRatio || 1, 1.4);
+    cardArts.forEach(function (s) {
+      var r = s.cv.parentElement.getBoundingClientRect();
+      s.w = Math.max(1, r.width); s.h = Math.max(1, r.height);
+      s.cv.width = s.w * d; s.cv.height = s.h * d;
+      s.ctx.setTransform(d, 0, 0, d, 0, 0);
+    });
   }
+  resizeCardArts();
+  window.addEventListener("resize", resizeCardArts);
+
+  if ("IntersectionObserver" in window) {
+    var artIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var found = cardArts.find(function (s) { return s.cv === e.target; });
+        if (found) found.visible = e.isIntersecting;
+      });
+    }, { rootMargin: "120px" });
+    cardArts.forEach(function (s) { artIo.observe(s.cv); });
+  } else {
+    cardArts.forEach(function (s) { s.visible = true; });
+  }
+
+  var lastArtTs = performance.now();
+  function renderCardArts(ts) {
+    var dt = Math.min(0.05, (ts - lastArtTs) / 1000);
+    lastArtTs = ts;
+    cardArts.forEach(function (s) {
+      if (!s.visible || s.w < 10) return;
+      s.t += dt * s.speed;
+      var c = s.ctx, w = s.w, h = s.h, t = s.t;
+      var ox = (s.mx - 0.5) * 32, oy = (s.my - 0.5) * 22;
+
+      if (s.art === "amanah") {
+        // Liquid-silver flowing horizon waves + floating glass ledger planes on obsidian
+        c.fillStyle = "#070708"; c.fillRect(0, 0, w, h);
+        var gl = c.createRadialGradient(w * (0.55 + (s.mx - 0.5) * 0.25), h * (0.4 + (s.my - 0.5) * 0.2), 10, w * 0.5, h * 0.5, Math.max(w, h) * 0.65);
+        gl.addColorStop(0, "rgba(255,255,255,0.16)"); gl.addColorStop(1, "rgba(0,0,0,0)");
+        c.fillStyle = gl; c.fillRect(0, 0, w, h);
+        for (var l = 0; l < 6; l++) {
+          c.beginPath();
+          for (var x = 0; x <= w; x += 20) {
+            var y = h * (0.26 + l * 0.085) + Math.sin(x * 0.006 + t * 1.15 + l * 0.6) * 34 + oy * (l * 0.12);
+            if (x === 0) c.moveTo(x, y); else c.lineTo(x, y);
+          }
+          c.strokeStyle = "rgba(255,255,255," + (0.08 + l * 0.03) + ")";
+          c.lineWidth = 1.2; c.stroke();
+        }
+      } else if (s.art === "dcf") {
+        // Architectural Swiss valuation monoliths + rising smooth curve on alabaster
+        c.fillStyle = "#f4f3ef"; c.fillRect(0, 0, w, h);
+        c.strokeStyle = "rgba(0,0,0,0.06)"; c.lineWidth = 1;
+        for (var gy = 28; gy < h; gy += 28) { c.beginPath(); c.moveTo(0, gy); c.lineTo(w, gy); c.stroke(); }
+        [0.42, 0.54, 0.64, 0.76, 0.88, 0.52].forEach(function (v, i) {
+          var pulse = 0.86 + 0.14 * Math.sin(t * 1.4 - i * 0.55);
+          var bh = v * h * 0.44 * pulse, bw = w * 0.095, bx = w * 0.14 + i * (bw + w * 0.035) + ox * 0.25;
+          c.fillStyle = i === 5 ? "#0a0a0a" : "rgba(10,10,10,0.12)";
+          c.fillRect(bx, h * 0.66 - bh, bw, bh);
+        });
+        c.beginPath();
+        for (var x2 = w * 0.1; x2 <= w * 0.9; x2 += 14) {
+          var n = (x2 - w * 0.1) / (w * 0.8);
+          var y2 = h * 0.56 - Math.pow(n, 1.35) * h * 0.28 + Math.sin(t * 1.6 + n * 4) * 5 + oy * 0.3;
+          if (x2 === w * 0.1) c.moveTo(x2, y2); else c.lineTo(x2, y2);
+        }
+        c.strokeStyle = "#0a0a0a"; c.lineWidth = 1.8; c.stroke();
+      } else if (s.art === "nimun27") {
+        // Minimalist monochrome deep-space starfield + 3 concentric orbital rings
+        c.fillStyle = "#070708"; c.fillRect(0, 0, w, h);
+        for (var k = 0; k < 65; k++) {
+          var sx = ((k * 137 + t * (14 + (k % 4) * 10)) % (w + 20)) - 10, sy = (k * 71) % h;
+          c.fillStyle = "rgba(255,255,255," + (0.2 + (k % 4) * 0.16) + ")";
+          c.beginPath(); c.arc(sx, sy, (k % 3) * 0.6 + 0.6, 0, Math.PI * 2); c.fill();
+        }
+        var rcx = w * 0.64 + ox * 0.5, rcy = h * 0.44 + oy * 0.5;
+        for (var rr = 1; rr <= 3; rr++) {
+          var rad = rr * Math.min(w, h) * 0.135;
+          c.strokeStyle = "rgba(255,255,255," + (0.36 - rr * 0.08) + ")"; c.lineWidth = 1.2;
+          c.beginPath(); c.arc(rcx, rcy, rad, 0, Math.PI * 2); c.stroke();
+          var ang = t * (0.8 / rr) + rr * 2;
+          c.fillStyle = "#ffffff";
+          c.beginPath(); c.arc(rcx + Math.cos(ang) * rad, rcy + Math.sin(ang) * rad, 3.2, 0, Math.PI * 2); c.fill();
+        }
+      } else if (s.art === "jobtruth") {
+        // Precision monochrome radar sweep & concentric verification rings on alabaster
+        c.fillStyle = "#f4f3ef"; c.fillRect(0, 0, w, h);
+        var jcx = w * 0.62 + ox * 0.4, jcy = h * 0.44 + oy * 0.4;
+        for (var jr = 1; jr <= 4; jr++) {
+          c.strokeStyle = "rgba(10,10,10," + (0.16 - jr * 0.025) + ")"; c.lineWidth = 1;
+          c.beginPath(); c.arc(jcx, jcy, jr * Math.min(w, h) * 0.11, 0, Math.PI * 2); c.stroke();
+        }
+        var sweep = t * 1.1;
+        c.strokeStyle = "rgba(10,10,10,0.45)"; c.lineWidth = 1.5;
+        c.beginPath(); c.moveTo(jcx, jcy);
+        c.lineTo(jcx + Math.cos(sweep) * Math.min(w, h) * 0.44, jcy + Math.sin(sweep) * Math.min(w, h) * 0.44);
+        c.stroke();
+        var sy2 = (t * 54) % h;
+        c.strokeStyle = "rgba(10,10,10,0.14)"; c.lineWidth = 1;
+        c.beginPath(); c.moveTo(0, sy2); c.lineTo(w, sy2); c.stroke();
+      } else if (s.art === "tax") {
+        // Sculptural 6-tier monochrome progressive monoliths breathing in a wave
+        c.fillStyle = "#070708"; c.fillRect(0, 0, w, h);
+        [0.12, 0.22, 0.36, 0.54, 0.72, 0.90].forEach(function (sv, si) {
+          var wave = 0.8 + 0.2 * Math.sin(t * 1.7 - si * 0.55);
+          var sh = sv * h * 0.45 * wave, sbw = w * 0.095, sx = w * 0.14 + si * (sbw + w * 0.032) + ox * 0.25;
+          c.fillStyle = si === 5 ? "#ffffff" : "rgba(255,255,255," + (0.14 + si * 0.08) + ")";
+          c.fillRect(sx, h * 0.65 - sh, sbw, sh);
+        });
+      }
+    });
+    requestAnimationFrame(renderCardArts);
+  }
+  requestAnimationFrame(renderCardArts);
 
   /* ---------- 7. INTERACTIVE REPULSION FIELD (.formes-w) ---------- */
   var formesBox = document.getElementById("formes-w");
