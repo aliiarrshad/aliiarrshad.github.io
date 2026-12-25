@@ -542,10 +542,45 @@ img { display: block; max-width: 100%; }
 .about-row dt { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
 .about-row dd { font-size: 14.5px; line-height: 1.55; color: rgba(255, 255, 255, 0.85); font-weight: 400; }
 
-/* ---------- FOOTER ---------- */
-.section-footer { background: var(--black); color: var(--white); border-top: 1px solid var(--line-dark); padding: clamp(60px, 9vw, 128px) 0 28px; }
-.footer-cta-title { font-size: clamp(42px, 8vw, 124px); font-weight: 700; letter-spacing: -0.045em; line-height: 0.94; margin-bottom: clamp(22px, 3.5vw, 40px); }
-.footer-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: clamp(48px, 7vw, 96px); }
+/* ---------- FOOTER (Inverted Liquid-Paint Bookend) ---------- */
+.section-footer {
+  position: relative;
+  overflow: hidden;
+  contain: layout paint;
+  min-height: clamp(540px, 84svh, 780px);
+  background: var(--black);
+  color: var(--white);
+  border-top: 1px solid var(--line-dark);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(56px, 8vw, 96px) clamp(16px, 2.5vw, 36px) 24px;
+}
+.footer-inner {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #ffffff;
+  mix-blend-mode: difference;
+  pointer-events: none;
+}
+.footer-inner a, .footer-inner .hero-char { pointer-events: auto; }
+.footer-center { padding-block: clamp(28px, 5vw, 64px); }
+.footer-cta-title {
+  font-size: clamp(52px, 11vw, 152px);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 0.92;
+  margin-bottom: clamp(24px, 3.5vw, 40px);
+  color: #ffffff;
+}
+.footer-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .pill-btn {
   display: inline-flex;
   align-items: center;
@@ -558,23 +593,26 @@ img { display: block; max-width: 100%; }
   text-transform: uppercase;
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
-.pill-btn.primary { background: var(--white); color: var(--black); }
+.pill-btn.primary { background: #ffffff; color: #050505; }
 .pill-btn.primary:hover { background: #e5e5e5; }
-.pill-btn.outline { border: 1px solid rgba(255, 255, 255, 0.28); color: var(--white); }
-.pill-btn.outline:hover { border-color: var(--white); background: rgba(255, 255, 255, 0.08); }
+.pill-btn.outline { border: 1px solid rgba(255, 255, 255, 0.42); color: #ffffff; }
+.pill-btn.outline:hover { border-color: #ffffff; background: rgba(255, 255, 255, 0.12); }
 .footer-bottom {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  flex-wrap: wrap;
   gap: 10px;
   padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.03em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: #ffffff;
 }
+.footer-bottom-center { text-align: center; }
+.footer-bottom-right { text-align: right; }
+.footer-bottom a:hover { opacity: 0.65; }
 
 /* ---------- CASE STUDY SHEET ---------- */
 .sheet-backdrop {
@@ -671,6 +709,9 @@ img { display: block; max-width: 100%; }
   .about-row, .sheet-row { grid-template-columns: 1fr; gap: 4px; }
   .cursor-pill { display: none !important; }
   .pill-btn { width: 100%; justify-content: center; }
+  .section-footer { min-height: 76svh; }
+  .footer-bottom { grid-template-columns: 1fr; gap: 6px; }
+  .footer-bottom-center, .footer-bottom-right { text-align: left; }
   .formes-w { min-height: 150px; padding: 16px; }
 }
 </style>
@@ -1048,19 +1089,27 @@ img { display: block; max-width: 100%; }
   </div>
 </section>
 
-<!-- 6. FOOTER -->
+<!-- 6. FOOTER (Inverted Liquid-Paint Reveal) -->
 <footer class="section-footer" id="contact">
-  <div class="container">
-    <h2 class="footer-cta-title" data-split-words>Let’s talk.</h2>
-    <div class="footer-actions" data-fade-up>
-      <a href="mailto:ali015421@gmail.com" class="pill-btn primary" data-magnetic>Email me →</a>
-      <a href="https://github.com/aliiarrshad" target="_blank" rel="noopener" class="pill-btn outline" data-magnetic>GitHub ↗</a>
-      <a href="https://www.linkedin.com/in/aliiarshad" target="_blank" rel="noopener" class="pill-btn outline" data-magnetic>LinkedIn ↗</a>
+  <canvas class="hero-reveal-canvas" id="footer-reveal-canvas" aria-hidden="true"></canvas>
+  <div class="footer-inner">
+    <div class="hero-meta-top">
+      <span class="status-pill"><span class="status-dot"></span>Available for roles</span>
     </div>
-    <span data-sep></span>
+
+    <div class="footer-center">
+      <h2 class="footer-cta-title" id="footer-wordmark">let’s talk.</h2>
+      <div class="footer-actions" data-fade-up>
+        <a href="mailto:ali015421@gmail.com" class="pill-btn primary" data-magnetic>Email me →</a>
+        <a href="https://github.com/aliiarrshad" target="_blank" rel="noopener" class="pill-btn outline" data-magnetic>GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/aliiarshad" target="_blank" rel="noopener" class="pill-btn outline" data-magnetic>LinkedIn ↗</a>
+      </div>
+    </div>
+
     <div class="footer-bottom">
       <span>©2026 Ali Arshad</span>
-      <span>Islamabad, Pakistan</span>
+      <a href="#top" class="footer-bottom-center">Back to top ↑</a>
+      <span class="footer-bottom-right">Islamabad, Pakistan</span>
     </div>
   </div>
 </footer>
@@ -1223,235 +1272,237 @@ window.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  /* ---------- 2. GPU WEBGL NAVIER-STOKES LIQUID PAINT HERO (Auto-Sleeps When Idle!) ---------- */
-  var revealCanvas = document.getElementById("hero-reveal-canvas");
-  var heroEl = document.getElementById("top");
-  var heroVisible = true;
-  if ("IntersectionObserver" in window && heroEl) {
-    new IntersectionObserver(function (entries) { heroVisible = entries[0].isIntersecting; }, { threshold: 0 }).observe(heroEl);
-  }
+  /* ---------- 2. GPU WEBGL NAVIER-STOKES LIQUID PAINT (Reusable for Hero + Inverted Footer) ---------- */
+  function initWebGLFluidReveal(canvasEl, containerEl, inverted) {
+    if (!canvasEl || !containerEl) return;
+    var gl = canvasEl.getContext("webgl2", { alpha: true, antialias: false, premultipliedAlpha: false, depth: false, stencil: false });
+    var isWebGL2 = !!gl;
+    if (!gl) gl = canvasEl.getContext("webgl", { alpha: true, antialias: false, premultipliedAlpha: false, depth: false, stencil: false });
+    if (!gl) return;
 
-  if (revealCanvas && heroEl) {
-    (function initWebGLFluidReveal() {
-      var gl = revealCanvas.getContext("webgl2", { alpha: true, antialias: false, premultipliedAlpha: false, depth: false, stencil: false });
-      var isWebGL2 = !!gl;
-      if (!gl) gl = revealCanvas.getContext("webgl", { alpha: true, antialias: false, premultipliedAlpha: false, depth: false, stencil: false });
-      if (!gl) return;
+    var isVisible = true;
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) { isVisible = entries[0].isIntersecting; }, { threshold: 0 }).observe(containerEl);
+    }
 
-      var extHalfFloat = isWebGL2
-        ? (gl.getExtension("EXT_color_buffer_float") || gl.getExtension("EXT_color_buffer_half_float"))
-        : gl.getExtension("OES_texture_half_float");
-      var extLinear = isWebGL2
-        ? (gl.getExtension("OES_texture_float_linear") || gl.getExtension("OES_texture_half_float_linear"))
-        : gl.getExtension("OES_texture_half_float_linear");
-      var texType = isWebGL2 ? (extHalfFloat ? gl.HALF_FLOAT : gl.UNSIGNED_BYTE) : (extHalfFloat ? extHalfFloat.HALF_FLOAT_OES : gl.UNSIGNED_BYTE);
-      var internalFmt = isWebGL2 ? (extHalfFloat ? gl.RGBA16F : gl.RGBA8) : gl.RGBA;
-      var filterMode = extLinear || isWebGL2 ? gl.LINEAR : gl.NEAREST;
+    var extHalfFloat = isWebGL2
+      ? (gl.getExtension("EXT_color_buffer_float") || gl.getExtension("EXT_color_buffer_half_float"))
+      : gl.getExtension("OES_texture_half_float");
+    var extLinear = isWebGL2
+      ? (gl.getExtension("OES_texture_float_linear") || gl.getExtension("OES_texture_half_float_linear"))
+      : gl.getExtension("OES_texture_half_float_linear");
+    var texType = isWebGL2 ? (extHalfFloat ? gl.HALF_FLOAT : gl.UNSIGNED_BYTE) : (extHalfFloat ? extHalfFloat.HALF_FLOAT_OES : gl.UNSIGNED_BYTE);
+    var internalFmt = isWebGL2 ? (extHalfFloat ? gl.RGBA16F : gl.RGBA8) : gl.RGBA;
+    var filterMode = extLinear || isWebGL2 ? gl.LINEAR : gl.NEAREST;
 
-      var baseVert = "attribute vec2 aPos; varying vec2 vUv; void main(){ vUv = aPos * 0.5 + 0.5; gl_Position = vec4(aPos, 0.0, 1.0); }";
-      var splatFrag = "precision highp float; varying vec2 vUv; uniform sampler2D uTarget; uniform float uAspect; uniform vec2 uPoint; uniform vec3 uColor; uniform float uRadius; void main(){ vec2 p = vUv - uPoint; p.x *= uAspect; vec3 splat = exp(-dot(p, p) / uRadius) * uColor; gl_FragColor = vec4(texture2D(uTarget, vUv).xyz + splat, 1.0); }";
-      var advectFrag = "precision highp float; varying vec2 vUv; uniform sampler2D uVelocity; uniform sampler2D uSource; uniform vec2 uTexelSize; uniform float uDt; uniform float uDissipation; void main(){ vec2 coord = vUv - uDt * texture2D(uVelocity, vUv).xy * uTexelSize; gl_FragColor = uDissipation * texture2D(uSource, coord); }";
-      var divFrag = "precision highp float; varying vec2 vUv; uniform sampler2D uVelocity; uniform vec2 uTexelSize; void main(){ float L = texture2D(uVelocity, vUv - vec2(uTexelSize.x, 0.0)).x; float R = texture2D(uVelocity, vUv + vec2(uTexelSize.x, 0.0)).x; float T = texture2D(uVelocity, vUv + vec2(0.0, uTexelSize.y)).y; float B = texture2D(uVelocity, vUv - vec2(0.0, uTexelSize.y)).y; gl_FragColor = vec4(0.5 * (R - L + T - B), 0.0, 0.0, 1.0); }";
-      var pressFrag = "precision highp float; varying vec2 vUv; uniform sampler2D uPressure; uniform sampler2D uDivergence; uniform vec2 uTexelSize; void main(){ float L = texture2D(uPressure, vUv - vec2(uTexelSize.x, 0.0)).x; float R = texture2D(uPressure, vUv + vec2(uTexelSize.x, 0.0)).x; float T = texture2D(uPressure, vUv + vec2(0.0, uTexelSize.y)).x; float B = texture2D(uPressure, vUv - vec2(0.0, uTexelSize.y)).x; float div = texture2D(uDivergence, vUv).x; gl_FragColor = vec4((L + R + B + T - div) * 0.25, 0.0, 0.0, 1.0); }";
-      var gradFrag = "precision highp float; varying vec2 vUv; uniform sampler2D uPressure; uniform sampler2D uVelocity; uniform vec2 uTexelSize; void main(){ float L = texture2D(uPressure, vUv - vec2(uTexelSize.x, 0.0)).x; float R = texture2D(uPressure, vUv + vec2(uTexelSize.x, 0.0)).x; float T = texture2D(uPressure, vUv + vec2(0.0, uTexelSize.y)).x; float B = texture2D(uPressure, vUv - vec2(0.0, uTexelSize.y)).x; gl_FragColor = vec4(texture2D(uVelocity, vUv).xy - vec2(R - L, T - B), 0.0, 1.0); }";
-      var displayFrag = [
-        "precision highp float; varying vec2 vUv; uniform sampler2D uDye; uniform float uTime; uniform float uAspect;",
-        "void main(){",
-        "  float dye = texture2D(uDye, vUv).r;",
-        "  float raw = dye * 3.9;",
-        "  float mask = smoothstep(0.46, 0.485, raw);",
-        "  if (mask < 0.005) discard;",
-        "  vec2 c = vec2(0.5 + 0.14 * cos(uTime * 0.45), 0.5 + 0.12 * sin(uTime * 0.6));",
-        "  float d = length((vUv - c) * vec2(uAspect, 1.0));",
-        "  float sheen = exp(-d * 2.1) * 0.24;",
-        "  float wave = sin(vUv.x * 10.0 + uTime * 1.1 + sin(vUv.y * 6.0 - uTime * 0.7)) * 0.5 + 0.5;",
-        "  float ribbon = smoothstep(0.94, 0.995, wave) * 0.18;",
-        "  float edge = smoothstep(0.46, 0.50, raw) - smoothstep(0.50, 0.58, raw);",
-        "  gl_FragColor = vec4(vec3(0.03 + sheen + ribbon + edge * 0.14), mask);",
-        "}"
-      ].join("\n");
+    var baseVert = "attribute vec2 aPos; varying vec2 vUv; void main(){ vUv = aPos * 0.5 + 0.5; gl_Position = vec4(aPos, 0.0, 1.0); }";
+    var splatFrag = "precision highp float; varying vec2 vUv; uniform sampler2D uTarget; uniform float uAspect; uniform vec2 uPoint; uniform vec3 uColor; uniform float uRadius; void main(){ vec2 p = vUv - uPoint; p.x *= uAspect; vec3 splat = exp(-dot(p, p) / uRadius) * uColor; gl_FragColor = vec4(texture2D(uTarget, vUv).xyz + splat, 1.0); }";
+    var advectFrag = "precision highp float; varying vec2 vUv; uniform sampler2D uVelocity; uniform sampler2D uSource; uniform vec2 uTexelSize; uniform float uDt; uniform float uDissipation; void main(){ vec2 coord = vUv - uDt * texture2D(uVelocity, vUv).xy * uTexelSize; gl_FragColor = uDissipation * texture2D(uSource, coord); }";
+    var divFrag = "precision highp float; varying vec2 vUv; uniform sampler2D uVelocity; uniform vec2 uTexelSize; void main(){ float L = texture2D(uVelocity, vUv - vec2(uTexelSize.x, 0.0)).x; float R = texture2D(uVelocity, vUv + vec2(uTexelSize.x, 0.0)).x; float T = texture2D(uVelocity, vUv + vec2(0.0, uTexelSize.y)).y; float B = texture2D(uVelocity, vUv - vec2(0.0, uTexelSize.y)).y; gl_FragColor = vec4(0.5 * (R - L + T - B), 0.0, 0.0, 1.0); }";
+    var pressFrag = "precision highp float; varying vec2 vUv; uniform sampler2D uPressure; uniform sampler2D uDivergence; uniform vec2 uTexelSize; void main(){ float L = texture2D(uPressure, vUv - vec2(uTexelSize.x, 0.0)).x; float R = texture2D(uPressure, vUv + vec2(uTexelSize.x, 0.0)).x; float T = texture2D(uPressure, vUv + vec2(0.0, uTexelSize.y)).x; float B = texture2D(uPressure, vUv - vec2(0.0, uTexelSize.y)).x; float div = texture2D(uDivergence, vUv).x; gl_FragColor = vec4((L + R + B + T - div) * 0.25, 0.0, 0.0, 1.0); }";
+    var gradFrag = "precision highp float; varying vec2 vUv; uniform sampler2D uPressure; uniform sampler2D uVelocity; uniform vec2 uTexelSize; void main(){ float L = texture2D(uPressure, vUv - vec2(uTexelSize.x, 0.0)).x; float R = texture2D(uPressure, vUv + vec2(uTexelSize.x, 0.0)).x; float T = texture2D(uPressure, vUv + vec2(0.0, uTexelSize.y)).x; float B = texture2D(uPressure, vUv - vec2(0.0, uTexelSize.y)).x; gl_FragColor = vec4(texture2D(uVelocity, vUv).xy - vec2(R - L, T - B), 0.0, 1.0); }";
+    var displayFrag = [
+      "precision highp float; varying vec2 vUv; uniform sampler2D uDye; uniform float uTime; uniform float uAspect; uniform float uInvert;",
+      "void main(){",
+      "  float dye = texture2D(uDye, vUv).r;",
+      "  float raw = dye * 3.9;",
+      "  float mask = smoothstep(0.46, 0.485, raw);",
+      "  if (mask < 0.005) discard;",
+      "  vec2 c = vec2(0.5 + 0.14 * cos(uTime * 0.45), 0.5 + 0.12 * sin(uTime * 0.6));",
+      "  float d = length((vUv - c) * vec2(uAspect, 1.0));",
+      "  float sheen = exp(-d * 2.1) * 0.24;",
+      "  float wave = sin(vUv.x * 10.0 + uTime * 1.1 + sin(vUv.y * 6.0 - uTime * 0.7)) * 0.5 + 0.5;",
+      "  float ribbon = smoothstep(0.94, 0.995, wave) * 0.18;",
+      "  float edge = smoothstep(0.46, 0.50, raw) - smoothstep(0.50, 0.58, raw);",
+      "  vec3 darkPaint = vec3(0.03 + sheen + ribbon + edge * 0.14);",
+      "  vec3 lightPaint = vec3(0.97 - sheen * 0.35 - ribbon * 0.22 - edge * 0.12);",
+      "  gl_FragColor = vec4(mix(darkPaint, lightPaint, uInvert), mask);",
+      "}"
+    ].join("\n");
 
-      function compile(type, src) { var sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh); return sh; }
-      function makeProg(fragSrc) {
-        var p = gl.createProgram();
-        gl.attachShader(p, compile(gl.VERTEX_SHADER, baseVert));
-        gl.attachShader(p, compile(gl.FRAGMENT_SHADER, fragSrc));
-        gl.linkProgram(p);
-        var u = {}, cnt = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
-        for (var i = 0; i < cnt; i++) { var info = gl.getActiveUniform(p, i); u[info.name] = gl.getUniformLocation(p, info.name); }
-        return { p: p, u: u };
-      }
+    function compile(type, src) { var sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh); return sh; }
+    function makeProg(fragSrc) {
+      var p = gl.createProgram();
+      gl.attachShader(p, compile(gl.VERTEX_SHADER, baseVert));
+      gl.attachShader(p, compile(gl.FRAGMENT_SHADER, fragSrc));
+      gl.linkProgram(p);
+      var u = {}, cnt = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+      for (var i = 0; i < cnt; i++) { var info = gl.getActiveUniform(p, i); u[info.name] = gl.getUniformLocation(p, info.name); }
+      return { p: p, u: u };
+    }
 
-      var splatP = makeProg(splatFrag), advectP = makeProg(advectFrag), divP = makeProg(divFrag), pressP = makeProg(pressFrag), gradP = makeProg(gradFrag), dispP = makeProg(displayFrag);
-      var buf = gl.createBuffer();
-      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+    var splatP = makeProg(splatFrag), advectP = makeProg(advectFrag), divP = makeProg(divFrag), pressP = makeProg(pressFrag), gradP = makeProg(gradFrag), dispP = makeProg(displayFrag);
+    var buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
 
-      function blit(target) {
-        gl.bindFramebuffer(gl.FRAMEBUFFER, target ? target.fbo : null);
-        gl.viewport(0, 0, target ? target.w : revealCanvas.width, target ? target.h : revealCanvas.height);
-        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-      }
-      function createFBO(w, h, filt) {
-        var tex = gl.createTexture();
-        gl.bindTexture(gl.TEXTURE_2D, tex);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, filt);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, filt);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-        gl.texImage2D(gl.TEXTURE_2D, 0, internalFmt, w, h, 0, gl.RGBA, texType, null);
-        var fbo = gl.createFramebuffer();
-        gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
-        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
-        return { tex: tex, fbo: fbo, w: w, h: h };
-      }
-      function createDouble(w, h, filt) {
-        var a = createFBO(w, h, filt), b = createFBO(w, h, filt);
-        return { read: a, write: b, swap: function () { var t = this.read; this.read = this.write; this.write = t; } };
-      }
+    function blit(target) {
+      gl.bindFramebuffer(gl.FRAMEBUFFER, target ? target.fbo : null);
+      gl.viewport(0, 0, target ? target.w : canvasEl.width, target ? target.h : canvasEl.height);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
+    function createFBO(w, h, filt) {
+      var tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, filt);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, filt);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texImage2D(gl.TEXTURE_2D, 0, internalFmt, w, h, 0, gl.RGBA, texType, null);
+      var fbo = gl.createFramebuffer();
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+      return { tex: tex, fbo: fbo, w: w, h: h };
+    }
+    function createDouble(w, h, filt) {
+      var a = createFBO(w, h, filt), b = createFBO(w, h, filt);
+      return { read: a, write: b, swap: function () { var t = this.read; this.read = this.write; this.write = t; } };
+    }
 
-      var aspect = 1;
-      function resizeFluid() {
-        var r = heroEl.getBoundingClientRect();
-        var dpr = Math.min(window.devicePixelRatio || 1, 1.35);
-        revealCanvas.width = Math.max(1, Math.floor(r.width * dpr));
-        revealCanvas.height = Math.max(1, Math.floor(r.height * dpr));
-        aspect = revealCanvas.width / revealCanvas.height;
-      }
-      resizeFluid();
-      window.addEventListener("resize", resizeFluid);
+    var aspect = 1;
+    function resizeFluid() {
+      var r = containerEl.getBoundingClientRect();
+      var dpr = Math.min(window.devicePixelRatio || 1, 1.35);
+      canvasEl.width = Math.max(1, Math.floor(r.width * dpr));
+      canvasEl.height = Math.max(1, Math.floor(r.height * dpr));
+      aspect = canvasEl.width / canvasEl.height;
+    }
+    resizeFluid();
+    window.addEventListener("resize", resizeFluid);
 
-      function gridDims(base) {
-        var a = Math.max(0.42, Math.min(2.4, aspect));
-        return a < 1
-          ? { w: base, h: Math.round(base / a) }
-          : { w: Math.round(base * a), h: base };
-      }
-      var simDim = gridDims(isTouch ? 64 : 96);
-      var dyeDim = gridDims(isTouch ? 144 : 200);
-      var velocity = createDouble(simDim.w, simDim.h, filterMode);
-      var pressure = createDouble(simDim.w, simDim.h, gl.NEAREST);
-      var dye = createDouble(dyeDim.w, dyeDim.h, filterMode);
-      var divergence = createFBO(simDim.w, simDim.h, gl.NEAREST);
+    function gridDims(base) {
+      var a = Math.max(0.42, Math.min(2.4, aspect));
+      return a < 1
+        ? { w: base, h: Math.round(base / a) }
+        : { w: Math.round(base * a), h: base };
+    }
+    var simDim = gridDims(isTouch ? 64 : 96);
+    var dyeDim = gridDims(isTouch ? 144 : 200);
+    var velocity = createDouble(simDim.w, simDim.h, filterMode);
+    var pressure = createDouble(simDim.w, simDim.h, gl.NEAREST);
+    var dye = createDouble(dyeDim.w, dyeDim.h, filterMode);
+    var divergence = createFBO(simDim.w, simDim.h, gl.NEAREST);
 
-      function bindPos(prog) {
-        gl.useProgram(prog.p);
-        var loc = gl.getAttribLocation(prog.p, "aPos");
-        gl.enableVertexAttribArray(loc);
-        gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-      }
+    function bindPos(prog) {
+      gl.useProgram(prog.p);
+      var loc = gl.getAttribLocation(prog.p, "aPos");
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    }
 
-      var prevM = null, splatQueue = [], activeUntil = 0;
-      function pushPointer(clientX, clientY, isStart) {
-        var r = heroEl.getBoundingClientRect();
-        var x = (clientX - r.left) / r.width;
-        var y = 1.0 - (clientY - r.top) / r.height;
-        activeUntil = performance.now() + 4500;
-        if (!prevM || isStart) {
-          prevM = { x: x, y: y };
-          if (isStart) splatQueue.push({ x: x, y: y, dx: 0, dy: 0 });
-          return;
-        }
-        var dx = x - prevM.x, dy = y - prevM.y;
-        var dist = Math.hypot(dx * aspect, dy);
-        if (dist > 0.0008) {
-          var steps = Math.min(5, Math.max(1, Math.ceil(dist / 0.014)));
-          for (var s = 1; s <= steps; s++) {
-            var t = s / steps;
-            splatQueue.push({
-              x: prevM.x + dx * t,
-              y: prevM.y + dy * t,
-              dx: dx / steps,
-              dy: dy / steps
-            });
-          }
-          if (splatQueue.length > 18) splatQueue.splice(0, splatQueue.length - 18);
-        }
+    var prevM = null, splatQueue = [], activeUntil = 0;
+    function pushPointer(clientX, clientY, isStart) {
+      var r = containerEl.getBoundingClientRect();
+      var x = (clientX - r.left) / r.width;
+      var y = 1.0 - (clientY - r.top) / r.height;
+      activeUntil = performance.now() + 4500;
+      if (!prevM || isStart) {
         prevM = { x: x, y: y };
+        if (isStart) splatQueue.push({ x: x, y: y, dx: 0, dy: 0 });
+        return;
       }
+      var dx = x - prevM.x, dy = y - prevM.y;
+      var dist = Math.hypot(dx * aspect, dy);
+      if (dist > 0.0008) {
+        var steps = Math.min(5, Math.max(1, Math.ceil(dist / 0.014)));
+        for (var s = 1; s <= steps; s++) {
+          var t = s / steps;
+          splatQueue.push({
+            x: prevM.x + dx * t,
+            y: prevM.y + dy * t,
+            dx: dx / steps,
+            dy: dy / steps
+          });
+        }
+        if (splatQueue.length > 18) splatQueue.splice(0, splatQueue.length - 18);
+      }
+      prevM = { x: x, y: y };
+    }
 
-      heroEl.addEventListener("mousemove", function (e) { pushPointer(e.clientX, e.clientY, false); }, { passive: true });
-      heroEl.addEventListener("mouseleave", function () { prevM = null; });
-      heroEl.addEventListener("touchstart", function (e) { if (e.touches.length) pushPointer(e.touches[0].clientX, e.touches[0].clientY, true); }, { passive: true });
-      heroEl.addEventListener("touchmove", function (e) { if (e.touches.length) pushPointer(e.touches[0].clientX, e.touches[0].clientY, false); }, { passive: true });
-      heroEl.addEventListener("touchend", function () { prevM = null; }, { passive: true });
+    containerEl.addEventListener("mousemove", function (e) { pushPointer(e.clientX, e.clientY, false); }, { passive: true });
+    containerEl.addEventListener("mouseleave", function () { prevM = null; });
+    containerEl.addEventListener("touchstart", function (e) { if (e.touches.length) pushPointer(e.touches[0].clientX, e.touches[0].clientY, true); }, { passive: true });
+    containerEl.addEventListener("touchmove", function (e) { if (e.touches.length) pushPointer(e.touches[0].clientX, e.touches[0].clientY, false); }, { passive: true });
+    containerEl.addEventListener("touchend", function () { prevM = null; }, { passive: true });
 
-      function splat(x, y, dx, dy) {
-        var radiusScale = aspect < 1 ? Math.max(0.26, aspect * aspect * 1.45) : 1;
-        var force = aspect < 1 ? 3200 : 4200;
-        bindPos(splatP);
+    function splat(x, y, dx, dy) {
+      var radiusScale = aspect < 1 ? Math.max(0.26, aspect * aspect * 1.45) : 1;
+      var force = aspect < 1 ? 3200 : 4200;
+      bindPos(splatP);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, velocity.read.tex);
+      gl.uniform1i(splatP.u.uTarget, 0); gl.uniform1f(splatP.u.uAspect, aspect);
+      gl.uniform2f(splatP.u.uPoint, x, y); gl.uniform3f(splatP.u.uColor, dx * force, dy * force, 0);
+      gl.uniform1f(splatP.u.uRadius, 0.002 * radiusScale);
+      blit(velocity.write); velocity.swap();
+
+      gl.bindTexture(gl.TEXTURE_2D, dye.read.tex);
+      gl.uniform3f(splatP.u.uColor, 0.95, 0.95, 0.95);
+      gl.uniform1f(splatP.u.uRadius, 0.0026 * radiusScale);
+      blit(dye.write); dye.swap();
+    }
+
+    var fTime = 0, lastFTs = performance.now(), wasCleared = true;
+    function stepFluid(ts) {
+      var dt = Math.min(0.033, (ts - lastFTs) / 1000);
+      lastFTs = ts;
+
+      if (isVisible && ts < activeUntil) {
+        wasCleared = false;
+        fTime += dt;
+        while (splatQueue.length) { var sp = splatQueue.shift(); splat(sp.x, sp.y, sp.dx, sp.dy); }
+
+        var simTx = 1 / velocity.read.w, simTy = 1 / velocity.read.h;
+        var dyeTx = 1 / dye.read.w, dyeTy = 1 / dye.read.h;
+
+        bindPos(divP);
         gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, velocity.read.tex);
-        gl.uniform1i(splatP.u.uTarget, 0); gl.uniform1f(splatP.u.uAspect, aspect);
-        gl.uniform2f(splatP.u.uPoint, x, y); gl.uniform3f(splatP.u.uColor, dx * force, dy * force, 0);
-        gl.uniform1f(splatP.u.uRadius, 0.002 * radiusScale);
+        gl.uniform1i(divP.u.uVelocity, 0); gl.uniform2f(divP.u.uTexelSize, simTx, simTy);
+        blit(divergence);
+
+        bindPos(pressP);
+        gl.uniform2f(pressP.u.uTexelSize, simTx, simTy);
+        gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, divergence.tex); gl.uniform1i(pressP.u.uDivergence, 1);
+        for (var it = 0; it < 10; it++) {
+          gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, pressure.read.tex); gl.uniform1i(pressP.u.uPressure, 0);
+          blit(pressure.write); pressure.swap();
+        }
+
+        bindPos(gradP);
+        gl.uniform2f(gradP.u.uTexelSize, simTx, simTy);
+        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, pressure.read.tex); gl.uniform1i(gradP.u.uPressure, 0);
+        gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, velocity.read.tex); gl.uniform1i(gradP.u.uVelocity, 1);
         blit(velocity.write); velocity.swap();
 
-        gl.bindTexture(gl.TEXTURE_2D, dye.read.tex);
-        gl.uniform3f(splatP.u.uColor, 0.95, 0.95, 0.95);
-        gl.uniform1f(splatP.u.uRadius, 0.0026 * radiusScale);
+        bindPos(advectP);
+        gl.uniform2f(advectP.u.uTexelSize, simTx, simTy); gl.uniform1f(advectP.u.uDt, dt); gl.uniform1f(advectP.u.uDissipation, 0.962);
+        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, velocity.read.tex); gl.uniform1i(advectP.u.uVelocity, 0);
+        gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, velocity.read.tex); gl.uniform1i(advectP.u.uSource, 1);
+        blit(velocity.write); velocity.swap();
+
+        gl.uniform2f(advectP.u.uTexelSize, dyeTx, dyeTy); gl.uniform1f(advectP.u.uDissipation, 0.985);
+        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, velocity.read.tex); gl.uniform1i(advectP.u.uVelocity, 0);
+        gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, dye.read.tex); gl.uniform1i(advectP.u.uSource, 1);
         blit(dye.write); dye.swap();
-      }
 
-      var fTime = 0, lastFTs = performance.now(), wasCleared = true;
-      function stepFluid(ts) {
-        var dt = Math.min(0.033, (ts - lastFTs) / 1000);
-        lastFTs = ts;
-
-        if (heroVisible && ts < activeUntil) {
-          wasCleared = false;
-          fTime += dt;
-          while (splatQueue.length) { var sp = splatQueue.shift(); splat(sp.x, sp.y, sp.dx, sp.dy); }
-
-          var simTx = 1 / velocity.read.w, simTy = 1 / velocity.read.h;
-          var dyeTx = 1 / dye.read.w, dyeTy = 1 / dye.read.h;
-
-          bindPos(divP);
-          gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, velocity.read.tex);
-          gl.uniform1i(divP.u.uVelocity, 0); gl.uniform2f(divP.u.uTexelSize, simTx, simTy);
-          blit(divergence);
-
-          bindPos(pressP);
-          gl.uniform2f(pressP.u.uTexelSize, simTx, simTy);
-          gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, divergence.tex); gl.uniform1i(pressP.u.uDivergence, 1);
-          for (var it = 0; it < 10; it++) {
-            gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, pressure.read.tex); gl.uniform1i(pressP.u.uPressure, 0);
-            blit(pressure.write); pressure.swap();
-          }
-
-          bindPos(gradP);
-          gl.uniform2f(gradP.u.uTexelSize, simTx, simTy);
-          gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, pressure.read.tex); gl.uniform1i(gradP.u.uPressure, 0);
-          gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, velocity.read.tex); gl.uniform1i(gradP.u.uVelocity, 1);
-          blit(velocity.write); velocity.swap();
-
-          bindPos(advectP);
-          gl.uniform2f(advectP.u.uTexelSize, simTx, simTy); gl.uniform1f(advectP.u.uDt, dt); gl.uniform1f(advectP.u.uDissipation, 0.962);
-          gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, velocity.read.tex); gl.uniform1i(advectP.u.uVelocity, 0);
-          gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, velocity.read.tex); gl.uniform1i(advectP.u.uSource, 1);
-          blit(velocity.write); velocity.swap();
-
-          gl.uniform2f(advectP.u.uTexelSize, dyeTx, dyeTy); gl.uniform1f(advectP.u.uDissipation, 0.985);
-          gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, velocity.read.tex); gl.uniform1i(advectP.u.uVelocity, 0);
-          gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, dye.read.tex); gl.uniform1i(advectP.u.uSource, 1);
-          blit(dye.write); dye.swap();
-
-          gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-          gl.viewport(0, 0, revealCanvas.width, revealCanvas.height);
-          gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-          bindPos(dispP);
-          gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, dye.read.tex);
-          gl.uniform1i(dispP.u.uDye, 0); gl.uniform1f(dispP.u.uTime, fTime); gl.uniform1f(dispP.u.uAspect, aspect);
-          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-        } else if (!wasCleared && ts >= activeUntil) {
-          wasCleared = true;
-          gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-          gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-        }
-        requestAnimationFrame(stepFluid);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        gl.viewport(0, 0, canvasEl.width, canvasEl.height);
+        gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+        bindPos(dispP);
+        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, dye.read.tex);
+        gl.uniform1i(dispP.u.uDye, 0); gl.uniform1f(dispP.u.uTime, fTime); gl.uniform1f(dispP.u.uAspect, aspect); gl.uniform1f(dispP.u.uInvert, inverted ? 1.0 : 0.0);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      } else if (!wasCleared && ts >= activeUntil) {
+        wasCleared = true;
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
       }
       requestAnimationFrame(stepFluid);
-    })();
+    }
+    requestAnimationFrame(stepFluid);
   }
+
+  initWebGLFluidReveal(document.getElementById("hero-reveal-canvas"), document.getElementById("top"), false);
+  initWebGLFluidReveal(document.getElementById("footer-reveal-canvas"), document.getElementById("contact"), true);
 
   /* ---------- 3. Preloader + Hero Character Entrance ---------- */
   function splitIntoMasks(el) {
@@ -1505,19 +1556,31 @@ window.addEventListener("DOMContentLoaded", function () {
   var loaderBar = document.getElementById("loader-bar");
   var heroWordmark = document.getElementById("hero-wordmark");
   var heroChars = heroWordmark ? splitHeroChars(heroWordmark) : [];
+  var footerWordmark = document.getElementById("footer-wordmark");
+  var footerChars = footerWordmark ? splitHeroChars(footerWordmark) : [];
+
+  function attachCharBounce(chars) {
+    if (!chars.length || !hasGsap || isTouch) return;
+    chars.forEach(function (ch) {
+      ch.addEventListener("mouseenter", function () {
+        window.gsap.to(ch, { y: -14, rotation: (Math.random() - 0.5) * 10, duration: 0.24, ease: "power2.out" });
+      });
+      ch.addEventListener("mouseleave", function () {
+        window.gsap.to(ch, { y: 0, rotation: 0, duration: 0.6, ease: "elastic.out(1, 0.35)" });
+      });
+    });
+  }
 
   if (heroChars.length && hasGsap) {
-    if (!isTouch) {
-      heroChars.forEach(function (ch) {
-        ch.addEventListener("mouseenter", function () {
-          window.gsap.to(ch, { y: -14, rotation: (Math.random() - 0.5) * 10, duration: 0.24, ease: "power2.out" });
-        });
-        ch.addEventListener("mouseleave", function () {
-          window.gsap.to(ch, { y: 0, rotation: 0, duration: 0.6, ease: "elastic.out(1, 0.35)" });
-        });
-      });
-    }
+    attachCharBounce(heroChars);
     window.gsap.set(heroChars, { yPercent: 115 });
+  }
+  if (footerChars.length && hasGsap) {
+    attachCharBounce(footerChars);
+    window.gsap.fromTo(footerChars, { yPercent: 115 }, {
+      yPercent: 0, duration: 1.05, ease: "power4.out", stagger: 0.04,
+      scrollTrigger: { trigger: footerWordmark, start: "top 88%", once: true }
+    });
   }
 
   function playHeroEntrance() {
