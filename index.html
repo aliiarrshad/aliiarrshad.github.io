@@ -11,9 +11,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
 <style>
 :root {
   --white: #ffffff;
@@ -768,10 +768,10 @@ img { display: block; max-width: 100%; }
   .cinema-pin-wrap { height: 62svh; }
   .showreel-player { height: 62svh; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .loader { display: none !important; }
-  .status-dot, .hero-scroll-cue, .reel-rec { animation: none; }
-}
+/* Respect explicit user toggle via body.motion-paused rather than OS reduced-motion kill-switch */
+body.motion-paused .status-dot,
+body.motion-paused .hero-scroll-cue,
+body.motion-paused .reel-rec { animation: none; }
 </style>
 </head>
 <body>
@@ -1310,10 +1310,19 @@ window.addEventListener("DOMContentLoaded", function () {
     }
   };
 
-  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var reduced = false;
   var hasGsap = typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined";
   var lenis = null;
   var scrollVelocity = 0;
+
+  /* Native scroll velocity fallback if Lenis CDN is unavailable */
+  var lastScrollY = window.scrollY || 0;
+  window.addEventListener("scroll", function () {
+    var curY = window.scrollY || 0;
+    var delta = Math.abs(curY - lastScrollY);
+    lastScrollY = curY;
+    if (delta > scrollVelocity) scrollVelocity = delta;
+  }, { passive: true });
 
   /* ---------- 1. Lenis Smooth Scroll ---------- */
   if (!reduced && typeof window.Lenis !== "undefined") {
@@ -1547,26 +1556,40 @@ window.addEventListener("DOMContentLoaded", function () {
     window.gsap.to(shuffled, { yPercent: 0, duration: 1.35, ease: "power4.inOut", stagger: 0.045 });
   }
 
-  if (loader && !reduced && hasGsap) {
-    var obj = { val: 0 };
-    window.gsap.to(obj, {
-      val: 100, duration: 0.95, ease: "power3.inOut",
-      onUpdate: function () {
-        var v = Math.round(obj.val);
+  if (loader) {
+    if (hasGsap) {
+      var obj = { val: 0 };
+      window.gsap.to(obj, {
+        val: 100, duration: 0.95, ease: "power3.inOut",
+        onUpdate: function () {
+          var v = Math.round(obj.val);
+          loaderNbr.textContent = String(v).padStart(3, "0");
+          loaderBar.style.width = v + "%";
+        },
+        onComplete: function () {
+          window.gsap.to(loader, {
+            yPercent: -100, duration: 0.85, ease: "power4.inOut", delay: 0.05,
+            onStart: function () { setTimeout(playHeroEntrance, 180); },
+            onComplete: function () { loader.style.display = "none"; }
+          });
+        }
+      });
+    } else {
+      // Vanilla JS fallback preloader
+      var lStart = performance.now();
+      (function tickL(now) {
+        var p = Math.min(1, (now - lStart) / 850);
+        var v = Math.round((1 - Math.pow(1 - p, 3)) * 100);
         loaderNbr.textContent = String(v).padStart(3, "0");
         loaderBar.style.width = v + "%";
-      },
-      onComplete: function () {
-        window.gsap.to(loader, {
-          yPercent: -100, duration: 0.85, ease: "power4.inOut", delay: 0.05,
-          onStart: function () { setTimeout(playHeroEntrance, 180); },
-          onComplete: function () { loader.style.display = "none"; }
-        });
-      }
-    });
-  } else if (loader) {
-    loader.style.display = "none";
-    playHeroEntrance();
+        if (p < 1) requestAnimationFrame(tickL);
+        else {
+          loader.style.transition = "transform 0.8s cubic-bezier(0.22,1,0.36,1)";
+          loader.style.transform = "translateY(-100%)";
+          setTimeout(function () { loader.style.display = "none"; }, 850);
+        }
+      })(lStart);
+    }
   }
 
   /* ---------- 4. LIVE 4-SCENE CINEMA SHOWREEL ---------- */
