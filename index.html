@@ -802,6 +802,15 @@ img { display: block; max-width: 100%; }
 </style>
 </head>
 <body>
+<!-- SVG Metaball Filter for Liquid Paint Hero Mask -->
+<svg style="position:absolute;width:0;height:0;pointer-events:none" aria-hidden="true">
+  <defs>
+    <filter id="liquid-paint">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="14" result="blur"/>
+      <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 26 -10" result="liquid"/>
+    </filter>
+  </defs>
+</svg>
 
 <!-- Preloader -->
 <div class="loader" id="loader" aria-hidden="true">
@@ -1408,9 +1417,8 @@ window.addEventListener("DOMContentLoaded", function () {
     var bgCanvas = document.createElement("canvas");
     var bctx = bgCanvas.getContext("2d");
     var rw = 0, rh = 0, dpr = Math.min(window.devicePixelRatio || 1, 1.4);
-    var strokes = [];
+    var drops = [];
     var lastPt = null;
-    var pointerInside = false;
 
     function resizeHero() {
       var r = heroEl.getBoundingClientRect();
@@ -1423,47 +1431,50 @@ window.addEventListener("DOMContentLoaded", function () {
     resizeHero();
     window.addEventListener("resize", resizeHero);
 
-    function paintTo(x, y) {
+    function addPaint(x, y) {
+      var baseR = isTouch ? 42 : 62;
       if (!lastPt) {
         lastPt = { x: x, y: y };
-        strokes.push({ x1: x, y1: y, x2: x, y2: y, w: isTouch ? 68 : 96, life: 1.0 });
+        drops.push({ x: x, y: y, vx: 0, vy: 0, r: baseR, life: 1.0 });
         return;
       }
-      var dist = Math.hypot(x - lastPt.x, y - lastPt.y);
-      if (dist < 2) return;
-      // Brush thickness reacts like real paint: slower = fuller stroke, faster = sleeker
-      var baseW = isTouch ? 68 : 108;
-      var w = Math.max(baseW * 0.55, Math.min(baseW * 1.15, baseW - dist * 0.45));
-      strokes.push({
-        x1: lastPt.x, y1: lastPt.y,
-        x2: x, y2: y,
-        w: w,
-        life: 1.0,
-        // Small organic bristle dabs along the stroke edge
-        dabX: (Math.random() - 0.5) * w * 0.24,
-        dabY: (Math.random() - 0.5) * w * 0.24
-      });
-      if (strokes.length > 90) strokes.shift();
+      var dx = x - lastPt.x, dy = y - lastPt.y;
+      var dist = Math.hypot(dx, dy);
+      if (dist < 3) return;
+      var steps = Math.min(8, Math.max(1, Math.floor(dist / 16)));
+      var vx = Math.max(-18, Math.min(18, dx * 0.14));
+      var vy = Math.max(-18, Math.min(18, dy * 0.14));
+      for (var s = 1; s <= steps; s++) {
+        var frac = s / steps;
+        drops.push({
+          x: lastPt.x + dx * frac,
+          y: lastPt.y + dy * frac,
+          vx: vx * (0.6 + Math.random() * 0.5),
+          vy: vy * (0.6 + Math.random() * 0.5),
+          r: baseR * (0.78 + Math.random() * 0.36),
+          life: 1.0
+        });
+      }
+      if (drops.length > 75) drops.splice(0, drops.length - 75);
       lastPt = { x: x, y: y };
     }
 
-    heroEl.addEventListener("mouseenter", function () { pointerInside = true; lastPt = null; });
-    heroEl.addEventListener("mouseleave", function () { pointerInside = false; lastPt = null; });
+    heroEl.addEventListener("mouseenter", function () { lastPt = null; });
+    heroEl.addEventListener("mouseleave", function () { lastPt = null; });
     heroEl.addEventListener("mousemove", function (e) {
-      pointerInside = true;
       var r = heroEl.getBoundingClientRect();
-      paintTo(e.clientX - r.left, e.clientY - r.top);
+      addPaint(e.clientX - r.left, e.clientY - r.top);
     }, { passive: true });
     heroEl.addEventListener("touchstart", function (e) {
       if (!e.touches.length) return;
       lastPt = null;
       var r = heroEl.getBoundingClientRect();
-      paintTo(e.touches[0].clientX - r.left, e.touches[0].clientY - r.top);
+      addPaint(e.touches[0].clientX - r.left, e.touches[0].clientY - r.top);
     }, { passive: true });
     heroEl.addEventListener("touchmove", function (e) {
       if (!e.touches.length) return;
       var r = heroEl.getBoundingClientRect();
-      paintTo(e.touches[0].clientX - r.left, e.touches[0].clientY - r.top);
+      addPaint(e.touches[0].clientX - r.left, e.touches[0].clientY - r.top);
     }, { passive: true });
     heroEl.addEventListener("touchend", function () { lastPt = null; }, { passive: true });
 
@@ -1472,12 +1483,12 @@ window.addEventListener("DOMContentLoaded", function () {
       var dt = Math.min(0.05, (ts - lastHTs) / 1000);
       lastHTs = ts;
       if (heroVisible) {
-        if (strokes.length === 0) {
+        if (drops.length === 0) {
           ctx.clearRect(0, 0, rw, rh);
         } else {
           hTime += dt;
 
-          // Pure monochrome editorial dark world revealed ONLY under painted strokes
+          // Monochrome dark silk world revealed ONLY under liquid paint
           bctx.fillStyle = "#060606";
           bctx.fillRect(0, 0, rw, rh);
           var grad = bctx.createRadialGradient(
@@ -1502,30 +1513,28 @@ window.addEventListener("DOMContentLoaded", function () {
             bctx.stroke();
           }
 
-          // Crisp, opaque, continuous brush-paint mask (no watery blur!)
+          // Viscous liquid paint metaball mask via SVG gooey threshold filter
           mctx.clearRect(0, 0, rw, rh);
-          mctx.lineCap = "round";
-          mctx.lineJoin = "round";
-          for (var i = strokes.length - 1; i >= 0; i--) {
-            var s = strokes[i];
-            s.life -= dt * 0.55;
-            if (s.life <= 0) { strokes.splice(i, 1); continue; }
-            // Stays solid & crisp like paint while fresh, then smoothly contracts
-            var scale = s.life > 0.35 ? 1 : (s.life / 0.35);
-            var alpha = s.life > 0.25 ? 1 : (s.life / 0.25);
-            mctx.strokeStyle = "rgba(0,0,0," + alpha.toFixed(3) + ")";
-            mctx.lineWidth = Math.max(1, s.w * scale);
-            mctx.beginPath();
-            mctx.moveTo(s.x1, s.y1);
-            mctx.lineTo(s.x2, s.y2);
-            mctx.stroke();
-            if (s.dabX) {
-              mctx.fillStyle = "rgba(0,0,0," + (alpha * 0.9).toFixed(3) + ")";
+          mctx.save();
+          mctx.filter = "url(#liquid-paint)";
+          mctx.fillStyle = "#000000";
+          for (var i = drops.length - 1; i >= 0; i--) {
+            var p = drops[i];
+            p.life -= dt * 0.52;
+            if (p.life <= 0) { drops.splice(i, 1); continue; }
+            // Thick viscous drag + subtle downward paint settle
+            p.vx *= 0.91;
+            p.vy = p.vy * 0.91 + 0.08;
+            p.x += p.vx;
+            p.y += p.vy;
+            var rad = p.r * Math.pow(p.life, 0.55);
+            if (rad > 1) {
               mctx.beginPath();
-              mctx.arc(s.x2 + s.dabX, s.y2 + s.dabY, Math.max(1, s.w * 0.26 * scale), 0, Math.PI * 2);
+              mctx.arc(p.x, p.y, rad, 0, Math.PI * 2);
               mctx.fill();
             }
           }
+          mctx.restore();
 
           ctx.clearRect(0, 0, rw, rh);
           ctx.globalCompositeOperation = "source-over";
