@@ -1297,25 +1297,40 @@ window.addEventListener("DOMContentLoaded", function () {
 
     var baseVert = "attribute vec2 aPos; varying vec2 vUv; void main(){ vUv = aPos * 0.5 + 0.5; gl_Position = vec4(aPos, 0.0, 1.0); }";
     var splatFrag = "precision highp float; varying vec2 vUv; uniform sampler2D uTarget; uniform float uAspect; uniform vec2 uPoint; uniform vec3 uColor; uniform float uRadius; void main(){ vec2 p = vUv - uPoint; p.x *= uAspect; vec3 splat = exp(-dot(p, p) / uRadius) * uColor; gl_FragColor = vec4(texture2D(uTarget, vUv).xyz + splat, 1.0); }";
-    var advectFrag = "precision highp float; varying vec2 vUv; uniform sampler2D uVelocity; uniform sampler2D uSource; uniform vec2 uTexelSize; uniform float uDt; uniform float uDissipation; void main(){ vec2 coord = vUv - uDt * texture2D(uVelocity, vUv).xy * uTexelSize; gl_FragColor = uDissipation * texture2D(uSource, coord); }";
+    var advectFrag = [
+      "precision highp float; varying vec2 vUv; uniform sampler2D uVelocity; uniform sampler2D uSource; uniform vec2 uTexelSize; uniform float uDt; uniform float uDissipation;",
+      "vec4 bilerp(sampler2D sam, vec2 uv, vec2 tsize){",
+      "  vec2 st = uv / tsize - 0.5;",
+      "  vec2 iuv = floor(st);",
+      "  vec2 fuv = fract(st);",
+      "  vec4 a = texture2D(sam, (iuv + vec2(0.5, 0.5)) * tsize);",
+      "  vec4 b = texture2D(sam, (iuv + vec2(1.5, 0.5)) * tsize);",
+      "  vec4 c = texture2D(sam, (iuv + vec2(0.5, 1.5)) * tsize);",
+      "  vec4 d = texture2D(sam, (iuv + vec2(1.5, 1.5)) * tsize);",
+      "  return mix(mix(a, b, fuv.x), mix(c, d, fuv.x), fuv.y);",
+      "}",
+      "void main(){",
+      "  vec2 coord = vUv - uDt * texture2D(uVelocity, vUv).xy * uTexelSize;",
+      "  gl_FragColor = uDissipation * bilerp(uSource, coord, uTexelSize);",
+      "}"
+    ].join("\n");
     var divFrag = "precision highp float; varying vec2 vUv; uniform sampler2D uVelocity; uniform vec2 uTexelSize; void main(){ float L = texture2D(uVelocity, vUv - vec2(uTexelSize.x, 0.0)).x; float R = texture2D(uVelocity, vUv + vec2(uTexelSize.x, 0.0)).x; float T = texture2D(uVelocity, vUv + vec2(0.0, uTexelSize.y)).y; float B = texture2D(uVelocity, vUv - vec2(0.0, uTexelSize.y)).y; gl_FragColor = vec4(0.5 * (R - L + T - B), 0.0, 0.0, 1.0); }";
     var pressFrag = "precision highp float; varying vec2 vUv; uniform sampler2D uPressure; uniform sampler2D uDivergence; uniform vec2 uTexelSize; void main(){ float L = texture2D(uPressure, vUv - vec2(uTexelSize.x, 0.0)).x; float R = texture2D(uPressure, vUv + vec2(uTexelSize.x, 0.0)).x; float T = texture2D(uPressure, vUv + vec2(0.0, uTexelSize.y)).x; float B = texture2D(uPressure, vUv - vec2(0.0, uTexelSize.y)).x; float div = texture2D(uDivergence, vUv).x; gl_FragColor = vec4((L + R + B + T - div) * 0.25, 0.0, 0.0, 1.0); }";
-    var gradFrag = "precision highp float; varying vec2 vUv; uniform sampler2D uPressure; uniform sampler2D uVelocity; uniform vec2 uTexelSize; void main(){ float L = texture2D(uPressure, vUv - vec2(uTexelSize.x, 0.0)).x; float R = texture2D(uPressure, vUv + vec2(uTexelSize.x, 0.0)).x; float T = texture2D(uPressure, vUv + vec2(0.0, uTexelSize.y)).x; float B = texture2D(uPressure, vUv - vec2(0.0, uTexelSize.y)).x; gl_FragColor = vec4(texture2D(uVelocity, vUv).xy - vec2(R - L, T - B), 0.0, 1.0); }";
+    var gradFrag = "precision highp float; varying vec2 vUv; uniform sampler2D uPressure; uniform sampler2D uVelocity; uniform vec2 uTexelSize; void main(){ float L = texture2D(uPressure, vUv - vec2(uTexelSize.x, 0.0)).x; float R = texture2D(uPressure, vUv + vec2(uTexelSize.x, 0.0)).x; float T = texture2D(uPressure, vUv + vec2(0.0, uTexelSize.y)).x; float B = texture2D(uPressure, vUv - vec2(0.0, uTexelSize.y)).x; gl_FragColor = vec4(texture2D(uVelocity, vUv).xy - vec2(R - L, T - B) * 0.5, 0.0, 1.0); }";
     var displayFrag = [
       "precision highp float; varying vec2 vUv; uniform sampler2D uDye; uniform float uTime; uniform float uAspect; uniform float uInvert;",
       "void main(){",
       "  float dye = texture2D(uDye, vUv).r;",
       "  float raw = dye * 3.9;",
-      "  float mask = smoothstep(0.46, 0.485, raw);",
+      "  float mask = smoothstep(0.5, 0.51, raw);",
       "  if (mask < 0.005) discard;",
       "  vec2 c = vec2(0.5 + 0.14 * cos(uTime * 0.45), 0.5 + 0.12 * sin(uTime * 0.6));",
       "  float d = length((vUv - c) * vec2(uAspect, 1.0));",
-      "  float sheen = exp(-d * 2.1) * 0.24;",
+      "  float sheen = exp(-d * 2.1) * 0.20;",
       "  float wave = sin(vUv.x * 10.0 + uTime * 1.1 + sin(vUv.y * 6.0 - uTime * 0.7)) * 0.5 + 0.5;",
-      "  float ribbon = smoothstep(0.94, 0.995, wave) * 0.18;",
-      "  float edge = smoothstep(0.46, 0.50, raw) - smoothstep(0.50, 0.58, raw);",
-      "  vec3 darkPaint = vec3(0.03 + sheen + ribbon + edge * 0.14);",
-      "  vec3 lightPaint = vec3(0.97 - sheen * 0.35 - ribbon * 0.22 - edge * 0.12);",
+      "  float ribbon = smoothstep(0.94, 0.995, wave) * 0.14;",
+      "  vec3 darkPaint = vec3(0.03 + sheen + ribbon);",
+      "  vec3 lightPaint = vec3(0.97 - sheen * 0.30 - ribbon * 0.20);",
       "  gl_FragColor = vec4(mix(darkPaint, lightPaint, uInvert), mask);",
       "}"
     ].join("\n");
@@ -1341,6 +1356,12 @@ window.addEventListener("DOMContentLoaded", function () {
       gl.viewport(0, 0, target ? target.w : canvasEl.width, target ? target.h : canvasEl.height);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     }
+    function clearFBO(target) {
+      gl.bindFramebuffer(gl.FRAMEBUFFER, target.fbo);
+      gl.viewport(0, 0, target.w, target.h);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+    }
     function createFBO(w, h, filt) {
       var tex = gl.createTexture();
       gl.bindTexture(gl.TEXTURE_2D, tex);
@@ -1362,7 +1383,7 @@ window.addEventListener("DOMContentLoaded", function () {
     var aspect = 1;
     function resizeFluid() {
       var r = containerEl.getBoundingClientRect();
-      var dpr = Math.min(window.devicePixelRatio || 1, 1.35);
+      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       canvasEl.width = Math.max(1, Math.floor(r.width * dpr));
       canvasEl.height = Math.max(1, Math.floor(r.height * dpr));
       aspect = canvasEl.width / canvasEl.height;
@@ -1370,18 +1391,12 @@ window.addEventListener("DOMContentLoaded", function () {
     resizeFluid();
     window.addEventListener("resize", resizeFluid);
 
-    function gridDims(base) {
-      var a = Math.max(0.42, Math.min(2.4, aspect));
-      return a < 1
-        ? { w: base, h: Math.round(base / a) }
-        : { w: Math.round(base * a), h: base };
-    }
-    var simDim = gridDims(isTouch ? 64 : 96);
-    var dyeDim = gridDims(isTouch ? 144 : 200);
-    var velocity = createDouble(simDim.w, simDim.h, filterMode);
-    var pressure = createDouble(simDim.w, simDim.h, gl.NEAREST);
-    var dye = createDouble(dyeDim.w, dyeDim.h, filterMode);
-    var divergence = createFBO(simDim.w, simDim.h, gl.NEAREST);
+    var SIM = isTouch ? 128 : 200;
+    var DYE = isTouch ? 256 : 400;
+    var velocity = createDouble(SIM, SIM, filterMode);
+    var pressure = createDouble(SIM, SIM, gl.NEAREST);
+    var dye = createDouble(DYE, DYE, filterMode);
+    var divergence = createFBO(SIM, SIM, gl.NEAREST);
 
     function bindPos(prog) {
       gl.useProgram(prog.p);
@@ -1390,61 +1405,28 @@ window.addEventListener("DOMContentLoaded", function () {
       gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     }
 
-    var prevM = null, splatQueue = [], activeUntil = 0;
-    function pushPointer(clientX, clientY, isStart) {
+    var mouse = { x: 0.5, y: 0.5 }, prevMouse = { x: 0.5, y: 0.5 }, mouseHasMoved = false, firstMove = true, activeUntil = 0;
+    function updatePointer(clientX, clientY, resetPrev) {
       var r = containerEl.getBoundingClientRect();
-      var x = (clientX - r.left) / r.width;
-      var y = 1.0 - (clientY - r.top) / r.height;
-      activeUntil = performance.now() + 4500;
-      if (!prevM || isStart) {
-        prevM = { x: x, y: y };
-        if (isStart) splatQueue.push({ x: x, y: y, dx: 0, dy: 0, amp: 0.75 });
-        return;
+      var nx = (clientX - r.left) / r.width;
+      var ny = 1.0 - (clientY - r.top) / r.height;
+      if (resetPrev || firstMove) {
+        prevMouse.x = nx; prevMouse.y = ny;
+        firstMove = false;
       }
-      var dx = x - prevM.x, dy = y - prevM.y;
-      var dist = Math.hypot(dx * aspect, dy);
-      if (dist > 0.0008) {
-        var steps = Math.min(5, Math.max(1, Math.ceil(dist / 0.014)));
-        var amp = (aspect < 1 ? 0.78 : 0.95) / Math.sqrt(steps);
-        for (var s = 1; s <= steps; s++) {
-          var t = s / steps;
-          splatQueue.push({
-            x: prevM.x + dx * t,
-            y: prevM.y + dy * t,
-            dx: dx / steps,
-            dy: dy / steps,
-            amp: amp
-          });
-        }
-        if (splatQueue.length > 18) splatQueue.splice(0, splatQueue.length - 18);
-      }
-      prevM = { x: x, y: y };
+      mouse.x = nx; mouse.y = ny;
+      mouseHasMoved = true;
+      activeUntil = performance.now() + 5500;
     }
 
-    containerEl.addEventListener("mousemove", function (e) { pushPointer(e.clientX, e.clientY, false); }, { passive: true });
-    containerEl.addEventListener("mouseleave", function () { prevM = null; });
-    containerEl.addEventListener("touchstart", function (e) { if (e.touches.length) pushPointer(e.touches[0].clientX, e.touches[0].clientY, true); }, { passive: true });
-    containerEl.addEventListener("touchmove", function (e) { if (e.touches.length) pushPointer(e.touches[0].clientX, e.touches[0].clientY, false); }, { passive: true });
-    containerEl.addEventListener("touchend", function () { prevM = null; }, { passive: true });
-
-    function splat(x, y, dx, dy, amp) {
-      var radiusScale = aspect < 1 ? Math.max(0.11, aspect * aspect * 0.62) : 1;
-      var force = aspect < 1 ? 2600 : 4200;
-      var dyeVal = amp || 0.95;
-      bindPos(splatP);
-      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, velocity.read.tex);
-      gl.uniform1i(splatP.u.uTarget, 0); gl.uniform1f(splatP.u.uAspect, aspect);
-      gl.uniform2f(splatP.u.uPoint, x, y); gl.uniform3f(splatP.u.uColor, dx * force, dy * force, 0);
-      gl.uniform1f(splatP.u.uRadius, 0.002 * radiusScale);
-      blit(velocity.write); velocity.swap();
-
-      gl.bindTexture(gl.TEXTURE_2D, dye.read.tex);
-      gl.uniform3f(splatP.u.uColor, dyeVal, dyeVal, dyeVal);
-      gl.uniform1f(splatP.u.uRadius, 0.0026 * radiusScale);
-      blit(dye.write); dye.swap();
-    }
+    containerEl.addEventListener("mousemove", function (e) { updatePointer(e.clientX, e.clientY, false); }, { passive: true });
+    containerEl.addEventListener("mouseleave", function () { firstMove = true; });
+    containerEl.addEventListener("touchstart", function (e) { if (e.touches.length) updatePointer(e.touches[0].clientX, e.touches[0].clientY, true); }, { passive: true });
+    containerEl.addEventListener("touchmove", function (e) { if (e.touches.length) updatePointer(e.touches[0].clientX, e.touches[0].clientY, false); }, { passive: true });
+    containerEl.addEventListener("touchend", function () { firstMove = true; }, { passive: true });
 
     var fTime = 0, lastFTs = performance.now(), wasCleared = true;
+    var pressIters = isTouch ? 14 : 20;
     function stepFluid(ts) {
       var dt = Math.min(0.033, (ts - lastFTs) / 1000);
       lastFTs = ts;
@@ -1452,40 +1434,60 @@ window.addEventListener("DOMContentLoaded", function () {
       if (isVisible && ts < activeUntil) {
         wasCleared = false;
         fTime += dt;
-        while (splatQueue.length) { var sp = splatQueue.shift(); splat(sp.x, sp.y, sp.dx, sp.dy, sp.amp); }
 
-        var simTx = 1 / velocity.read.w, simTy = 1 / velocity.read.h;
-        var dyeTx = 1 / dye.read.w, dyeTy = 1 / dye.read.h;
+        if (mouseHasMoved) {
+          var dx = mouse.x - prevMouse.x, dy = mouse.y - prevMouse.y;
+          if (dx * dx + dy * dy > 1e-8) {
+            var splatRadius = aspect < 1 ? 0.000045 : 0.00006;
+            var splatForce = aspect < 1 ? 4600 : 5900;
+            bindPos(splatP);
+            gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, velocity.read.tex);
+            gl.uniform1i(splatP.u.uTarget, 0); gl.uniform1f(splatP.u.uAspect, aspect);
+            gl.uniform2f(splatP.u.uPoint, mouse.x, mouse.y);
+            gl.uniform3f(splatP.u.uColor, dx * splatForce, dy * splatForce, 0);
+            gl.uniform1f(splatP.u.uRadius, splatRadius);
+            blit(velocity.write); velocity.swap();
+
+            gl.bindTexture(gl.TEXTURE_2D, dye.read.tex);
+            gl.uniform3f(splatP.u.uColor, 1.0, 1.0, 1.0);
+            gl.uniform1f(splatP.u.uRadius, splatRadius);
+            blit(dye.write); dye.swap();
+          }
+          prevMouse.x = mouse.x; prevMouse.y = mouse.y;
+        }
+
+        var simT = 1 / SIM, dyeT = 1 / DYE;
+
+        bindPos(advectP);
+        gl.uniform2f(advectP.u.uTexelSize, simT, simT); gl.uniform1f(advectP.u.uDt, 1.0); gl.uniform1f(advectP.u.uDissipation, 0.962);
+        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, velocity.read.tex); gl.uniform1i(advectP.u.uVelocity, 0);
+        gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, velocity.read.tex); gl.uniform1i(advectP.u.uSource, 1);
+        blit(velocity.write); velocity.swap();
+
+        gl.uniform2f(advectP.u.uTexelSize, dyeT, dyeT); gl.uniform1f(advectP.u.uDissipation, 0.988);
+        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, velocity.read.tex); gl.uniform1i(advectP.u.uVelocity, 0);
+        gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, dye.read.tex); gl.uniform1i(advectP.u.uSource, 1);
+        blit(dye.write); dye.swap();
 
         bindPos(divP);
         gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, velocity.read.tex);
-        gl.uniform1i(divP.u.uVelocity, 0); gl.uniform2f(divP.u.uTexelSize, simTx, simTy);
+        gl.uniform1i(divP.u.uVelocity, 0); gl.uniform2f(divP.u.uTexelSize, simT, simT);
         blit(divergence);
 
+        clearFBO(pressure.read);
         bindPos(pressP);
-        gl.uniform2f(pressP.u.uTexelSize, simTx, simTy);
+        gl.uniform2f(pressP.u.uTexelSize, simT, simT);
         gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, divergence.tex); gl.uniform1i(pressP.u.uDivergence, 1);
-        for (var it = 0; it < 10; it++) {
+        for (var it = 0; it < pressIters; it++) {
           gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, pressure.read.tex); gl.uniform1i(pressP.u.uPressure, 0);
           blit(pressure.write); pressure.swap();
         }
 
         bindPos(gradP);
-        gl.uniform2f(gradP.u.uTexelSize, simTx, simTy);
+        gl.uniform2f(gradP.u.uTexelSize, simT, simT);
         gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, pressure.read.tex); gl.uniform1i(gradP.u.uPressure, 0);
         gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, velocity.read.tex); gl.uniform1i(gradP.u.uVelocity, 1);
         blit(velocity.write); velocity.swap();
-
-        bindPos(advectP);
-        gl.uniform2f(advectP.u.uTexelSize, simTx, simTy); gl.uniform1f(advectP.u.uDt, dt); gl.uniform1f(advectP.u.uDissipation, 0.962);
-        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, velocity.read.tex); gl.uniform1i(advectP.u.uVelocity, 0);
-        gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, velocity.read.tex); gl.uniform1i(advectP.u.uSource, 1);
-        blit(velocity.write); velocity.swap();
-
-        gl.uniform2f(advectP.u.uTexelSize, dyeTx, dyeTy); gl.uniform1f(advectP.u.uDissipation, 0.985);
-        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, velocity.read.tex); gl.uniform1i(advectP.u.uVelocity, 0);
-        gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, dye.read.tex); gl.uniform1i(advectP.u.uSource, 1);
-        blit(dye.write); dye.swap();
 
         gl.bindFramebuffer(gl.FRAMEBUFFER, null);
         gl.viewport(0, 0, canvasEl.width, canvasEl.height);
@@ -1496,6 +1498,7 @@ window.addEventListener("DOMContentLoaded", function () {
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       } else if (!wasCleared && ts >= activeUntil) {
         wasCleared = true;
+        clearFBO(dye.read); clearFBO(dye.write); clearFBO(velocity.read); clearFBO(velocity.write);
         gl.bindFramebuffer(gl.FRAMEBUFFER, null);
         gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
       }
