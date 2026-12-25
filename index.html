@@ -1398,20 +1398,22 @@ window.addEventListener("DOMContentLoaded", function () {
       activeUntil = performance.now() + 4500;
       if (!prevM || isStart) {
         prevM = { x: x, y: y };
-        if (isStart) splatQueue.push({ x: x, y: y, dx: 0, dy: 0 });
+        if (isStart) splatQueue.push({ x: x, y: y, dx: 0, dy: 0, amp: 0.75 });
         return;
       }
       var dx = x - prevM.x, dy = y - prevM.y;
       var dist = Math.hypot(dx * aspect, dy);
       if (dist > 0.0008) {
         var steps = Math.min(5, Math.max(1, Math.ceil(dist / 0.014)));
+        var amp = (aspect < 1 ? 0.78 : 0.95) / Math.sqrt(steps);
         for (var s = 1; s <= steps; s++) {
           var t = s / steps;
           splatQueue.push({
             x: prevM.x + dx * t,
             y: prevM.y + dy * t,
             dx: dx / steps,
-            dy: dy / steps
+            dy: dy / steps,
+            amp: amp
           });
         }
         if (splatQueue.length > 18) splatQueue.splice(0, splatQueue.length - 18);
@@ -1425,9 +1427,10 @@ window.addEventListener("DOMContentLoaded", function () {
     containerEl.addEventListener("touchmove", function (e) { if (e.touches.length) pushPointer(e.touches[0].clientX, e.touches[0].clientY, false); }, { passive: true });
     containerEl.addEventListener("touchend", function () { prevM = null; }, { passive: true });
 
-    function splat(x, y, dx, dy) {
-      var radiusScale = aspect < 1 ? Math.max(0.26, aspect * aspect * 1.45) : 1;
-      var force = aspect < 1 ? 3200 : 4200;
+    function splat(x, y, dx, dy, amp) {
+      var radiusScale = aspect < 1 ? Math.max(0.11, aspect * aspect * 0.62) : 1;
+      var force = aspect < 1 ? 2600 : 4200;
+      var dyeVal = amp || 0.95;
       bindPos(splatP);
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, velocity.read.tex);
       gl.uniform1i(splatP.u.uTarget, 0); gl.uniform1f(splatP.u.uAspect, aspect);
@@ -1436,7 +1439,7 @@ window.addEventListener("DOMContentLoaded", function () {
       blit(velocity.write); velocity.swap();
 
       gl.bindTexture(gl.TEXTURE_2D, dye.read.tex);
-      gl.uniform3f(splatP.u.uColor, 0.95, 0.95, 0.95);
+      gl.uniform3f(splatP.u.uColor, dyeVal, dyeVal, dyeVal);
       gl.uniform1f(splatP.u.uRadius, 0.0026 * radiusScale);
       blit(dye.write); dye.swap();
     }
@@ -1449,7 +1452,7 @@ window.addEventListener("DOMContentLoaded", function () {
       if (isVisible && ts < activeUntil) {
         wasCleared = false;
         fTime += dt;
-        while (splatQueue.length) { var sp = splatQueue.shift(); splat(sp.x, sp.y, sp.dx, sp.dy); }
+        while (splatQueue.length) { var sp = splatQueue.shift(); splat(sp.x, sp.y, sp.dx, sp.dy, sp.amp); }
 
         var simTx = 1 / velocity.read.w, simTy = 1 / velocity.read.h;
         var dyeTx = 1 / dye.read.w, dyeTy = 1 / dye.read.h;
