@@ -657,8 +657,8 @@ img { display: block; max-width: 100%; }
 
 .toolkit-row {
   display: grid;
-  grid-template-columns: 72px 240px 1fr;
-  gap: clamp(14px, 2.5vw, 36px);
+  grid-template-columns: 260px 1fr;
+  gap: clamp(14px, 2.5vw, 40px);
   padding: clamp(20px, 2.2vw, 28px) 0;
   align-items: baseline;
   transition: padding-left 0.3s var(--ease), background-color 0.25s ease;
@@ -851,8 +851,7 @@ img { display: block; max-width: 100%; }
   .about-photo-wrap { max-width: 280px; }
   .work-card, .work-card.is-wide { grid-column: span 12; }
   .work-card.is-wide .work-visual { aspect-ratio: 16 / 10; }
-  .toolkit-row { grid-template-columns: 60px 1fr; }
-  .toolkit-desc { grid-column: 1 / -1; }
+  .toolkit-row { grid-template-columns: 1fr; gap: 8px; }
   .exp-row { grid-template-columns: 1fr; gap: 8px; }
   .exp-open { text-align: left; }
 }
@@ -892,7 +891,7 @@ img { display: block; max-width: 100%; }
 <header class="nav-boiler">
   <a href="#top" class="nav-logo" data-magnetic>ali.</a>
   <nav class="nav-links" aria-label="Primary">
-    <a href="#works">Works (05)</a>
+    <a href="#works">Works</a>
     <a href="#method">Toolkit</a>
     <a href="#experience">Experience</a>
     <a href="#about">About</a>
@@ -989,14 +988,13 @@ img { display: block; max-width: 100%; }
 
     <div class="works-subbar" data-fade-up>
       <h2 class="works-tagline">Five things I built and shipped.</h2>
-      <span class="works-count">(05)</span>
     </div>
 
     <div class="works-grid">
-      <!-- 01 AMANAH -->
+      <!-- Amanah -->
       <button type="button" class="work-card is-wide" data-case="amanah" data-cursor="Open Amanah →" data-tilt data-card-reveal>
         <div class="work-card-head">
-          <span class="title-work">01 / Amanah</span>
+          <span class="title-work">Amanah</span>
           <span class="work-status">Live</span>
         </div>
         <div class="work-visual v-dark">
@@ -1016,10 +1014,10 @@ img { display: block; max-width: 100%; }
         </div>
       </button>
 
-      <!-- 02 FFC DCF -->
+      <!-- FFC DCF -->
       <button type="button" class="work-card" data-case="dcf" data-cursor="Open FFC DCF →" data-tilt data-card-reveal>
         <div class="work-card-head">
-          <span class="title-work">02 / FFC DCF Model</span>
+          <span class="title-work">FFC DCF Model</span>
           <span class="work-status">v2.0</span>
         </div>
         <div class="work-visual v-light">
@@ -1039,10 +1037,10 @@ img { display: block; max-width: 100%; }
         </div>
       </button>
 
-      <!-- 03 NIMUN'27 HUB -->
+      <!-- NIMUN'27 HUB -->
       <button type="button" class="work-card" data-case="nimun27" data-cursor="Open NIMUN'27 →" data-tilt data-card-reveal>
         <div class="work-card-head">
-          <span class="title-work">03 / NIMUN'27 Hub</span>
+          <span class="title-work">NIMUN'27 Hub</span>
           <span class="work-status">Live</span>
         </div>
         <div class="work-visual v-dark">
@@ -1062,10 +1060,10 @@ img { display: block; max-width: 100%; }
         </div>
       </button>
 
-      <!-- 04 JOBTRUTH -->
+      <!-- JOBTRUTH -->
       <button type="button" class="work-card" data-case="jobtruth" data-cursor="Open JobTruth →" data-tilt data-card-reveal>
         <div class="work-card-head">
-          <span class="title-work">04 / JobTruth</span>
+          <span class="title-work">JobTruth</span>
           <span class="work-status">Live</span>
         </div>
         <div class="work-visual v-light">
@@ -1085,10 +1083,10 @@ img { display: block; max-width: 100%; }
         </div>
       </button>
 
-      <!-- 05 TAX-SLAB CALCULATOR -->
+      <!-- TAX-SLAB CALCULATOR -->
       <button type="button" class="work-card" data-case="tax" data-cursor="Open Tax-Slab →" data-tilt data-card-reveal>
         <div class="work-card-head">
-          <span class="title-work">05 / Tax-Slab Calculator</span>
+          <span class="title-work">Tax-Slab Calculator</span>
           <span class="work-status">v1.3</span>
         </div>
         <div class="work-visual v-dark">
@@ -1124,37 +1122,31 @@ img { display: block; max-width: 100%; }
     <div class="toolkit-list">
       <span data-sep></span>
       <div class="toolkit-row" data-fade-up>
-        <span class="toolkit-idx">01</span>
         <span class="toolkit-name">Accounting &amp; Finance</span>
         <p class="toolkit-desc">Reading annual reports, DCF and SOTP valuation, WACC, and FBR tax rules checked against real filings.</p>
       </div>
       <span data-sep></span>
       <div class="toolkit-row" data-fade-up>
-        <span class="toolkit-idx">02</span>
         <span class="toolkit-name">Excel</span>
         <p class="toolkit-desc">Linked multi-tab financial models, formulas, valuation bridges, lookups, and 2-way sensitivity tables.</p>
       </div>
       <span data-sep></span>
       <div class="toolkit-row" data-fade-up>
-        <span class="toolkit-idx">03</span>
         <span class="toolkit-name">Python</span>
         <p class="toolkit-desc">Calculation scripts and unit tests. I write and check the math myself (tax-slab calculator, FFC DCF) and use AI to speed up boilerplate.</p>
       </div>
       <span data-sep></span>
       <div class="toolkit-row" data-fade-up>
-        <span class="toolkit-idx">04</span>
         <span class="toolkit-name">SQL &amp; Data</span>
         <p class="toolkit-desc">Tables, joins, and queries for organizing financial and CRM records in SQLite and Turso.</p>
       </div>
       <span data-sep></span>
       <div class="toolkit-row" data-fade-up>
-        <span class="toolkit-idx">05</span>
         <span class="toolkit-name">AI-Directed Building</span>
         <p class="toolkit-desc">Planning, specs, testing, and shipping. I set the rules and edge cases while AI handles low-level web code on Amanah, NIMUN'27, and JobTruth.</p>
       </div>
       <span data-sep></span>
       <div class="toolkit-row" data-fade-up>
-        <span class="toolkit-idx">06</span>
         <span class="toolkit-name">Git &amp; GitHub</span>
         <p class="toolkit-desc">Branches, diffs, tagged releases, and keeping projects tested and live.</p>
       </div>
@@ -1306,7 +1298,7 @@ img { display: block; max-width: 100%; }
 <div class="sheet-backdrop" id="sheet-backdrop" aria-hidden="true"></div>
 <aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" aria-hidden="true">
   <div class="sheet-topbar">
-    <span class="mono-label" id="sheet-entry">Entry 01</span>
+    <span class="mono-label" id="sheet-entry">Project</span>
     <button type="button" class="sheet-close" id="sheet-close">Close ×</button>
   </div>
   <div class="sheet-body">
@@ -1322,7 +1314,7 @@ img { display: block; max-width: 100%; }
 window.addEventListener("DOMContentLoaded", function () {
   var CASES = {
     amanah: {
-      entry: "Work · 01",
+      entry: "Project",
       status: "Shipped · Live",
       title: "Amanah",
       lede: "A personal finance and financial literacy platform I built for Pakistan, covering both conventional and Islamic finance in one place.",
@@ -1339,7 +1331,7 @@ window.addEventListener("DOMContentLoaded", function () {
       ]
     },
     dcf: {
-      entry: "Work · 02",
+      entry: "Project",
       status: "Shipped · v2.0",
       title: "FFC valuation model",
       lede: "A DCF and Sum-of-the-Parts valuation I built for Fauji Fertilizer Company (PSX: FFC) from its audited annual reports and 9M 2026 filings, in both Python and Excel.",
@@ -1357,7 +1349,7 @@ window.addEventListener("DOMContentLoaded", function () {
       ]
     },
     nimun27: {
-      entry: "Work · 03",
+      entry: "Project",
       status: "Shipped · Live",
       title: "NIMUN'27 Hub",
       lede: "The outreach website and internal CRM I built for NIMUN '27 so Sponsorships, External Relations, and International Linkages could run their pipelines in one app.",
@@ -1374,7 +1366,7 @@ window.addEventListener("DOMContentLoaded", function () {
       ]
     },
     jobtruth: {
-      entry: "Work · 04",
+      entry: "Project",
       status: "Shipped · Live",
       title: "JobTruth",
       lede: "An open-source tool I built to check job postings for recruitment scam signals and show the exact evidence behind every flag.",
@@ -1391,7 +1383,7 @@ window.addEventListener("DOMContentLoaded", function () {
       ]
     },
     tax: {
-      entry: "Work · 05",
+      entry: "Project",
       status: "Shipped · v1.3",
       title: "Tax-slab calculator",
       lede: "A Python CLI tool I built to calculate Pakistan salaried income tax from the FBR FY2025-26 slabs and show take-home pay.",
@@ -1406,7 +1398,7 @@ window.addEventListener("DOMContentLoaded", function () {
       ]
     },
     work: {
-      entry: "Experience · 01",
+      entry: "Experience",
       status: "June 2026 — October 2026",
       title: "Payactiv",
       lede: "Worked on U.S. fintech operations from Islamabad, resolving earned wage access, payment, and portal issues.",
@@ -1418,7 +1410,7 @@ window.addEventListener("DOMContentLoaded", function () {
       ]
     },
     nimun: {
-      entry: "Leadership · 02",
+      entry: "Leadership",
       status: "October 2024 — January 2025",
       title: "NIMUN",
       lede: "Ran institutional outreach and delegation acquisition for NUST's flagship Model United Nations conference.",
@@ -1429,7 +1421,7 @@ window.addEventListener("DOMContentLoaded", function () {
       ]
     },
     tedx: {
-      entry: "Results · 03",
+      entry: "Results",
       status: "March 2025",
       title: "TEDx",
       lede: "Pitched and closed corporate sponsors for TEDx and managed their deliverables through event day.",
@@ -1440,7 +1432,7 @@ window.addEventListener("DOMContentLoaded", function () {
       ]
     },
     sciencebee: {
-      entry: "Results · 04",
+      entry: "Results",
       status: "November 2024 — February 2025",
       title: "Science Bee",
       lede: "Handled corporate sponsor outreach and landed the title automotive sponsor for NUST Science Bee.",
@@ -1452,7 +1444,7 @@ window.addEventListener("DOMContentLoaded", function () {
       ]
     },
     volunteer: {
-      entry: "Volunteer · 05",
+      entry: "Volunteer",
       status: "October 2024 — Present",
       title: "Haami Campaign",
       lede: "Volunteered on corporate fundraising and donor outreach for student welfare campaigns.",
