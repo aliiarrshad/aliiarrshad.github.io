@@ -200,7 +200,9 @@ h1 span { color: var(--accent); }
 }
 .chip[data-k="tax"] small::before,
 .chip[data-k="dcf"] small::before,
-.chip[data-k="jobtruth"] small::before {
+.chip[data-k="jobtruth"] small::before,
+.chip[data-k="amanah"] small::before,
+.chip[data-k="nimun27"] small::before {
   content: "";
   display: inline-block;
   width: 5px;
@@ -240,18 +242,20 @@ h1 span { color: var(--accent); }
   text-wrap: balance;
 }
 
-.stage { position: relative; height: 500px; margin: 0; }
+.stage { position: relative; height: 520px; margin: 0; }
 /* About me is the centerpiece in the center of the stage, larger than the rest */
 .n1 { --x: 50%; --y: 48%; --fs: 30px; }
-.n2 { --x: 24%; --y: 18%; --fs: 25px; }
-.n3 { --x: 50%; --y: 16%; --fs: 25px; }
-.n4 { --x: 76%; --y: 18%; --fs: 25px; }
-.n5 { --x: 17%; --y: 47%; --fs: 25px; }
-.n6 { --x: 83%; --y: 47%; --fs: 25px; }
-.n7 { --x: 21%; --y: 74%; --fs: 25px; }
-.n8 { --x: 79%; --y: 74%; --fs: 25px; }
-.n9 { --x: 37%; --y: 84%; --fs: 25px; }
-.n10 { --x: 63%; --y: 84%; --fs: 25px; }
+.n11 { --x: 16%; --y: 16%; --fs: 24px; }
+.n2 { --x: 38%; --y: 14%; --fs: 24px; }
+.n3 { --x: 64%; --y: 14%; --fs: 24px; }
+.n12 { --x: 86%; --y: 18%; --fs: 24px; }
+.n4 { --x: 16%; --y: 41%; --fs: 23px; }
+.n5 { --x: 84%; --y: 41%; --fs: 23px; }
+.n6 { --x: 15%; --y: 64%; --fs: 23px; }
+.n7 { --x: 85%; --y: 64%; --fs: 23px; }
+.n8 { --x: 24%; --y: 86%; --fs: 23px; }
+.n9 { --x: 50%; --y: 87%; --fs: 23px; }
+.n10 { --x: 76%; --y: 86%; --fs: 23px; }
 
 .stagefoot {
   display: flex;
@@ -373,6 +377,14 @@ h1 span { color: var(--accent); }
   transform: translate3d(-60vw, 85vh, 0) rotate(-18deg) !important;
   transition: transform 1.64s cubic-bezier(0.2, 0.9, 0.3, 1) 130ms, opacity 1.12s ease 130ms !important;
 }
+.wrap.flowing-out .node.n11 {
+  transform: translate3d(-105vw, -50vh, 0) rotate(-24deg) !important;
+  transition: transform 1.52s cubic-bezier(0.2, 0.9, 0.3, 1) 20ms, opacity 1.02s ease 20ms !important;
+}
+.wrap.flowing-out .node.n12 {
+  transform: translate3d(105vw, -50vh, 0) rotate(24deg) !important;
+  transition: transform 1.54s cubic-bezier(0.2, 0.9, 0.3, 1) 40ms, opacity 1.04s ease 40ms !important;
+}
 .wrap.flowing-out .node.is-expanding {
   z-index: 100 !important;
   opacity: 1 !important;
@@ -427,6 +439,12 @@ h1 span { color: var(--accent); }
 }
 .wrap.flowing-in .node.n10 {
   transition: transform 1.42s cubic-bezier(0.2, 0.9, 0.3, 1) 125ms, opacity 1.05s ease 125ms !important;
+}
+.wrap.flowing-in .node.n11 {
+  transition: transform 1.32s cubic-bezier(0.2, 0.9, 0.3, 1) 20ms, opacity 0.92s ease 20ms !important;
+}
+.wrap.flowing-in .node.n12 {
+  transition: transform 1.34s cubic-bezier(0.2, 0.9, 0.3, 1) 40ms, opacity 0.94s ease 40ms !important;
 }
 
 /* Detail page - full ledger page format aligned to 40px lines */
@@ -793,26 +811,30 @@ h1 span { color: var(--accent); }
 
   /* 2D Balanced Constellation on mobile */
   /* Centerpiece */
-  .n1 { --x: 50%; --y: 52%; --fs: 16px; }
+  .n1 { --x: 50%; --y: 51%; --fs: 16px; }
 
   /* Top tier */
-  .n3 { --x: 50%; --y: 10%; --fs: 13px; }
+  .n11 { --x: 24%; --y: 9%; --fs: 13px; }
+  .n12 { --x: 76%; --y: 9%; --fs: 13px; }
 
   /* Tier 1 */
-  .n2 { --x: 24%; --y: 22%; --fs: 13px; }
-  .n4 { --x: 76%; --y: 22%; --fs: 13px; }
+  .n2 { --x: 22%; --y: 23%; --fs: 13px; }
+  .n3 { --x: 76%; --y: 23%; --fs: 13px; }
 
   /* Tier 2 */
-  .n5 { --x: 20%; --y: 38%; --fs: 13px; }
-  .n6 { --x: 80%; --y: 38%; --fs: 13px; }
+  .n4 { --x: 20%; --y: 37%; --fs: 13px; }
+  .n5 { --x: 80%; --y: 37%; --fs: 13px; }
 
   /* Tier 3 */
-  .n7 { --x: 20%; --y: 69%; --fs: 13px; }
-  .n8 { --x: 80%; --y: 69%; --fs: 13px; }
+  .n6 { --x: 20%; --y: 65%; --fs: 13px; }
+  .n7 { --x: 80%; --y: 65%; --fs: 13px; }
 
   /* Tier 4 */
-  .n9 { --x: 25%; --y: 88%; --fs: 13px; }
-  .n10 { --x: 75%; --y: 88%; --fs: 13px; }
+  .n8 { --x: 22%; --y: 79%; --fs: 13px; }
+  .n9 { --x: 78%; --y: 79%; --fs: 13px; }
+
+  /* Bottom */
+  .n10 { --x: 50%; --y: 92%; --fs: 13px; }
 
   .stagefoot {
     height: 40px;
@@ -968,8 +990,10 @@ h1 span { color: var(--accent); }
 
     <main class="stage" id="stage" aria-label="Portfolio headings">
       <div class="node n1"><button class="chip" data-k="about"><small>Start here</small><b>About me</b></button></div>
+      <div class="node n11"><button class="chip" data-k="amanah"><small>Shipped · Live</small><b>Amanah</b></button></div>
       <div class="node n2"><button class="chip" data-k="jobtruth"><small>Shipped · Live</small><b>JobTruth</b></button></div>
-      <div class="node n3"><button class="chip" data-k="dcf"><small>Shipped · v1.0</small><b>FFC valuation model</b></button></div>
+      <div class="node n3"><button class="chip" data-k="dcf"><small>Shipped · v2.0</small><b>FFC valuation model</b></button></div>
+      <div class="node n12"><button class="chip" data-k="nimun27"><small>Shipped · Live</small><b>NIMUN'27 Hub</b></button></div>
       <div class="node n4"><button class="chip" data-k="tax"><small>Shipped · v1.3</small><b>Tax-slab calculator</b></button></div>
       <div class="node n5"><button class="chip" data-k="work"><small>Experience</small><b>Payactiv</b></button></div>
       <div class="node n6"><button class="chip" data-k="tedx"><small>Results · Closed</small><b>TEDx</b></button></div>
@@ -1040,6 +1064,36 @@ h1 span { color: var(--accent); }
       ],
       links: [["GitHub", "https://github.com/aliiarrshad"], ["LinkedIn", "https://www.linkedin.com/in/aliiarshad"], ["Email", "mailto:ali015421@gmail.com"]]
     },
+    amanah: {
+      status: "Shipped · Live",
+      title: "Amanah",
+      lede: "Pakistan's conventional & Shariah-compliant financial literacy and personal finance platform—built with Next.js 15, Three.js, and integer-paisa arithmetic.",
+      rows: [
+        ["Live Website", "Deployed on Vercel at amanah-fi.vercel.app with a dark-mode pure-black liquid-glass UI and Three.js architectural cube canvas."],
+        ["Dual-Track Curriculum", "24 structured tracks (45 lessons), 8 market explainers, 6 Pakistani household case studies, and a 74-term glossary grounded in SBP, SECP, FBR, and AAOIFI standards."],
+        ["10 Finance Tools", "FBR salary & investment CGT calculators, Shariah Zakat calculator (live Gold/Silver Nisab), KMI-30 screener, Murabaha flow, inflation & debt simulators, expense ledger, and budget planner."],
+        ["Live Benchmarks", "26 Pakistan & global market indicators (KMI-30, KSE-100, SBP Policy Rate, KIBOR, T-Bills, Gold, FX corridors) plus curated economic news."],
+        ["Engineering", "Discrete integer-paisa domain engine (1 PKR = 100 paisa, zero floating-point drift), local-first privacy, and 131 passing Vitest unit tests."]
+      ],
+      links: [
+        ["Live Website", "https://amanah-fi.vercel.app"],
+        ["Repository", "https://github.com/aliiarrshad/amaanah"]
+      ]
+    },
+    nimun27: {
+      status: "Shipped · Live",
+      title: "NIMUN'27 Outreach Hub",
+      lede: "Full-stack Next.js 15 & Turso PWA combining NIMUN '27's 3D sponsorship showcase with a role-based multi-portal outreach CRM across three directorates.",
+      rows: [
+        ["Multi-Portal CRM", "Unified /portal hub isolating Sponsorships (/app), External Relations (/er), and International Linkages (/il) across 276 verified Pakistani and global institutions."],
+        ["Sponsorships Engine", "Corporate pipeline, assignments, warm contact intake, official IMAP/SMTP mail, proposals, signed MoUs, deliverables tracking, and live analytics."],
+        ["Governance & RBAC", "Server-enforced permissions for Site Admin, Executive Council, Directors, Deputy Directors, and Executives with self-service join requests and Outlook-friendly auth."],
+        ["Stack", "Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS v4, Drizzle ORM + Turso/libSQL, PWA installability, and Vitest."]
+      ],
+      links: [
+        ["Repository", "https://github.com/aliiarrshad/nimun27-sponsorships"]
+      ]
+    },
     jobtruth: {
       status: "Shipped · Live",
       title: "JobTruth",
@@ -1058,17 +1112,16 @@ h1 span { color: var(--accent); }
       ]
     },
     dcf: {
-      status: "Shipped · v1.0",
+      status: "Shipped · v2.0",
       title: "FFC valuation model",
-      lede: "A discounted cash flow model for Fauji Fertilizer Company (PSX: FFC), built from audited annual reports with parallel Python engine and dynamic Excel implementations.",
+      lede: "An institutional-grade DCF and Sum-of-the-Parts (SOTP) valuation of Fauji Fertilizer Company (PSX: FFC), rebased on 9M 2026 actuals in Python and Excel.",
       rows: [
-        ["Valuation result", "PKR 414.98 intrinsic value per share (+20.3% upside vs PKR 345 reference price), with PKR 590.56bn total equity value."],
-        ["Operating EV", "PKR 401.59bn (PKR 282.19/share), driven by a 5-year explicit FCFF forecast (PV PKR 163.76bn) and Gordon Growth terminal value (PV PKR 237.83bn at g=5.0%)."],
-        ["Valuation bridge", "Net non-operating surplus of PKR 188.98bn (PKR 181.46bn T-Bills, PKR 8.34bn cash, PKR 79.07bn investments less PKR 79.89bn debt) adds PKR 132.79/share above operating EV."],
-        ["Cost of capital", "17.24% WACC hurdle rate derived from Pakistan macro context: 10-Yr PIB risk-free rate 13.50%, ERP 6.50%, beta 0.85x (Ke 19.02%), pre-tax Kd 14.50%, and 39.0% effective tax."],
-        ["Merger finding", "FFBL merged into FFC from 1 July 2024. FY2024 includes only 6 months of FFBL and FY2025 includes 12, so FY2025 growth of 15.8% is consolidation, not organic."],
-        ["Restatement", "“Other investments” in FY2024 cash flow reads Rs 14.0bn in the 2024 report and Rs 2.1bn in the 2025 report, a reclassification of about Rs 11.86bn."],
-        ["Deliverables", "Modular Python DCF engine, unit test suite (5/5 passing), and a dynamic 8-tab Excel model (FFC_DCF_Valuation_Model.xlsx) with native formulas and 2-way sensitivity."]
+        ["Valuation result", "PKR 486.27 intrinsic value per share under Market SOTP Bridge (-15.3% vs PKR 574.00 reference price) and PKR 415.41 under Book Value Bridge, across 1,439.02M diluted shares."],
+        ["Operating EV", "PKR 440.25bn (PKR 305.94/share) from a seasonality-adjusted FY26E–FY30E operating-only FCFF forecast and Gordon Growth terminal value (g=5.0%)."],
+        ["30 Sep 2026 Bridge", "Net non-operating surplus of PKR 259.50bn (PKR 5.31bn cash, PKR 170.67bn T-Bills, PKR 212.40bn mark-to-market strategic stakes in AKBL/FCCL/AGL + TEL/subs, less PKR 102.26bn debt and PKR 26.62bn 17 Nov ex-dividend)."],
+        ["Cost of capital", "16.34% WACC derived from Pakistan macro benchmarks: 10-Yr PIB Rf 12.61% (SBP), ERP 6.50%, beta 0.85x (Ke 18.13%), pre-tax Kd 12.89% (6M KIBOR + 100 bps), and 39.0% effective tax."],
+        ["Reverse DCF", "Justifying PKR 574.00 requires either 8.38% perpetual growth at 16.34% WACC (+338 bps above base) or a 13.87% WACC at 5.0% growth (-247 bps below fundamental hurdle)."],
+        ["Deliverables", "Centralized parameters module, Python DCF engine, 6/6 passing unit tests, and an 8-tab dynamically linked Excel workbook (FFC_DCF_Valuation_Model.xlsx) with 2-way, Beta, and Tax sensitivities."]
       ],
       links: [
         ["Repository", "https://github.com/aliiarrshad/ffc-dcf"],
@@ -1177,15 +1230,17 @@ h1 span { color: var(--accent); }
 
   var entryNumbers = {
     about: "Ledger · Entry 01",
-    jobtruth: "Ledger · Entry 02",
-    dcf: "Ledger · Entry 03",
-    tax: "Ledger · Entry 04",
-    work: "Ledger · Entry 05",
-    tedx: "Ledger · Entry 06",
-    nimun: "Ledger · Entry 07",
-    sciencebee: "Ledger · Entry 08",
-    volunteer: "Ledger · Entry 09",
-    tools: "Ledger · Entry 10"
+    amanah: "Ledger · Entry 02",
+    jobtruth: "Ledger · Entry 03",
+    dcf: "Ledger · Entry 04",
+    nimun27: "Ledger · Entry 05",
+    tax: "Ledger · Entry 06",
+    work: "Ledger · Entry 07",
+    tedx: "Ledger · Entry 08",
+    nimun: "Ledger · Entry 09",
+    sciencebee: "Ledger · Entry 10",
+    volunteer: "Ledger · Entry 11",
+    tools: "Ledger · Entry 12"
   };
 
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
