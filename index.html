@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Ali Arshad — Accounting & Finance student at NUST Islamabad. Valuation models, tax tools, and web apps built from real numbers.">
-<title>Ali Arshad — Finance, Models &amp; Tools</title>
+<meta name="description" content="Ali Arshad — Accounting & Finance at NUST Islamabad. Valuation models, tax tools, and web apps built from real numbers.">
+<title>Ali Arshad</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -22,7 +22,7 @@
   --muted: #8e8e8e;
   --line-light: #e3e1de;
   --line-dark: rgba(255, 255, 255, 0.14);
-  --surface: #f7f6f4;
+  --surface: #f6f5f2;
   --green: #0ba954;
   --font-sans: "Plus Jakarta Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -41,7 +41,7 @@ body {
   line-height: 1.2;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 body.modal-open { overflow: hidden; }
 a { color: inherit; text-decoration: none; }
@@ -51,14 +51,8 @@ img { display: block; max-width: 100%; }
 ::selection { background: #121212; color: #ffffff; }
 .section-black ::selection, .section-footer ::selection { background: #ffffff; color: #000000; }
 
-.mask-wrap {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: bottom;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
-}
-.mask-inner { display: inline-block; will-change: transform; }
+.mask-wrap { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.mask-inner { display: inline-block; }
 
 [data-sep] {
   display: block;
@@ -66,7 +60,6 @@ img { display: block; max-width: 100%; }
   height: 1px;
   background: var(--line-light);
   transform-origin: left center;
-  will-change: transform;
 }
 .section-black [data-sep], .section-footer [data-sep] { background: var(--line-dark); }
 
@@ -81,7 +74,6 @@ img { display: block; max-width: 100%; }
   flex-direction: column;
   justify-content: space-between;
   padding: clamp(18px, 2.5vw, 36px);
-  will-change: transform;
 }
 .loader-top {
   display: flex;
@@ -93,8 +85,8 @@ img { display: block; max-width: 100%; }
   color: var(--muted);
 }
 .loader-center { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; }
-.loader-word { font-size: clamp(44px, 12vw, 168px); font-weight: 800; letter-spacing: -0.05em; line-height: 0.9; }
-.loader-nbr { font-family: var(--font-mono); font-size: clamp(24px, 4.4vw, 56px); font-variant-numeric: tabular-nums; }
+.loader-word { font-size: clamp(44px, 12vw, 164px); font-weight: 800; letter-spacing: -0.05em; line-height: 0.9; }
+.loader-nbr { font-family: var(--font-mono); font-size: clamp(24px, 4.2vw, 54px); font-variant-numeric: tabular-nums; }
 .loader-bar-wrap { width: 100%; height: 1px; background: rgba(255, 255, 255, 0.16); overflow: hidden; }
 .loader-bar { height: 100%; width: 0%; background: var(--white); }
 
@@ -116,7 +108,7 @@ img { display: block; max-width: 100%; }
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 26px;
   font-family: var(--font-mono);
   font-size: 12px;
   letter-spacing: 0.04em;
@@ -131,7 +123,7 @@ img { display: block; max-width: 100%; }
   background: currentColor;
   transform: scaleX(0);
   transform-origin: right;
-  transition: transform 0.35s var(--ease);
+  transition: transform 0.3s var(--ease);
 }
 .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
 .nav-menu-btn {
@@ -140,7 +132,7 @@ img { display: block; max-width: 100%; }
   font-size: 11.5px;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  padding: 7px 14px;
+  padding: 8px 14px;
   border: 1px solid currentColor;
   border-radius: 999px;
 }
@@ -157,7 +149,7 @@ img { display: block; max-width: 100%; }
   padding: 96px 24px 32px;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.32s var(--ease);
+  transition: opacity 0.3s var(--ease);
 }
 .mob-drawer.is-open { opacity: 1; pointer-events: auto; }
 .mob-drawer nav { display: flex; flex-direction: column; gap: 16px; }
@@ -190,14 +182,13 @@ img { display: block; max-width: 100%; }
   transform: translate3d(-50%, -50%, 0) scale(0);
   opacity: 0;
   white-space: nowrap;
-  will-change: transform, opacity;
 }
 .cursor-pill.is-light { background: var(--white); color: var(--black); }
 
-.container { width: 100%; max-width: 1400px; margin: 0 auto; padding-inline: clamp(16px, 2.5vw, 36px); }
+.container { width: 100%; max-width: 1380px; margin: 0 auto; padding-inline: clamp(16px, 2.5vw, 36px); }
 .mono-label { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
 
-/* ---------- SECTION 1: MONOCHROME NOTH.IN HERO ---------- */
+/* ---------- SECTION 1: LIQUID-PAINT HERO ---------- */
 .hero-home {
   min-height: 100svh;
   background: var(--white);
@@ -208,6 +199,7 @@ img { display: block; max-width: 100%; }
   padding: 84px clamp(16px, 2.5vw, 36px) 24px;
   position: relative;
   overflow: hidden;
+  contain: layout paint;
   border-bottom: 1px solid var(--line-light);
 }
 .hero-reveal-canvas {
@@ -228,7 +220,6 @@ img { display: block; max-width: 100%; }
   color: #ffffff;
   mix-blend-mode: difference;
   pointer-events: none;
-  will-change: transform, opacity;
 }
 .hero-inner a { pointer-events: auto; }
 .hero-meta-top { display: flex; justify-content: flex-end; align-items: center; }
@@ -246,16 +237,16 @@ img { display: block; max-width: 100%; }
   width: 7px; height: 7px;
   border-radius: 50%;
   background: #ffffff;
-  animation: pulseDot 2.2s ease-in-out infinite;
+  animation: pulseDot 2.4s ease-in-out infinite;
 }
 @keyframes pulseDot {
   0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.4; transform: scale(1.3); }
+  50% { opacity: 0.4; transform: scale(1.25); }
 }
 
 .hero-wordmark-wrap { margin: auto 0; padding-block: clamp(24px, 5vh, 56px); }
 .hero-wordmark {
-  font-size: clamp(48px, 14vw, 218px);
+  font-size: clamp(46px, 14vw, 214px);
   font-weight: 800;
   letter-spacing: -0.05em;
   line-height: 0.9;
@@ -263,11 +254,11 @@ img { display: block; max-width: 100%; }
   user-select: none;
   pointer-events: auto;
 }
-.hero-char { display: inline-block; will-change: transform; }
+.hero-char { display: inline-block; }
 .hero-subline {
-  margin-top: clamp(16px, 2.5vw, 30px);
-  max-width: 600px;
-  font-size: clamp(16px, 2vw, 24px);
+  margin-top: clamp(16px, 2.5vw, 28px);
+  max-width: 580px;
+  font-size: clamp(16px, 1.9vw, 23px);
   font-weight: 500;
   line-height: 1.35;
   letter-spacing: -0.02em;
@@ -291,140 +282,65 @@ img { display: block; max-width: 100%; }
 .hero-bottom-right { display: flex; justify-content: flex-end; gap: 18px; flex-wrap: wrap; }
 .hero-bottom-right a:hover { opacity: 0.6; }
 
-/* ---------- SECTION 2: PINNED MONOCHROME SHOWREEL ---------- */
-.section-showreel {
+/* ---------- SECTION 2: STATEMENT + WORKS ---------- */
+.section-works {
   background: var(--white);
-  padding: clamp(56px, 7vw, 100px) 0 0;
+  padding: clamp(56px, 8vw, 110px) 0 clamp(72px, 10vw, 130px);
 }
-.showreel-head { margin-bottom: clamp(24px, 3.5vw, 44px); }
+.statement-wrap {
+  padding-bottom: clamp(44px, 6vw, 84px);
+  margin-bottom: clamp(32px, 4.5vw, 56px);
+  border-bottom: 1px solid var(--line-light);
+}
 .h1-home {
-  font-size: clamp(32px, 5.2vw, 82px);
+  font-size: clamp(32px, 5vw, 78px);
   font-weight: 600;
   letter-spacing: -0.035em;
-  line-height: 1.03;
+  line-height: 1.04;
   color: var(--black);
   max-width: 18ch;
 }
 .h1-home .muted-span { color: var(--muted); }
-
-.cinema-pin-wrap {
-  width: 100%;
-  height: 92svh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--white);
-  overflow: hidden;
-  position: relative;
-}
-.showreel-player {
-  position: relative;
-  width: 100vw;
-  height: 92svh;
-  background: #080808;
-  overflow: hidden;
-  will-change: transform, border-radius;
-}
-.showreel-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.showreel-hud {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  padding: clamp(16px, 2.2vw, 30px);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  pointer-events: none;
-  color: #ffffff;
-}
-.showreel-hud-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-.reel-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 13px;
-  border-radius: 999px;
-  background: rgba(0, 0, 0, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(8px);
-}
-.reel-rec { width: 6px; height: 6px; border-radius: 50%; background: #ffffff; animation: pulseDot 1.6s ease-in-out infinite; }
-.reel-btn {
-  pointer-events: auto;
-  padding: 6px 15px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  color: #ffffff;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  backdrop-filter: blur(8px);
-  transition: background 0.2s;
-}
-.reel-btn:hover { background: rgba(255, 255, 255, 0.28); }
-.showreel-caption-wrap {
-  padding: clamp(28px, 4vw, 52px) 0;
-  border-bottom: 1px solid var(--line-light);
-}
-.showreel-caption-wrap p {
-  max-width: 58ch;
-  font-size: clamp(15px, 1.3vw, 19px);
+.statement-sub {
+  margin-top: 18px;
+  max-width: 56ch;
+  font-size: clamp(15px, 1.25vw, 18px);
   line-height: 1.55;
   color: #3f3f46;
   font-weight: 400;
 }
 
-/* ---------- SECTION 3: WORKS + INTERACTIVE LIVE-SITE BROWSER CARDS ---------- */
-.section-works {
-  background: var(--white);
-  padding: clamp(64px, 9vw, 120px) 0 clamp(76px, 11vw, 140px);
-}
 .works-stage {
   position: relative;
-  height: clamp(130px, 24vw, 300px);
-  margin-bottom: clamp(20px, 3.5vw, 48px);
+  height: clamp(110px, 20vw, 240px);
+  margin-bottom: clamp(28px, 4vw, 48px);
   border-bottom: 1px solid var(--line-light);
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  padding-bottom: clamp(14px, 2.5vw, 32px);
+  padding-bottom: clamp(12px, 2vw, 26px);
   overflow: hidden;
 }
 .works-letter {
-  font-size: clamp(42px, 10vw, 152px);
+  font-size: clamp(40px, 9.5vw, 142px);
   font-weight: 800;
   letter-spacing: -0.05em;
   text-transform: uppercase;
   line-height: 0.85;
   display: inline-block;
-  will-change: transform, opacity;
 }
-.works-subbar { margin-bottom: clamp(28px, 4vw, 52px); }
-.works-tagline { font-size: clamp(20px, 2.4vw, 34px); font-weight: 600; letter-spacing: -0.025em; line-height: 1.18; }
 
 .works-grid {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
-  gap: clamp(24px, 2.8vw, 38px);
+  gap: clamp(20px, 2.6vw, 34px);
 }
-/* Unified Editorial Video-Like Project Cards (noth.in gallery cohesion) */
 .work-card {
   grid-column: span 6;
   display: flex;
   flex-direction: column;
   gap: 10px;
   text-align: left;
-  cursor: pointer;
 }
 .work-card.is-wide { grid-column: span 12; }
 
@@ -464,21 +380,20 @@ img { display: block; max-width: 100%; }
   aspect-ratio: 16 / 10;
   border-radius: 8px;
   overflow: hidden;
+  contain: layout paint;
   border: 1px solid var(--line-light);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: clamp(20px, 2.6vw, 34px);
+  padding: clamp(18px, 2.4vw, 32px);
   text-align: left;
-  transition: border-color 0.35s ease, box-shadow 0.45s var(--ease);
+  transition: border-color 0.3s ease, box-shadow 0.4s var(--ease);
 }
 .work-card.is-wide .reel-card { aspect-ratio: 21 / 9; }
 .reel-card.is-dark { background: #070708; color: #ffffff; border-color: #1c1c1f; }
 .reel-card.is-light { background: #f4f3ef; color: #0a0a0a; border-color: var(--line-light); }
-.reel-card:hover {
-  border-color: var(--black);
-  box-shadow: 0 28px 60px -24px rgba(0, 0, 0, 0.24);
-}
+.reel-card:hover { border-color: var(--black); box-shadow: 0 24px 52px -22px rgba(0, 0, 0, 0.22); }
+
 .reel-card-canvas {
   position: absolute;
   inset: 0;
@@ -486,85 +401,57 @@ img { display: block; max-width: 100%; }
   height: 100%;
   display: block;
   z-index: 0;
-  transition: transform 0.7s var(--ease);
+  transition: transform 0.65s var(--ease);
 }
-.reel-card:hover .reel-card-canvas { transform: scale(1.04); }
+.reel-card:hover .reel-card-canvas { transform: scale(1.035); }
 
-.reel-card-scrim {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-}
-.reel-card.is-dark .reel-card-scrim {
-  background: linear-gradient(180deg, rgba(7,7,8,0.22) 0%, rgba(7,7,8,0.04) 45%, rgba(7,7,8,0.72) 100%);
-}
-.reel-card.is-light .reel-card-scrim {
-  background: linear-gradient(180deg, rgba(244,243,239,0.28) 0%, rgba(244,243,239,0.04) 45%, rgba(244,243,239,0.78) 100%);
-}
+.reel-card-scrim { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.reel-card.is-dark .reel-card-scrim { background: linear-gradient(180deg, rgba(7,7,8,0.2) 0%, rgba(7,7,8,0.04) 45%, rgba(7,7,8,0.74) 100%); }
+.reel-card.is-light .reel-card-scrim { background: linear-gradient(180deg, rgba(244,243,239,0.26) 0%, rgba(244,243,239,0.04) 45%, rgba(244,243,239,0.8) 100%); }
+
 .reel-card-top, .reel-card-bottom {
   position: relative;
   z-index: 2;
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 16px;
+  gap: 14px;
 }
 .reel-card-top { align-items: flex-start; }
-.reel-meta {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  opacity: 0.72;
-}
+.reel-meta { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.72; }
 .reel-title {
-  font-size: clamp(26px, 3.2vw, 48px);
+  font-size: clamp(24px, 3.1vw, 46px);
   font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 0.98;
   margin-bottom: 6px;
-  transition: transform 0.4s var(--ease);
-}
-.work-card.is-wide .reel-title { font-size: clamp(32px, 4.4vw, 64px); }
-.reel-card:hover .reel-title { transform: translateX(6px); }
-.reel-desc {
-  font-size: clamp(13px, 1vw, 14.5px);
-  line-height: 1.45;
-  opacity: 0.8;
-  max-width: 48ch;
-  font-weight: 400;
-}
-.reel-arrow {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  white-space: nowrap;
   transition: transform 0.35s var(--ease);
 }
-.reel-card:hover .reel-arrow { transform: translateX(5px); }
+.work-card.is-wide .reel-title { font-size: clamp(30px, 4.2vw, 60px); }
+.reel-card:hover .reel-title { transform: translateX(5px); }
+.reel-desc { font-size: clamp(13px, 1vw, 14.5px); line-height: 1.45; opacity: 0.82; max-width: 48ch; font-weight: 400; }
+.reel-arrow { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; transition: transform 0.3s var(--ease); }
+.reel-card:hover .reel-arrow { transform: translateX(4px); }
 
-/* ---------- SECTION 4: TOOLKIT + MONOCHROME REPULSION FIELD ---------- */
+/* ---------- SECTION 3: TOOLKIT ---------- */
 .section-method {
   background: var(--white);
-  padding: clamp(64px, 9vw, 120px) 0;
+  padding: clamp(56px, 8vw, 110px) 0;
   border-top: 1px solid var(--line-light);
-  overflow: hidden;
 }
 .method-top-grid {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: clamp(24px, 4vw, 60px);
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(24px, 4vw, 56px);
   align-items: center;
-  margin-bottom: clamp(40px, 5vw, 68px);
+  margin-bottom: clamp(36px, 4.5vw, 60px);
 }
-.method-h2 { font-size: clamp(32px, 4.6vw, 70px); font-weight: 600; letter-spacing: -0.035em; line-height: 1.02; }
-.method-lede { margin-top: 16px; max-width: 50ch; font-size: clamp(15px, 1.2vw, 18px); line-height: 1.55; color: #3f3f46; font-weight: 400; }
+.method-h2 { font-size: clamp(30px, 4.4vw, 66px); font-weight: 600; letter-spacing: -0.035em; line-height: 1.03; }
+.method-lede { margin-top: 14px; max-width: 48ch; font-size: clamp(15px, 1.2vw, 17.5px); line-height: 1.55; color: #3f3f46; font-weight: 400; }
 
 .formes-w {
   position: relative;
-  min-height: 210px;
+  min-height: 190px;
   border: 1px solid var(--line-light);
   border-radius: 10px;
   background: var(--surface);
@@ -573,42 +460,40 @@ img { display: block; max-width: 100%; }
   flex-wrap: wrap;
   align-content: center;
   justify-content: center;
-  gap: 12px;
-  padding: 22px;
+  gap: 10px;
+  padding: 20px;
 }
 .forme-chip {
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 11px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  padding: 10px 16px;
+  padding: 9px 15px;
   border-radius: 999px;
   background: var(--white);
   color: var(--black);
   border: 1px solid #d4d4d0;
-  box-shadow: 0 8px 18px -10px rgba(0, 0, 0, 0.14);
   user-select: none;
-  will-change: transform;
 }
 .forme-chip.dark { background: var(--black); color: var(--white); border-color: var(--black); }
 
 .toolkit-row {
   display: grid;
-  grid-template-columns: 260px 1fr;
-  gap: clamp(12px, 2.5vw, 40px);
-  padding: clamp(18px, 2.2vw, 26px) 0;
+  grid-template-columns: 240px 1fr;
+  gap: clamp(10px, 2.5vw, 36px);
+  padding: clamp(16px, 2vw, 24px) 0;
   align-items: baseline;
-  transition: padding-left 0.3s var(--ease), background-color 0.25s ease;
+  transition: padding-left 0.28s var(--ease), background-color 0.2s ease;
 }
-.toolkit-row:hover { padding-left: 12px; background: #fafaf9; }
-.toolkit-name { font-size: clamp(18px, 1.5vw, 22px); font-weight: 600; letter-spacing: -0.02em; }
-.toolkit-desc { font-size: 15px; line-height: 1.55; color: #3f3f46; font-weight: 400; }
+.toolkit-row:hover { padding-left: 10px; background: #fafaf9; }
+.toolkit-name { font-size: clamp(17px, 1.45vw, 21px); font-weight: 600; letter-spacing: -0.02em; }
+.toolkit-desc { font-size: 14.5px; line-height: 1.55; color: #3f3f46; font-weight: 400; }
 
-/* ---------- SMOOTH MONOCHROME STATEMENT MARQUEE (ZERO GLITCH) ---------- */
+/* ---------- MARQUEE ---------- */
 .section-marquee {
   background: var(--black);
   color: var(--white);
-  padding: clamp(28px, 4vw, 44px) 0;
+  padding: clamp(24px, 3.5vw, 38px) 0;
   border-bottom: 1px solid var(--line-dark);
   overflow: hidden;
   white-space: nowrap;
@@ -616,60 +501,51 @@ img { display: block; max-width: 100%; }
 .marquee-track {
   display: inline-flex;
   align-items: center;
-  gap: clamp(28px, 4vw, 56px);
+  gap: clamp(24px, 3.5vw, 52px);
   font-family: var(--font-mono);
-  font-size: clamp(15px, 1.8vw, 24px);
+  font-size: clamp(14px, 1.6vw, 22px);
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  animation: tickerScroll 22s linear infinite;
+  animation: marqueeMove 22s linear infinite;
 }
+@keyframes marqueeMove { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 .marquee-dot { opacity: 0.35; }
 
 /* ---------- EXPERIENCE & ABOUT (Pure Black) ---------- */
-.section-black { background: var(--black); color: var(--white); padding: clamp(64px, 9vw, 130px) 0; }
+.section-black { background: var(--black); color: var(--white); padding: clamp(56px, 8vw, 116px) 0; }
 .section-black + .section-black { border-top: 1px solid var(--line-dark); }
-.exp-header { margin-bottom: clamp(32px, 4.5vw, 56px); }
-.exp-h2 { font-size: clamp(32px, 4.6vw, 70px); font-weight: 600; letter-spacing: -0.035em; line-height: 1.02; }
+.exp-header { margin-bottom: clamp(28px, 4vw, 48px); }
+.exp-h2 { font-size: clamp(30px, 4.4vw, 66px); font-weight: 600; letter-spacing: -0.035em; line-height: 1.03; }
 
 .exp-row {
   width: 100%;
   display: grid;
-  grid-template-columns: 210px 1fr 200px 80px;
-  gap: clamp(12px, 2vw, 28px);
+  grid-template-columns: 200px 1fr 190px 72px;
+  gap: clamp(10px, 2vw, 24px);
   align-items: center;
-  padding: clamp(20px, 2.4vw, 30px) 0;
+  padding: clamp(18px, 2.2vw, 28px) 0;
   text-align: left;
-  transition: background-color 0.25s ease, padding-inline 0.32s var(--ease);
+  transition: background-color 0.2s ease, padding-inline 0.28s var(--ease);
 }
-.exp-row:hover { background: rgba(255, 255, 255, 0.05); padding-inline: 14px; }
-.exp-org { font-size: clamp(20px, 2vw, 28px); font-weight: 600; letter-spacing: -0.025em; }
-.exp-summary { font-size: 14.5px; line-height: 1.48; color: rgba(255, 255, 255, 0.72); font-weight: 400; }
+.exp-row:hover { background: rgba(255, 255, 255, 0.05); padding-inline: 12px; }
+.exp-org { font-size: clamp(19px, 1.9vw, 26px); font-weight: 600; letter-spacing: -0.025em; }
+.exp-summary { font-size: 14.5px; line-height: 1.45; color: rgba(255, 255, 255, 0.72); font-weight: 400; }
 .exp-metric { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.03em; text-transform: uppercase; color: var(--white); }
 .exp-open { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); text-align: right; }
 .exp-row:hover .exp-open { color: var(--white); }
 
-.about-grid { display: grid; grid-template-columns: 300px 1fr; gap: clamp(28px, 5vw, 80px); align-items: start; }
-.about-photo-frame { overflow: hidden; border-radius: 6px; border: 1px solid var(--line-dark); }
-.about-photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; filter: grayscale(20%); transform: scale(1.08); will-change: transform; }
-.about-caption {
-  margin-top: 12px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--muted);
-  display: flex;
-  justify-content: space-between;
-}
-.about-lede { font-size: clamp(22px, 2.8vw, 42px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; margin-bottom: clamp(24px, 3.5vw, 44px); }
-.about-row { display: grid; grid-template-columns: 150px 1fr; gap: 18px; padding: 16px 0; align-items: baseline; }
-.about-row dt { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
-.about-row dd { font-size: 15px; line-height: 1.55; color: rgba(255, 255, 255, 0.85); font-weight: 400; }
+.about-grid { display: grid; grid-template-columns: 260px 1fr; gap: clamp(24px, 4.5vw, 72px); align-items: start; }
+.about-photo-frame { overflow: hidden; border-radius: 8px; border: 1px solid var(--line-dark); }
+.about-photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; filter: grayscale(18%); }
+.about-lede { font-size: clamp(21px, 2.6vw, 38px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.18; margin-bottom: clamp(22px, 3vw, 36px); }
+.about-row { display: grid; grid-template-columns: 140px 1fr; gap: 16px; padding: 15px 0; align-items: baseline; }
+.about-row dt { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+.about-row dd { font-size: 14.5px; line-height: 1.55; color: rgba(255, 255, 255, 0.85); font-weight: 400; }
 
 /* ---------- FOOTER ---------- */
-.section-footer { background: var(--black); color: var(--white); border-top: 1px solid var(--line-dark); padding: clamp(68px, 10vw, 140px) 0 28px; }
-.footer-cta-title { font-size: clamp(44px, 8.6vw, 132px); font-weight: 700; letter-spacing: -0.045em; line-height: 0.94; margin-bottom: clamp(24px, 3.5vw, 44px); }
-.footer-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: clamp(56px, 8vw, 110px); }
+.section-footer { background: var(--black); color: var(--white); border-top: 1px solid var(--line-dark); padding: clamp(60px, 9vw, 128px) 0 28px; }
+.footer-cta-title { font-size: clamp(42px, 8vw, 124px); font-weight: 700; letter-spacing: -0.045em; line-height: 0.94; margin-bottom: clamp(22px, 3.5vw, 40px); }
+.footer-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: clamp(48px, 7vw, 96px); }
 .pill-btn {
   display: inline-flex;
   align-items: center;
@@ -680,8 +556,7 @@ img { display: block; max-width: 100%; }
   font-size: 12px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  will-change: transform;
-  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 .pill-btn.primary { background: var(--white); color: var(--black); }
 .pill-btn.primary:hover { background: #e5e5e5; }
@@ -692,8 +567,8 @@ img { display: block; max-width: 100%; }
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
-  padding-top: 22px;
+  gap: 10px;
+  padding-top: 20px;
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.03em;
@@ -711,19 +586,19 @@ img { display: block; max-width: 100%; }
   -webkit-backdrop-filter: blur(6px);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.3s var(--ease);
+  transition: opacity 0.28s var(--ease);
 }
 .sheet-backdrop.is-open { opacity: 1; pointer-events: auto; }
 .sheet {
   position: fixed;
   top: 0; right: 0; bottom: 0;
   z-index: 1601;
-  width: min(740px, 100vw);
+  width: min(720px, 100vw);
   background: var(--white);
   color: var(--black);
   overflow-y: auto;
   transform: translateX(100%);
-  transition: transform 0.45s var(--ease);
+  transition: transform 0.4s var(--ease);
   display: flex;
   flex-direction: column;
 }
@@ -733,11 +608,10 @@ img { display: block; max-width: 100%; }
   top: 0;
   z-index: 5;
   background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(8px);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 18px clamp(18px, 3vw, 34px);
+  padding: 18px clamp(18px, 3vw, 32px);
   border-bottom: 1px solid var(--line-light);
 }
 .sheet-close {
@@ -750,11 +624,11 @@ img { display: block; max-width: 100%; }
   border-radius: 999px;
 }
 .sheet-close:hover { background: var(--black); color: var(--white); }
-.sheet-body { padding: clamp(24px, 4vw, 44px) clamp(18px, 3vw, 34px) 52px; }
+.sheet-body { padding: clamp(22px, 3.5vw, 40px) clamp(18px, 3vw, 32px) 48px; }
 .sheet-status { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
-.sheet-title { font-size: clamp(30px, 5vw, 52px); font-weight: 700; letter-spacing: -0.04em; line-height: 1; margin-bottom: 16px; }
-.sheet-lede { font-size: clamp(15.5px, 1.4vw, 19px); line-height: 1.5; color: #27272a; font-weight: 400; margin-bottom: 28px; }
-.sheet-links { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
+.sheet-title { font-size: clamp(28px, 4.8vw, 50px); font-weight: 700; letter-spacing: -0.04em; line-height: 1; margin-bottom: 14px; }
+.sheet-lede { font-size: clamp(15px, 1.3vw, 18.5px); line-height: 1.5; color: #27272a; font-weight: 400; margin-bottom: 26px; }
+.sheet-links { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
 .sheet-link {
   display: inline-flex;
   align-items: center;
@@ -770,17 +644,17 @@ img { display: block; max-width: 100%; }
 }
 .sheet-link.secondary { background: transparent; color: var(--black); border: 1px solid var(--line-light); }
 .sheet-rows { border-top: 1px solid var(--line-light); }
-.sheet-row { display: grid; grid-template-columns: 140px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line-light); align-items: baseline; }
+.sheet-row { display: grid; grid-template-columns: 140px 1fr; gap: 14px; padding: 15px 0; border-bottom: 1px solid var(--line-light); align-items: baseline; }
 .sheet-row dt { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
 .sheet-row dd { font-size: 14.5px; line-height: 1.58; color: #18181b; font-weight: 400; }
 
-/* ---------- PHONE & TABLET OPTIMIZATION ---------- */
+/* ---------- RESPONSIVE (TABLET & PHONE) ---------- */
 @media (max-width: 960px) {
-  .method-top-grid, .about-grid { grid-template-columns: 1fr; gap: 24px; }
-  .about-photo-wrap { max-width: 240px; }
+  .method-top-grid, .about-grid { grid-template-columns: 1fr; gap: 22px; }
+  .about-photo-wrap { max-width: 200px; }
   .work-card, .work-card.is-wide { grid-column: span 12; }
   .toolkit-row { grid-template-columns: 1fr; gap: 6px; }
-  .exp-row { grid-template-columns: 1fr; gap: 8px; }
+  .exp-row { grid-template-columns: 1fr; gap: 6px; }
   .exp-open { text-align: left; }
 }
 @media (max-width: 720px) {
@@ -790,14 +664,14 @@ img { display: block; max-width: 100%; }
   .hero-bottom { grid-template-columns: 1fr; gap: 10px; }
   .hero-scroll-cue { display: none; }
   .hero-bottom-right { justify-content: flex-start; }
-  .cinema-pin-wrap, .showreel-player { height: 54svh; min-height: 300px; }
-  .works-stage { height: 110px; }
+  .works-stage { height: 96px; }
   .work-card.is-wide .reel-card, .reel-card { aspect-ratio: 4 / 3; }
-  .about-photo-wrap { max-width: 148px; }
+  .about-photo-wrap { max-width: 136px; }
   .about-photo { aspect-ratio: 1 / 1; }
-  .about-row, .sheet-row { grid-template-columns: 1fr; gap: 5px; }
+  .about-row, .sheet-row { grid-template-columns: 1fr; gap: 4px; }
   .cursor-pill { display: none !important; }
   .pill-btn { width: 100%; justify-content: center; }
+  .formes-w { min-height: 150px; padding: 16px; }
 }
 </style>
 </head>
@@ -838,14 +712,14 @@ img { display: block; max-width: 100%; }
     <a href="#contact">Contact</a>
   </nav>
   <div class="mob-drawer-foot">
-    <span>NUST '28 · Finance</span>
+    <span>NUST '28</span>
     <a href="mailto:ali015421@gmail.com">Email</a>
   </div>
 </div>
 
 <div class="cursor-pill" id="cursor-pill" aria-hidden="true">Open →</div>
 
-<!-- SECTION 1: MONOCHROME NOTH.IN CURSOR-REVEAL HERO -->
+<!-- 1. HERO (GPU WebGL Navier-Stokes Liquid Paint Reveal) -->
 <section class="hero-home" id="top">
   <canvas class="hero-reveal-canvas" id="hero-reveal-canvas" aria-hidden="true"></canvas>
   <div class="hero-inner" id="hero-inner">
@@ -872,44 +746,18 @@ img { display: block; max-width: 100%; }
   </div>
 </section>
 
-<!-- SECTION 2: PINNED MONOCHROME CINEMA SHOWREEL -->
-<section class="section-showreel">
+<!-- 2. STATEMENT + WORKS -->
+<section class="section-works" id="works">
   <div class="container">
-    <div class="showreel-head">
+    <div class="statement-wrap">
       <h2 class="h1-home" data-split-words>
         Less theory. <span class="muted-span">More built work.</span>
       </h2>
-    </div>
-  </div>
-
-  <div class="cinema-pin-wrap" id="cinema-pin">
-    <div class="showreel-player" id="showreel-player">
-      <canvas class="showreel-canvas" id="showreel-canvas" aria-label="Monochrome portfolio showreel"></canvas>
-      <div class="showreel-hud">
-        <div class="showreel-hud-row">
-          <span class="reel-badge"><span class="reel-rec"></span><span id="reel-scene-label">Amanah</span></span>
-          <button type="button" class="reel-btn" id="reel-toggle">Pause</button>
-        </div>
-        <div class="showreel-hud-row">
-          <span></span>
-          <span id="reel-tc">00:00:00</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="container">
-    <div class="showreel-caption-wrap" data-fade-up>
-      <p>
+      <p class="statement-sub" data-fade-up>
         I work from real PSX filings and FBR rules, check every formula myself, and use AI to move faster on code.
       </p>
     </div>
-  </div>
-</section>
 
-<!-- SECTION 3: WORKS — INTERACTIVE LIVE-SITE PREVIEWS -->
-<section class="section-works" id="works">
-  <div class="container">
     <div class="works-stage" id="works-stage" aria-hidden="true">
       <span class="works-letter">W</span>
       <span class="works-letter">O</span>
@@ -918,13 +766,8 @@ img { display: block; max-width: 100%; }
       <span class="works-letter">S</span>
     </div>
 
-    <div class="works-subbar" data-fade-up>
-      <h2 class="works-tagline">Five things I built and shipped.</h2>
-    </div>
-
     <div class="works-grid">
-
-      <!-- AMANAH -->
+      <!-- Amanah -->
       <article class="work-card is-wide" data-card-reveal>
         <div class="work-card-head">
           <span class="title-work">Amanah</span>
@@ -938,12 +781,12 @@ img { display: block; max-width: 100%; }
           <div class="reel-card-scrim"></div>
           <div class="reel-card-top">
             <span class="reel-meta">24 Tracks · 10 Tools · 100 Paisa Math</span>
-            <span class="reel-meta">Next.js · Finance</span>
+            <span class="reel-meta">Finance</span>
           </div>
           <div class="reel-card-bottom">
             <div>
               <div class="reel-title">Amanah.</div>
-              <p class="reel-desc">Conventional and Islamic personal finance platform for Pakistan with live benchmarks and 131 passing tests.</p>
+              <p class="reel-desc">Conventional and Islamic personal finance platform for Pakistan with live benchmarks and 131 tests.</p>
             </div>
             <span class="reel-arrow">Open →</span>
           </div>
@@ -969,14 +812,14 @@ img { display: block; max-width: 100%; }
           <div class="reel-card-bottom">
             <div>
               <div class="reel-title">FFC DCF.</div>
-              <p class="reel-desc">9M 2026 rebased valuation model with Market SOTP bridge, Reverse DCF, and 8 linked Excel tabs.</p>
+              <p class="reel-desc">9M 2026 rebased valuation with Market SOTP bridge, Reverse DCF, and 8 linked Excel tabs.</p>
             </div>
             <span class="reel-arrow">Open →</span>
           </div>
         </button>
       </article>
 
-      <!-- NIMUN'27 HUB -->
+      <!-- NIMUN'27 -->
       <article class="work-card" data-card-reveal>
         <div class="work-card-head">
           <span class="title-work">NIMUN'27 Hub</span>
@@ -995,14 +838,14 @@ img { display: block; max-width: 100%; }
           <div class="reel-card-bottom">
             <div>
               <div class="reel-title">NIMUN'27.</div>
-              <p class="reel-desc">Outreach site and role-based multi-portal CRM across Sponsorships, External Relations, and International Linkages.</p>
+              <p class="reel-desc">Outreach site and role-based CRM across Sponsorships, External Relations, and International Linkages.</p>
             </div>
             <span class="reel-arrow">Open →</span>
           </div>
         </button>
       </article>
 
-      <!-- JOBTRUTH -->
+      <!-- JobTruth -->
       <article class="work-card" data-card-reveal>
         <div class="work-card-head">
           <span class="title-work">JobTruth</span>
@@ -1016,19 +859,19 @@ img { display: block; max-width: 100%; }
           <div class="reel-card-scrim"></div>
           <div class="reel-card-top">
             <span class="reel-meta">DNS · RDAP · Extension</span>
-            <span class="reel-meta">FastAPI · Security</span>
+            <span class="reel-meta">FastAPI</span>
           </div>
           <div class="reel-card-bottom">
             <div>
               <div class="reel-title">JobTruth.</div>
-              <p class="reel-desc">Checks job postings for scam signals, verifies employer domains, and shows exact quoted evidence.</p>
+              <p class="reel-desc">Checks job postings for scam signals, verifies employer domains, and shows exact evidence.</p>
             </div>
             <span class="reel-arrow">Open →</span>
           </div>
         </button>
       </article>
 
-      <!-- TAX-SLAB CALCULATOR -->
+      <!-- Tax-Slab -->
       <article class="work-card" data-card-reveal>
         <div class="work-card-head">
           <span class="title-work">Tax-Slab Calculator</span>
@@ -1042,23 +885,22 @@ img { display: block; max-width: 100%; }
           <div class="reel-card-scrim"></div>
           <div class="reel-card-top">
             <span class="reel-meta">FBR FY 2025–26 · 6 Slabs</span>
-            <span class="reel-meta">Python · CLI</span>
+            <span class="reel-meta">Python</span>
           </div>
           <div class="reel-card-bottom">
             <div>
               <div class="reel-title">Tax-Slab.</div>
-              <p class="reel-desc">Progressive salaried income tax calculator with 9% surcharge and unit tests for every bracket.</p>
+              <p class="reel-desc">Salaried progressive income tax calculator with 9% surcharge and boundary tests.</p>
             </div>
             <span class="reel-arrow">Open →</span>
           </div>
         </button>
       </article>
-
     </div>
   </div>
 </section>
 
-<!-- SECTION 4: TOOLKIT + MONOCHROME REPULSION FIELD -->
+<!-- 3. TOOLKIT -->
 <section class="section-method" id="method">
   <div class="container">
     <div class="method-top-grid">
@@ -1068,15 +910,13 @@ img { display: block; max-width: 100%; }
           I handle the finance, structure, and verification, and use AI for the repetitive code.
         </p>
       </div>
-      <div class="formes-w" id="formes-w" aria-label="Interactive domain chips">
+      <div class="formes-w" id="formes-w" aria-hidden="true">
         <span class="forme-chip dark">WACC 16.34%</span>
         <span class="forme-chip">DCF &amp; SOTP</span>
-        <span class="forme-chip dark">100 Paisa Math</span>
-        <span class="forme-chip">FBR FY 2025–26</span>
-        <span class="forme-chip dark">Python + Tests</span>
-        <span class="forme-chip">SQL &amp; Turso</span>
-        <span class="forme-chip">KMI-30 Shariah</span>
-        <span class="forme-chip dark">Excel Models</span>
+        <span class="forme-chip dark">100 Paisa</span>
+        <span class="forme-chip">FBR Slabs</span>
+        <span class="forme-chip">KMI-30</span>
+        <span class="forme-chip dark">SQL &amp; Python</span>
       </div>
     </div>
 
@@ -1084,17 +924,17 @@ img { display: block; max-width: 100%; }
       <span data-sep></span>
       <div class="toolkit-row" data-fade-up>
         <span class="toolkit-name">Accounting &amp; Finance</span>
-        <p class="toolkit-desc">Reading annual reports, DCF and SOTP valuation, WACC, and FBR tax rules checked against real filings.</p>
+        <p class="toolkit-desc">Annual reports, DCF and SOTP valuation, WACC, and FBR tax rules checked against real filings.</p>
       </div>
       <span data-sep></span>
       <div class="toolkit-row" data-fade-up>
         <span class="toolkit-name">Excel</span>
-        <p class="toolkit-desc">Linked multi-tab financial models, formulas, valuation bridges, lookups, and 2-way sensitivity tables.</p>
+        <p class="toolkit-desc">Linked multi-tab financial models, valuation bridges, lookups, and 2-way sensitivity tables.</p>
       </div>
       <span data-sep></span>
       <div class="toolkit-row" data-fade-up>
         <span class="toolkit-name">Python</span>
-        <p class="toolkit-desc">Calculation scripts and unit tests. I write and check the math myself (tax-slab calculator, FFC DCF) and use AI to speed up boilerplate.</p>
+        <p class="toolkit-desc">Calculation scripts and unit tests. I write and check the math myself and use AI for boilerplate.</p>
       </div>
       <span data-sep></span>
       <div class="toolkit-row" data-fade-up>
@@ -1104,7 +944,7 @@ img { display: block; max-width: 100%; }
       <span data-sep></span>
       <div class="toolkit-row" data-fade-up>
         <span class="toolkit-name">AI-Directed Building</span>
-        <p class="toolkit-desc">Planning, specs, testing, and shipping. I set the rules and edge cases while AI handles low-level web code on Amanah, NIMUN'27, and JobTruth.</p>
+        <p class="toolkit-desc">Planning, specs, testing, and shipping. I define the rules and edge cases while AI handles low-level web code.</p>
       </div>
       <span data-sep></span>
       <div class="toolkit-row" data-fade-up>
@@ -1116,7 +956,7 @@ img { display: block; max-width: 100%; }
   </div>
 </section>
 
-<!-- CLEAN MONOCHROME MARQUEE (ZERO GLITCH) -->
+<!-- MARQUEE -->
 <div class="section-marquee" aria-hidden="true">
   <div class="marquee-track">
     <span>Read the filings</span><span class="marquee-dot">/</span>
@@ -1130,7 +970,7 @@ img { display: block; max-width: 100%; }
   </div>
 </div>
 
-<!-- SECTION 5: EXPERIENCE -->
+<!-- 4. EXPERIENCE -->
 <section class="section-black" id="experience">
   <div class="container">
     <div class="exp-header">
@@ -1141,35 +981,35 @@ img { display: block; max-width: 100%; }
       <span data-sep></span>
       <button type="button" class="exp-row" data-case="work" data-cursor="Open →" data-cursor-light="1" data-fade-up>
         <span class="exp-org">Payactiv</span>
-        <span class="exp-summary">Handled U.S. earned wage access operations, payment issues, and portal escalations from Islamabad.</span>
+        <span class="exp-summary">Fintech Operations &amp; Technical Workflows (U.S. coverage)</span>
         <span class="exp-metric">~1,800 cases / mo</span>
         <span class="exp-open">Open →</span>
       </button>
       <span data-sep></span>
       <button type="button" class="exp-row" data-case="nimun" data-cursor="Open →" data-cursor-light="1" data-fade-up>
         <span class="exp-org">NIMUN</span>
-        <span class="exp-summary">External Relations Executive. Cold-called 100+ institutes and sat in 20 partnership meetings.</span>
+        <span class="exp-summary">External Relations Executive</span>
         <span class="exp-metric">PKR 2,000,000</span>
         <span class="exp-open">Open →</span>
       </button>
       <span data-sep></span>
       <button type="button" class="exp-row" data-case="tedx" data-cursor="Open →" data-cursor-light="1" data-fade-up>
         <span class="exp-org">TEDx</span>
-        <span class="exp-summary">Sponsorship Executive. Closed corporate sponsors and delivered everything promised on event day.</span>
+        <span class="exp-summary">Sponsorship Executive</span>
         <span class="exp-metric">PKR 1,000,000 · 5 deals</span>
         <span class="exp-open">Open →</span>
       </button>
       <span data-sep></span>
       <button type="button" class="exp-row" data-case="sciencebee" data-cursor="Open →" data-cursor-light="1" data-fade-up>
         <span class="exp-org">Science Bee</span>
-        <span class="exp-summary">Team Sponsorships. 150+ calls, 250+ proposals, and brought Haval on campus as title sponsor.</span>
+        <span class="exp-summary">Team Sponsorships Member</span>
         <span class="exp-metric">Haval title deal</span>
         <span class="exp-open">Open →</span>
       </button>
       <span data-sep></span>
       <button type="button" class="exp-row" data-case="volunteer" data-cursor="Open →" data-cursor-light="1" data-fade-up>
         <span class="exp-org">Haami Campaign</span>
-        <span class="exp-summary">Volunteer fundraising and corporate donor outreach for student welfare.</span>
+        <span class="exp-summary">Volunteer · Sponsorships &amp; External Relations</span>
         <span class="exp-metric">PKR 100,000</span>
         <span class="exp-open">Open →</span>
       </button>
@@ -1178,35 +1018,27 @@ img { display: block; max-width: 100%; }
   </div>
 </section>
 
-<!-- SECTION 6: ABOUT -->
+<!-- 5. ABOUT -->
 <section class="section-black" id="about">
   <div class="container">
     <div class="about-grid">
       <div class="about-photo-wrap">
         <div class="about-photo-frame">
-          <img src="avatar.jpg" alt="Ali Arshad" class="about-photo" data-parallax="-20">
-        </div>
-        <div class="about-caption">
-          <span>Ali Arshad</span>
-          <span>NUST · Islamabad</span>
+          <img src="avatar.jpg" alt="Ali Arshad" class="about-photo" loading="lazy">
         </div>
       </div>
 
       <div>
         <h2 class="about-lede" data-split-words>
-          Accounting and Finance student at NUST Islamabad (Class of 2028), figuring out how finance and code fit together.
+          Done is better than perfect. Shipping beats overthinking.
         </h2>
         <dl class="about-rows">
           <span data-sep></span>
-          <div class="about-row" data-fade-up><dt>Education</dt><dd>BS Accounting and Finance, NUST Islamabad. Expected graduation 2028.</dd></div>
+          <div class="about-row" data-fade-up><dt>Education</dt><dd>BS Accounting &amp; Finance, NUST Islamabad (Class of 2028).</dd></div>
           <span data-sep></span>
           <div class="about-row" data-fade-up><dt>Coursework</dt><dd>Financial Management, Management Accounting, Financial Econometrics, Business Mathematics.</dd></div>
           <span data-sep></span>
-          <div class="about-row" data-fade-up><dt>Philosophy</dt><dd>Done is better than perfect. Shipping beats overthinking. 1% better every day.</dd></div>
-          <span data-sep></span>
-          <div class="about-row" data-fade-up><dt>How I learn</dt><dd>Understand why first. Learn the basics. Build small projects instead of watching tutorials. Use, break, and fix.</dd></div>
-          <span data-sep></span>
-          <div class="about-row" data-fade-up><dt>Certifications</dt><dd>AI Fluency: Framework and Foundations (Anthropic), August 2026.</dd></div>
+          <div class="about-row" data-fade-up><dt>Certification</dt><dd>AI Fluency: Framework and Foundations (Anthropic), August 2026.</dd></div>
           <span data-sep></span>
           <div class="about-row" data-fade-up><dt>Looking for</dt><dd>Financial analyst, business analyst, and data analyst roles (remote or on-site).</dd></div>
           <span data-sep></span>
@@ -1216,7 +1048,7 @@ img { display: block; max-width: 100%; }
   </div>
 </section>
 
-<!-- SECTION 7: FOOTER -->
+<!-- 6. FOOTER -->
 <footer class="section-footer" id="contact">
   <div class="container">
     <h2 class="footer-cta-title" data-split-words>Let’s talk.</h2>
@@ -1227,8 +1059,8 @@ img { display: block; max-width: 100%; }
     </div>
     <span data-sep></span>
     <div class="footer-bottom">
-      <span>©2026 Ali Arshad · Islamabad</span>
-      <span>BS Accounting &amp; Finance · NUST '28</span>
+      <span>©2026 Ali Arshad</span>
+      <span>Islamabad, Pakistan</span>
     </div>
   </div>
 </footer>
@@ -1365,10 +1197,10 @@ window.addEventListener("DOMContentLoaded", function () {
   var hasGsap = typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined";
   var lenis = null;
 
-  /* ---------- 1. Lenis Smooth Scroll (Desktop only for native-fast mobile scroll) ---------- */
+  /* ---------- 1. Lenis Smooth Scroll (Desktop only, crisp 0.85s response) ---------- */
   if (!isTouch && typeof window.Lenis !== "undefined") {
     lenis = new window.Lenis({
-      duration: 1.05,
+      duration: 0.85,
       easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
       smoothWheel: true
     });
@@ -1391,17 +1223,12 @@ window.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  /* ---------- 2. REAL WEBGL NAVIER-STOKES FLUID LIQUID-PAINT HERO REVEAL ----------
-     Exact noth.in fluid mask physics: GPU velocity/divergence/pressure/advection
-     + razor-sharp smoothstep(0.50, 0.515, dye * 3.9) liquid-paint edge reveal!
-  ------------------------------------------------------------------------------- */
+  /* ---------- 2. GPU WEBGL NAVIER-STOKES LIQUID PAINT HERO (Auto-Sleeps When Idle!) ---------- */
   var revealCanvas = document.getElementById("hero-reveal-canvas");
   var heroEl = document.getElementById("top");
   var heroVisible = true;
   if ("IntersectionObserver" in window && heroEl) {
-    new IntersectionObserver(function (entries) {
-      heroVisible = entries[0].isIntersecting;
-    }, { threshold: 0 }).observe(heroEl);
+    new IntersectionObserver(function (entries) { heroVisible = entries[0].isIntersecting; }, { threshold: 0 }).observe(heroEl);
   }
 
   if (revealCanvas && heroEl) {
@@ -1418,33 +1245,11 @@ window.addEventListener("DOMContentLoaded", function () {
       var filterMode = extLinear || isWebGL2 ? gl.LINEAR : gl.NEAREST;
 
       var baseVert = "attribute vec2 aPos; varying vec2 vUv; void main(){ vUv = aPos * 0.5 + 0.5; gl_Position = vec4(aPos, 0.0, 1.0); }";
-
-      var splatFrag = [
-        "precision highp float; varying vec2 vUv; uniform sampler2D uTarget; uniform float uAspect; uniform vec2 uPoint; uniform vec3 uColor; uniform float uRadius;",
-        "void main(){ vec2 p = vUv - uPoint; p.x *= uAspect; vec3 splat = exp(-dot(p, p) / uRadius) * uColor; vec3 base = texture2D(uTarget, vUv).xyz; gl_FragColor = vec4(base + splat, 1.0); }"
-      ].join("\n");
-
-      var advectFrag = [
-        "precision highp float; varying vec2 vUv; uniform sampler2D uVelocity; uniform sampler2D uSource; uniform vec2 uTexelSize; uniform float uDt; uniform float uDissipation;",
-        "void main(){ vec2 coord = vUv - uDt * texture2D(uVelocity, vUv).xy * uTexelSize; gl_FragColor = uDissipation * texture2D(uSource, coord); }"
-      ].join("\n");
-
-      var divFrag = [
-        "precision highp float; varying vec2 vUv; uniform sampler2D uVelocity; uniform vec2 uTexelSize;",
-        "void main(){ float L = texture2D(uVelocity, vUv - vec2(uTexelSize.x, 0.0)).x; float R = texture2D(uVelocity, vUv + vec2(uTexelSize.x, 0.0)).x; float T = texture2D(uVelocity, vUv + vec2(0.0, uTexelSize.y)).y; float B = texture2D(uVelocity, vUv - vec2(0.0, uTexelSize.y)).y; float div = 0.5 * (R - L + T - B); gl_FragColor = vec4(div, 0.0, 0.0, 1.0); }"
-      ].join("\n");
-
-      var pressFrag = [
-        "precision highp float; varying vec2 vUv; uniform sampler2D uPressure; uniform sampler2D uDivergence; uniform vec2 uTexelSize;",
-        "void main(){ float L = texture2D(uPressure, vUv - vec2(uTexelSize.x, 0.0)).x; float R = texture2D(uPressure, vUv + vec2(uTexelSize.x, 0.0)).x; float T = texture2D(uPressure, vUv + vec2(0.0, uTexelSize.y)).x; float B = texture2D(uPressure, vUv - vec2(0.0, uTexelSize.y)).x; float div = texture2D(uDivergence, vUv).x; float p = (L + R + B + T - div) * 0.25; gl_FragColor = vec4(p, 0.0, 0.0, 1.0); }"
-      ].join("\n");
-
-      var gradFrag = [
-        "precision highp float; varying vec2 vUv; uniform sampler2D uPressure; uniform sampler2D uVelocity; uniform vec2 uTexelSize;",
-        "void main(){ float L = texture2D(uPressure, vUv - vec2(uTexelSize.x, 0.0)).x; float R = texture2D(uPressure, vUv + vec2(uTexelSize.x, 0.0)).x; float T = texture2D(uPressure, vUv + vec2(0.0, uTexelSize.y)).x; float B = texture2D(uPressure, vUv - vec2(0.0, uTexelSize.y)).x; vec2 vel = texture2D(uVelocity, vUv).xy - vec2(R - L, T - B); gl_FragColor = vec4(vel, 0.0, 1.0); }"
-      ].join("\n");
-
-      // Exact noth.in smoothstep reveal + silky monochrome dark world inside the liquid paint
+      var splatFrag = "precision highp float; varying vec2 vUv; uniform sampler2D uTarget; uniform float uAspect; uniform vec2 uPoint; uniform vec3 uColor; uniform float uRadius; void main(){ vec2 p = vUv - uPoint; p.x *= uAspect; vec3 splat = exp(-dot(p, p) / uRadius) * uColor; gl_FragColor = vec4(texture2D(uTarget, vUv).xyz + splat, 1.0); }";
+      var advectFrag = "precision highp float; varying vec2 vUv; uniform sampler2D uVelocity; uniform sampler2D uSource; uniform vec2 uTexelSize; uniform float uDt; uniform float uDissipation; void main(){ vec2 coord = vUv - uDt * texture2D(uVelocity, vUv).xy * uTexelSize; gl_FragColor = uDissipation * texture2D(uSource, coord); }";
+      var divFrag = "precision highp float; varying vec2 vUv; uniform sampler2D uVelocity; uniform vec2 uTexelSize; void main(){ float L = texture2D(uVelocity, vUv - vec2(uTexelSize.x, 0.0)).x; float R = texture2D(uVelocity, vUv + vec2(uTexelSize.x, 0.0)).x; float T = texture2D(uVelocity, vUv + vec2(0.0, uTexelSize.y)).y; float B = texture2D(uVelocity, vUv - vec2(0.0, uTexelSize.y)).y; gl_FragColor = vec4(0.5 * (R - L + T - B), 0.0, 0.0, 1.0); }";
+      var pressFrag = "precision highp float; varying vec2 vUv; uniform sampler2D uPressure; uniform sampler2D uDivergence; uniform vec2 uTexelSize; void main(){ float L = texture2D(uPressure, vUv - vec2(uTexelSize.x, 0.0)).x; float R = texture2D(uPressure, vUv + vec2(uTexelSize.x, 0.0)).x; float T = texture2D(uPressure, vUv + vec2(0.0, uTexelSize.y)).x; float B = texture2D(uPressure, vUv - vec2(0.0, uTexelSize.y)).x; float div = texture2D(uDivergence, vUv).x; gl_FragColor = vec4((L + R + B + T - div) * 0.25, 0.0, 0.0, 1.0); }";
+      var gradFrag = "precision highp float; varying vec2 vUv; uniform sampler2D uPressure; uniform sampler2D uVelocity; uniform vec2 uTexelSize; void main(){ float L = texture2D(uPressure, vUv - vec2(uTexelSize.x, 0.0)).x; float R = texture2D(uPressure, vUv + vec2(uTexelSize.x, 0.0)).x; float T = texture2D(uPressure, vUv + vec2(0.0, uTexelSize.y)).x; float B = texture2D(uPressure, vUv - vec2(0.0, uTexelSize.y)).x; gl_FragColor = vec4(texture2D(uVelocity, vUv).xy - vec2(R - L, T - B), 0.0, 1.0); }";
       var displayFrag = [
         "precision highp float; varying vec2 vUv; uniform sampler2D uDye; uniform float uTime; uniform float uAspect;",
         "void main(){",
@@ -1452,45 +1257,28 @@ window.addEventListener("DOMContentLoaded", function () {
         "  float raw = dye * 3.9;",
         "  float mask = smoothstep(0.46, 0.485, raw);",
         "  if (mask < 0.005) discard;",
-        "  vec2 uv = vUv;",
         "  vec2 c = vec2(0.5 + 0.14 * cos(uTime * 0.45), 0.5 + 0.12 * sin(uTime * 0.6));",
-        "  float d = length((uv - c) * vec2(uAspect, 1.0));",
+        "  float d = length((vUv - c) * vec2(uAspect, 1.0));",
         "  float sheen = exp(-d * 2.1) * 0.24;",
-        "  float wave = sin(uv.x * 10.0 + uTime * 1.1 + sin(uv.y * 6.0 - uTime * 0.7)) * 0.5 + 0.5;",
+        "  float wave = sin(vUv.x * 10.0 + uTime * 1.1 + sin(vUv.y * 6.0 - uTime * 0.7)) * 0.5 + 0.5;",
         "  float ribbon = smoothstep(0.94, 0.995, wave) * 0.18;",
         "  float edge = smoothstep(0.46, 0.50, raw) - smoothstep(0.50, 0.58, raw);",
-        "  vec3 col = vec3(0.03 + sheen + ribbon + edge * 0.14);",
-        "  gl_FragColor = vec4(col, mask);",
+        "  gl_FragColor = vec4(vec3(0.03 + sheen + ribbon + edge * 0.14), mask);",
         "}"
       ].join("\n");
 
-      function compile(type, src) {
-        var sh = gl.createShader(type);
-        gl.shaderSource(sh, src);
-        gl.compileShader(sh);
-        return sh;
-      }
+      function compile(type, src) { var sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh); return sh; }
       function makeProg(fragSrc) {
         var p = gl.createProgram();
         gl.attachShader(p, compile(gl.VERTEX_SHADER, baseVert));
         gl.attachShader(p, compile(gl.FRAGMENT_SHADER, fragSrc));
         gl.linkProgram(p);
-        var u = {};
-        var cnt = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
-        for (var i = 0; i < cnt; i++) {
-          var info = gl.getActiveUniform(p, i);
-          u[info.name] = gl.getUniformLocation(p, info.name);
-        }
+        var u = {}, cnt = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+        for (var i = 0; i < cnt; i++) { var info = gl.getActiveUniform(p, i); u[info.name] = gl.getUniformLocation(p, info.name); }
         return { p: p, u: u };
       }
 
-      var splatP = makeProg(splatFrag);
-      var advectP = makeProg(advectFrag);
-      var divP = makeProg(divFrag);
-      var pressP = makeProg(pressFrag);
-      var gradP = makeProg(gradFrag);
-      var dispP = makeProg(displayFrag);
-
+      var splatP = makeProg(splatFrag), advectP = makeProg(advectFrag), divP = makeProg(divFrag), pressP = makeProg(pressFrag), gradP = makeProg(gradFrag), dispP = makeProg(displayFrag);
       var buf = gl.createBuffer();
       gl.bindBuffer(gl.ARRAY_BUFFER, buf);
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
@@ -1500,7 +1288,6 @@ window.addEventListener("DOMContentLoaded", function () {
         gl.viewport(0, 0, target ? target.w : revealCanvas.width, target ? target.h : revealCanvas.height);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       }
-
       function createFBO(w, h, filt) {
         var tex = gl.createTexture();
         gl.bindTexture(gl.TEXTURE_2D, tex);
@@ -1519,8 +1306,8 @@ window.addEventListener("DOMContentLoaded", function () {
         return { read: a, write: b, swap: function () { var t = this.read; this.read = this.write; this.write = t; } };
       }
 
-      var SIM = isTouch ? 96 : 160;
-      var DYE = isTouch ? 192 : 320;
+      var SIM = isTouch ? 64 : 112;
+      var DYE = isTouch ? 128 : 224;
       var velocity = createDouble(SIM, SIM, filterMode);
       var pressure = createDouble(SIM, SIM, gl.NEAREST);
       var dye = createDouble(DYE, DYE, filterMode);
@@ -1536,7 +1323,7 @@ window.addEventListener("DOMContentLoaded", function () {
       var aspect = 1;
       function resizeFluid() {
         var r = heroEl.getBoundingClientRect();
-        var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        var dpr = Math.min(window.devicePixelRatio || 1, 1.35);
         revealCanvas.width = Math.max(1, Math.floor(r.width * dpr));
         revealCanvas.height = Math.max(1, Math.floor(r.height * dpr));
         aspect = revealCanvas.width / revealCanvas.height;
@@ -1544,17 +1331,17 @@ window.addEventListener("DOMContentLoaded", function () {
       resizeFluid();
       window.addEventListener("resize", resizeFluid);
 
-      var prevM = null;
-      var splatQueue = [];
+      var prevM = null, splatQueue = [], activeUntil = 0;
       function pushPointer(clientX, clientY) {
         var r = heroEl.getBoundingClientRect();
         var x = (clientX - r.left) / r.width;
         var y = 1.0 - (clientY - r.top) / r.height;
+        activeUntil = performance.now() + 4500;
         if (!prevM) { prevM = { x: x, y: y }; return; }
         var dx = x - prevM.x, dy = y - prevM.y;
-        if (Math.abs(dx) + Math.abs(dy) > 0.0005) {
+        if (Math.abs(dx) + Math.abs(dy) > 0.0006) {
           splatQueue.push({ x: x, y: y, dx: dx, dy: dy });
-          if (splatQueue.length > 8) splatQueue.shift();
+          if (splatQueue.length > 6) splatQueue.shift();
         }
         prevM = { x: x, y: y };
       }
@@ -1566,98 +1353,70 @@ window.addEventListener("DOMContentLoaded", function () {
       heroEl.addEventListener("touchend", function () { prevM = null; }, { passive: true });
 
       function splat(x, y, dx, dy) {
-        // Splat velocity
         bindPos(splatP);
-        gl.activeTexture(gl.TEXTURE0);
-        gl.bindTexture(gl.TEXTURE_2D, velocity.read.tex);
-        gl.uniform1i(splatP.u.uTarget, 0);
-        gl.uniform1f(splatP.u.uAspect, aspect);
-        gl.uniform2f(splatP.u.uPoint, x, y);
-        gl.uniform3f(splatP.u.uColor, dx * 4200, dy * 4200, 0);
-        gl.uniform1f(splatP.u.uRadius, isTouch ? 0.0032 : 0.0018);
-        blit(velocity.write);
-        velocity.swap();
+        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, velocity.read.tex);
+        gl.uniform1i(splatP.u.uTarget, 0); gl.uniform1f(splatP.u.uAspect, aspect);
+        gl.uniform2f(splatP.u.uPoint, x, y); gl.uniform3f(splatP.u.uColor, dx * 4200, dy * 4200, 0);
+        gl.uniform1f(splatP.u.uRadius, isTouch ? 0.0036 : 0.002);
+        blit(velocity.write); velocity.swap();
 
-        // Splat dye
         gl.bindTexture(gl.TEXTURE_2D, dye.read.tex);
         gl.uniform3f(splatP.u.uColor, 0.95, 0.95, 0.95);
-        gl.uniform1f(splatP.u.uRadius, isTouch ? 0.0042 : 0.0024);
-        blit(dye.write);
-        dye.swap();
+        gl.uniform1f(splatP.u.uRadius, isTouch ? 0.0046 : 0.0026);
+        blit(dye.write); dye.swap();
       }
 
-      var fTime = 0, lastFTs = performance.now();
+      var fTime = 0, lastFTs = performance.now(), wasCleared = true;
       function stepFluid(ts) {
         var dt = Math.min(0.033, (ts - lastFTs) / 1000);
         lastFTs = ts;
 
-        if (heroVisible) {
+        if (heroVisible && ts < activeUntil) {
+          wasCleared = false;
           fTime += dt;
-          while (splatQueue.length) {
-            var sp = splatQueue.shift();
-            splat(sp.x, sp.y, sp.dx, sp.dy);
-          }
+          while (splatQueue.length) { var sp = splatQueue.shift(); splat(sp.x, sp.y, sp.dx, sp.dy); }
 
-          // Divergence
           bindPos(divP);
-          gl.activeTexture(gl.TEXTURE0);
-          gl.bindTexture(gl.TEXTURE_2D, velocity.read.tex);
-          gl.uniform1i(divP.u.uVelocity, 0);
-          gl.uniform2f(divP.u.uTexelSize, 1 / SIM, 1 / SIM);
+          gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, velocity.read.tex);
+          gl.uniform1i(divP.u.uVelocity, 0); gl.uniform2f(divP.u.uTexelSize, 1 / SIM, 1 / SIM);
           blit(divergence);
 
-          // Jacobi Pressure Solve (14 iterations)
           bindPos(pressP);
           gl.uniform2f(pressP.u.uTexelSize, 1 / SIM, 1 / SIM);
-          gl.activeTexture(gl.TEXTURE1);
-          gl.bindTexture(gl.TEXTURE_2D, divergence.tex);
-          gl.uniform1i(pressP.u.uDivergence, 1);
-          for (var it = 0; it < 14; it++) {
-            gl.activeTexture(gl.TEXTURE0);
-            gl.bindTexture(gl.TEXTURE_2D, pressure.read.tex);
-            gl.uniform1i(pressP.u.uPressure, 0);
-            blit(pressure.write);
-            pressure.swap();
+          gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, divergence.tex); gl.uniform1i(pressP.u.uDivergence, 1);
+          for (var it = 0; it < 10; it++) {
+            gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, pressure.read.tex); gl.uniform1i(pressP.u.uPressure, 0);
+            blit(pressure.write); pressure.swap();
           }
 
-          // Gradient Subtract
           bindPos(gradP);
           gl.uniform2f(gradP.u.uTexelSize, 1 / SIM, 1 / SIM);
           gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, pressure.read.tex); gl.uniform1i(gradP.u.uPressure, 0);
           gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, velocity.read.tex); gl.uniform1i(gradP.u.uVelocity, 1);
-          blit(velocity.write);
-          velocity.swap();
+          blit(velocity.write); velocity.swap();
 
-          // Advect Velocity (dissipation 0.962 like noth.in)
           bindPos(advectP);
-          gl.uniform2f(advectP.u.uTexelSize, 1 / SIM, 1 / SIM);
-          gl.uniform1f(advectP.u.uDt, dt);
-          gl.uniform1f(advectP.u.uDissipation, 0.962);
+          gl.uniform2f(advectP.u.uTexelSize, 1 / SIM, 1 / SIM); gl.uniform1f(advectP.u.uDt, dt); gl.uniform1f(advectP.u.uDissipation, 0.962);
           gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, velocity.read.tex); gl.uniform1i(advectP.u.uVelocity, 0);
           gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, velocity.read.tex); gl.uniform1i(advectP.u.uSource, 1);
-          blit(velocity.write);
-          velocity.swap();
+          blit(velocity.write); velocity.swap();
 
-          // Advect Dye (dissipation 0.985 like noth.in)
-          gl.uniform2f(advectP.u.uTexelSize, 1 / DYE, 1 / DYE);
-          gl.uniform1f(advectP.u.uDissipation, 0.985);
+          gl.uniform2f(advectP.u.uTexelSize, 1 / DYE, 1 / DYE); gl.uniform1f(advectP.u.uDissipation, 0.985);
           gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, velocity.read.tex); gl.uniform1i(advectP.u.uVelocity, 0);
           gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, dye.read.tex); gl.uniform1i(advectP.u.uSource, 1);
-          blit(dye.write);
-          dye.swap();
+          blit(dye.write); dye.swap();
 
-          // Display Masked Reveal onto Screen
           gl.bindFramebuffer(gl.FRAMEBUFFER, null);
           gl.viewport(0, 0, revealCanvas.width, revealCanvas.height);
-          gl.clearColor(0, 0, 0, 0);
-          gl.clear(gl.COLOR_BUFFER_BIT);
+          gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
           bindPos(dispP);
-          gl.activeTexture(gl.TEXTURE0);
-          gl.bindTexture(gl.TEXTURE_2D, dye.read.tex);
-          gl.uniform1i(dispP.u.uDye, 0);
-          gl.uniform1f(dispP.u.uTime, fTime);
-          gl.uniform1f(dispP.u.uAspect, aspect);
+          gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, dye.read.tex);
+          gl.uniform1i(dispP.u.uDye, 0); gl.uniform1f(dispP.u.uTime, fTime); gl.uniform1f(dispP.u.uAspect, aspect);
           gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        } else if (!wasCleared && ts >= activeUntil) {
+          wasCleared = true;
+          gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+          gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
         }
         requestAnimationFrame(stepFluid);
       }
@@ -1722,10 +1481,10 @@ window.addEventListener("DOMContentLoaded", function () {
     if (!isTouch) {
       heroChars.forEach(function (ch) {
         ch.addEventListener("mouseenter", function () {
-          window.gsap.to(ch, { y: -14, rotation: (Math.random() - 0.5) * 12, duration: 0.25, ease: "power2.out" });
+          window.gsap.to(ch, { y: -14, rotation: (Math.random() - 0.5) * 10, duration: 0.24, ease: "power2.out" });
         });
         ch.addEventListener("mouseleave", function () {
-          window.gsap.to(ch, { y: 0, rotation: 0, duration: 0.65, ease: "elastic.out(1, 0.35)" });
+          window.gsap.to(ch, { y: 0, rotation: 0, duration: 0.6, ease: "elastic.out(1, 0.35)" });
         });
       });
     }
@@ -1735,14 +1494,14 @@ window.addEventListener("DOMContentLoaded", function () {
   function playHeroEntrance() {
     if (!heroChars.length || !hasGsap) return;
     var shuffled = heroChars.slice().sort(function () { return Math.random() - 0.5; });
-    window.gsap.to(shuffled, { yPercent: 0, duration: 1.55, ease: "power4.inOut", stagger: 0.065 });
+    window.gsap.to(shuffled, { yPercent: 0, duration: 1.5, ease: "power4.inOut", stagger: 0.06 });
   }
 
   if (loader) {
     if (hasGsap) {
       var obj = { val: 0 };
       window.gsap.to(obj, {
-        val: 100, duration: 2.1, ease: "power2.inOut",
+        val: 100, duration: 2.0, ease: "power2.inOut",
         onUpdate: function () {
           var v = Math.round(obj.val);
           loaderNbr.textContent = String(v).padStart(3, "0");
@@ -1750,8 +1509,8 @@ window.addEventListener("DOMContentLoaded", function () {
         },
         onComplete: function () {
           window.gsap.to(loader, {
-            yPercent: -100, duration: 1.15, ease: "power4.inOut", delay: 0.25,
-            onStart: function () { setTimeout(playHeroEntrance, 320); },
+            yPercent: -100, duration: 1.1, ease: "power4.inOut", delay: 0.22,
+            onStart: function () { setTimeout(playHeroEntrance, 300); },
             onComplete: function () { loader.style.display = "none"; }
           });
         }
@@ -1761,116 +1520,12 @@ window.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  /* ---------- 4. MONOCHROME EDITORIAL SHOWREEL (Pauses Off-Screen) ---------- */
-  var reelCanvas = document.getElementById("showreel-canvas");
-  var reelLabel = document.getElementById("reel-scene-label");
-  var reelTc = document.getElementById("reel-tc");
-  var reelToggle = document.getElementById("reel-toggle");
-  var reelPlaying = true, reelVisible = false;
-  if (reelToggle) {
-    reelToggle.addEventListener("click", function () {
-      reelPlaying = !reelPlaying;
-      reelToggle.textContent = reelPlaying ? "Pause" : "Play";
-    });
-  }
-  if ("IntersectionObserver" in window && reelCanvas) {
-    new IntersectionObserver(function (entries) {
-      reelVisible = entries[0].isIntersecting;
-    }, { rootMargin: "100px" }).observe(reelCanvas);
-  } else {
-    reelVisible = true;
-  }
-
-  if (reelCanvas) {
-    var rctx = reelCanvas.getContext("2d");
-    var srw = 0, srh = 0, srdpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    function resizeReel() {
-      var r = reelCanvas.parentElement.getBoundingClientRect();
-      srw = Math.max(1, r.width); srh = Math.max(1, r.height);
-      reelCanvas.width = srw * srdpr; reelCanvas.height = srh * srdpr;
-      rctx.setTransform(srdpr, 0, 0, srdpr, 0, 0);
-    }
-    resizeReel();
-    window.addEventListener("resize", resizeReel);
-
-    var reelTime = 0, lastRTs = performance.now();
-    var scenes = [
-      { name: "Amanah", title: "AMANAH.", sub: "CONVENTIONAL & ISLAMIC FINANCE · 24 TRACKS · 10 TOOLS" },
-      { name: "FFC DCF Model", title: "PKR 486.27", sub: "FAUJI FERTILIZER DCF · 16.34% WACC · MARKET SOTP BRIDGE" },
-      { name: "NIMUN'27 Hub", title: "NIMUN'27.", sub: "3 ISOLATED PORTALS · 276 VERIFIED INSTITUTIONS · PWA" },
-      { name: "JobTruth", title: "JOBTRUTH.", sub: "EXPLAINABLE SCAM SCORING · DNS/RDAP · CHROME EXTENSION" }
-    ];
-
-    function drawReel(ts) {
-      var dt = Math.min(0.05, (ts - lastRTs) / 1000);
-      lastRTs = ts;
-      if (reelVisible) {
-        if (reelPlaying) reelTime += dt;
-        var dur = 3.8, total = dur * scenes.length;
-        var modT = reelTime % total;
-        var idx = Math.floor(modT / dur);
-        var lt = (modT % dur) / dur;
-        var sc = scenes[idx];
-
-        if (reelLabel) reelLabel.textContent = sc.name;
-        if (reelTc) {
-          var s = Math.floor(reelTime) % 60, m = Math.floor(reelTime / 60) % 60, f = Math.floor((reelTime % 1) * 24);
-          reelTc.textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0") + ":" + String(f).padStart(2, "0");
-        }
-
-        // Pure monochrome dark silk lighting
-        rctx.fillStyle = "#080808";
-        rctx.fillRect(0, 0, srw, srh);
-
-        var glow = rctx.createRadialGradient(
-          srw * (0.5 + 0.16 * Math.sin(reelTime * 0.7)),
-          srh * (0.5 + 0.12 * Math.cos(reelTime * 0.6)),
-          10, srw * 0.5, srh * 0.5, Math.max(srw, srh) * 0.65
-        );
-        glow.addColorStop(0, "rgba(255,255,255,0.16)");
-        glow.addColorStop(1, "rgba(0,0,0,0)");
-        rctx.fillStyle = glow;
-        rctx.fillRect(0, 0, srw, srh);
-
-        // Minimalist monochrome motion rings
-        var cx = srw / 2, cy = srh / 2;
-        for (var r = 1; r <= 3; r++) {
-          rctx.strokeStyle = "rgba(255,255,255," + (0.14 - r * 0.03).toFixed(3) + ")";
-          rctx.lineWidth = 1;
-          rctx.beginPath();
-          rctx.arc(cx, cy, Math.min(srw, srh) * (0.16 * r) + Math.sin(reelTime * 1.4 + r) * 8, 0, Math.PI * 2);
-          rctx.stroke();
-        }
-
-        // Smooth fade-in/out editorial title
-        var alpha = lt < 0.12 ? lt / 0.12 : (lt > 0.88 ? (1 - lt) / 0.12 : 1);
-        var slideY = (1 - Math.min(1, lt * 6)) * 18;
-        rctx.globalAlpha = Math.max(0, Math.min(1, alpha));
-        rctx.fillStyle = "#ffffff";
-        rctx.font = '800 ' + Math.round(Math.min(srw * 0.095, 92)) + 'px "Plus Jakarta Sans", sans-serif';
-        rctx.textAlign = "center";
-        rctx.fillText(sc.title, cx, cy + 14 + slideY);
-        rctx.fillStyle = "rgba(255,255,255,0.62)";
-        rctx.font = '500 ' + Math.round(Math.min(srw * 0.022, 13)) + 'px "IBM Plex Mono", monospace';
-        rctx.fillText(sc.sub, cx, cy + 48 + slideY);
-        rctx.globalAlpha = 1;
-
-        rctx.fillStyle = "rgba(255,255,255,0.14)"; rctx.fillRect(0, srh - 2, srw, 2);
-        rctx.fillStyle = "#ffffff"; rctx.fillRect(0, srh - 2, srw * (modT / total), 2);
-      }
-      requestAnimationFrame(drawReel);
-    }
-    requestAnimationFrame(drawReel);
-  }
-
-  /* ---------- 5. UNIFIED MONOCHROME VIDEO-LIKE ARTWORK FOR ALL 5 CARDS ----------
-     Single lightweight rAF loop, pauses off-screen, reacts smoothly to hover/cursor!
-  --------------------------------------------------------------------------- */
+  /* ---------- 4. LIGHTWEIGHT UNIFIED CARD ARTWORK (Only Visible Cards Render) ---------- */
   var cardArts = Array.prototype.slice.call(document.querySelectorAll(".reel-card-canvas")).map(function (cv) {
     var card = cv.closest(".reel-card");
     var st = { cv: cv, ctx: cv.getContext("2d"), art: cv.getAttribute("data-art"), w: 0, h: 0, t: Math.random() * 10, mx: 0.5, my: 0.5, speed: 1, visible: false };
     if (card && !isTouch) {
-      card.addEventListener("mouseenter", function () { st.speed = 2.1; });
+      card.addEventListener("mouseenter", function () { st.speed = 2.0; });
       card.addEventListener("mouseleave", function () { st.speed = 1.0; st.mx = 0.5; st.my = 0.5; });
       card.addEventListener("mousemove", function (e) {
         var r = card.getBoundingClientRect();
@@ -1882,7 +1537,7 @@ window.addEventListener("DOMContentLoaded", function () {
   });
 
   function resizeCardArts() {
-    var d = Math.min(window.devicePixelRatio || 1, 1.4);
+    var d = Math.min(window.devicePixelRatio || 1, 1.25);
     cardArts.forEach(function (s) {
       var r = s.cv.parentElement.getBoundingClientRect();
       s.w = Math.max(1, r.width); s.h = Math.max(1, r.height);
@@ -1899,7 +1554,7 @@ window.addEventListener("DOMContentLoaded", function () {
         var found = cardArts.find(function (s) { return s.cv === e.target; });
         if (found) found.visible = e.isIntersecting;
       });
-    }, { rootMargin: "120px" });
+    }, { rootMargin: "80px" });
     cardArts.forEach(function (s) { artIo.observe(s.cv); });
   } else {
     cardArts.forEach(function (s) { s.visible = true; });
@@ -1913,62 +1568,58 @@ window.addEventListener("DOMContentLoaded", function () {
       if (!s.visible || s.w < 10) return;
       s.t += dt * s.speed;
       var c = s.ctx, w = s.w, h = s.h, t = s.t;
-      var ox = (s.mx - 0.5) * 32, oy = (s.my - 0.5) * 22;
+      var ox = (s.mx - 0.5) * 28, oy = (s.my - 0.5) * 18;
 
       if (s.art === "amanah") {
-        // Liquid-silver flowing horizon waves + floating glass ledger planes on obsidian
         c.fillStyle = "#070708"; c.fillRect(0, 0, w, h);
-        var gl = c.createRadialGradient(w * (0.55 + (s.mx - 0.5) * 0.25), h * (0.4 + (s.my - 0.5) * 0.2), 10, w * 0.5, h * 0.5, Math.max(w, h) * 0.65);
+        var gl = c.createRadialGradient(w * (0.55 + (s.mx - 0.5) * 0.2), h * (0.4 + (s.my - 0.5) * 0.2), 10, w * 0.5, h * 0.5, Math.max(w, h) * 0.65);
         gl.addColorStop(0, "rgba(255,255,255,0.16)"); gl.addColorStop(1, "rgba(0,0,0,0)");
         c.fillStyle = gl; c.fillRect(0, 0, w, h);
-        for (var l = 0; l < 6; l++) {
+        for (var l = 0; l < 5; l++) {
           c.beginPath();
-          for (var x = 0; x <= w; x += 20) {
-            var y = h * (0.26 + l * 0.085) + Math.sin(x * 0.006 + t * 1.15 + l * 0.6) * 34 + oy * (l * 0.12);
+          for (var x = 0; x <= w; x += 24) {
+            var y = h * (0.28 + l * 0.095) + Math.sin(x * 0.006 + t * 1.1 + l * 0.6) * 30 + oy * (l * 0.12);
             if (x === 0) c.moveTo(x, y); else c.lineTo(x, y);
           }
-          c.strokeStyle = "rgba(255,255,255," + (0.08 + l * 0.03) + ")";
+          c.strokeStyle = "rgba(255,255,255," + (0.09 + l * 0.03) + ")";
           c.lineWidth = 1.2; c.stroke();
         }
       } else if (s.art === "dcf") {
-        // Architectural Swiss valuation monoliths + rising smooth curve on alabaster
         c.fillStyle = "#f4f3ef"; c.fillRect(0, 0, w, h);
         c.strokeStyle = "rgba(0,0,0,0.06)"; c.lineWidth = 1;
-        for (var gy = 28; gy < h; gy += 28) { c.beginPath(); c.moveTo(0, gy); c.lineTo(w, gy); c.stroke(); }
+        for (var gy = 30; gy < h; gy += 30) { c.beginPath(); c.moveTo(0, gy); c.lineTo(w, gy); c.stroke(); }
         [0.42, 0.54, 0.64, 0.76, 0.88, 0.52].forEach(function (v, i) {
           var pulse = 0.86 + 0.14 * Math.sin(t * 1.4 - i * 0.55);
-          var bh = v * h * 0.44 * pulse, bw = w * 0.095, bx = w * 0.14 + i * (bw + w * 0.035) + ox * 0.25;
+          var bh = v * h * 0.44 * pulse, bw = w * 0.095, bx = w * 0.14 + i * (bw + w * 0.035) + ox * 0.22;
           c.fillStyle = i === 5 ? "#0a0a0a" : "rgba(10,10,10,0.12)";
           c.fillRect(bx, h * 0.66 - bh, bw, bh);
         });
         c.beginPath();
-        for (var x2 = w * 0.1; x2 <= w * 0.9; x2 += 14) {
+        for (var x2 = w * 0.1; x2 <= w * 0.9; x2 += 16) {
           var n = (x2 - w * 0.1) / (w * 0.8);
-          var y2 = h * 0.56 - Math.pow(n, 1.35) * h * 0.28 + Math.sin(t * 1.6 + n * 4) * 5 + oy * 0.3;
+          var y2 = h * 0.56 - Math.pow(n, 1.35) * h * 0.28 + Math.sin(t * 1.6 + n * 4) * 5 + oy * 0.25;
           if (x2 === w * 0.1) c.moveTo(x2, y2); else c.lineTo(x2, y2);
         }
         c.strokeStyle = "#0a0a0a"; c.lineWidth = 1.8; c.stroke();
       } else if (s.art === "nimun27") {
-        // Minimalist monochrome deep-space starfield + 3 concentric orbital rings
         c.fillStyle = "#070708"; c.fillRect(0, 0, w, h);
-        for (var k = 0; k < 65; k++) {
+        for (var k = 0; k < 48; k++) {
           var sx = ((k * 137 + t * (14 + (k % 4) * 10)) % (w + 20)) - 10, sy = (k * 71) % h;
           c.fillStyle = "rgba(255,255,255," + (0.2 + (k % 4) * 0.16) + ")";
-          c.beginPath(); c.arc(sx, sy, (k % 3) * 0.6 + 0.6, 0, Math.PI * 2); c.fill();
+          c.beginPath(); c.arc(sx, sy, (k % 3) * 0.55 + 0.6, 0, Math.PI * 2); c.fill();
         }
-        var rcx = w * 0.64 + ox * 0.5, rcy = h * 0.44 + oy * 0.5;
+        var rcx = w * 0.64 + ox * 0.45, rcy = h * 0.44 + oy * 0.45;
         for (var rr = 1; rr <= 3; rr++) {
           var rad = rr * Math.min(w, h) * 0.135;
-          c.strokeStyle = "rgba(255,255,255," + (0.36 - rr * 0.08) + ")"; c.lineWidth = 1.2;
+          c.strokeStyle = "rgba(255,255,255," + (0.35 - rr * 0.08) + ")"; c.lineWidth = 1.2;
           c.beginPath(); c.arc(rcx, rcy, rad, 0, Math.PI * 2); c.stroke();
           var ang = t * (0.8 / rr) + rr * 2;
           c.fillStyle = "#ffffff";
-          c.beginPath(); c.arc(rcx + Math.cos(ang) * rad, rcy + Math.sin(ang) * rad, 3.2, 0, Math.PI * 2); c.fill();
+          c.beginPath(); c.arc(rcx + Math.cos(ang) * rad, rcy + Math.sin(ang) * rad, 3, 0, Math.PI * 2); c.fill();
         }
       } else if (s.art === "jobtruth") {
-        // Precision monochrome radar sweep & concentric verification rings on alabaster
         c.fillStyle = "#f4f3ef"; c.fillRect(0, 0, w, h);
-        var jcx = w * 0.62 + ox * 0.4, jcy = h * 0.44 + oy * 0.4;
+        var jcx = w * 0.62 + ox * 0.35, jcy = h * 0.44 + oy * 0.35;
         for (var jr = 1; jr <= 4; jr++) {
           c.strokeStyle = "rgba(10,10,10," + (0.16 - jr * 0.025) + ")"; c.lineWidth = 1;
           c.beginPath(); c.arc(jcx, jcy, jr * Math.min(w, h) * 0.11, 0, Math.PI * 2); c.stroke();
@@ -1978,15 +1629,11 @@ window.addEventListener("DOMContentLoaded", function () {
         c.beginPath(); c.moveTo(jcx, jcy);
         c.lineTo(jcx + Math.cos(sweep) * Math.min(w, h) * 0.44, jcy + Math.sin(sweep) * Math.min(w, h) * 0.44);
         c.stroke();
-        var sy2 = (t * 54) % h;
-        c.strokeStyle = "rgba(10,10,10,0.14)"; c.lineWidth = 1;
-        c.beginPath(); c.moveTo(0, sy2); c.lineTo(w, sy2); c.stroke();
       } else if (s.art === "tax") {
-        // Sculptural 6-tier monochrome progressive monoliths breathing in a wave
         c.fillStyle = "#070708"; c.fillRect(0, 0, w, h);
         [0.12, 0.22, 0.36, 0.54, 0.72, 0.90].forEach(function (sv, si) {
           var wave = 0.8 + 0.2 * Math.sin(t * 1.7 - si * 0.55);
-          var sh = sv * h * 0.45 * wave, sbw = w * 0.095, sx = w * 0.14 + si * (sbw + w * 0.032) + ox * 0.25;
+          var sh = sv * h * 0.45 * wave, sbw = w * 0.095, sx = w * 0.14 + si * (sbw + w * 0.032) + ox * 0.22;
           c.fillStyle = si === 5 ? "#ffffff" : "rgba(255,255,255," + (0.14 + si * 0.08) + ")";
           c.fillRect(sx, h * 0.65 - sh, sbw, sh);
         });
@@ -1996,63 +1643,48 @@ window.addEventListener("DOMContentLoaded", function () {
   }
   requestAnimationFrame(renderCardArts);
 
-  /* ---------- 7. INTERACTIVE REPULSION FIELD (.formes-w) ---------- */
+  /* ---------- 5. REPULSION CHIPS (.formes-w) ---------- */
   var formesBox = document.getElementById("formes-w");
   if (formesBox && hasGsap && !isTouch) {
     var chips = Array.prototype.slice.call(formesBox.querySelectorAll(".forme-chip"));
     formesBox.addEventListener("mousemove", function (e) {
-      var mx = e.clientX, my = e.clientY, radius = 240;
+      var mx = e.clientX, my = e.clientY, radius = 220;
       chips.forEach(function (ch) {
         var r = ch.getBoundingClientRect();
         var dx = (r.left + r.width / 2) - mx, dy = (r.top + r.height / 2) - my;
         var dist = Math.hypot(dx, dy) || 1;
         if (dist < radius) {
           var f = (radius - dist) / radius;
-          window.gsap.to(ch, { x: (dx / dist) * f * 42, y: (dy / dist) * f * 42, rotation: (dx > 0 ? 1 : -1) * f * 12, scale: 1 + f * 0.06, duration: 0.32, ease: "power2.out" });
+          window.gsap.to(ch, { x: (dx / dist) * f * 38, y: (dy / dist) * f * 38, rotation: (dx > 0 ? 1 : -1) * f * 10, duration: 0.3, ease: "power2.out" });
         } else {
-          window.gsap.to(ch, { x: 0, y: 0, rotation: 0, scale: 1, duration: 0.55, ease: "elastic.out(1, 0.5)" });
+          window.gsap.to(ch, { x: 0, y: 0, rotation: 0, duration: 0.5, ease: "elastic.out(1, 0.5)" });
         }
       });
     }, { passive: true });
     formesBox.addEventListener("mouseleave", function () {
-      window.gsap.to(chips, { x: 0, y: 0, rotation: 0, scale: 1, duration: 0.65, ease: "elastic.out(1, 0.45)" });
+      window.gsap.to(chips, { x: 0, y: 0, rotation: 0, duration: 0.6, ease: "elastic.out(1, 0.45)" });
     });
   }
 
-  /* ---------- 8. GSAP SCROLLTRIGGER (Smooth, Non-Glitchy) ---------- */
+  /* ---------- 6. GSAP SCROLLTRIGGER (Zero Pinning, Zero Glitches) ---------- */
   if (hasGsap) {
     var gsap = window.gsap;
     var ST = window.ScrollTrigger;
     gsap.registerPlugin(ST);
 
-    if (!isTouch) {
-      gsap.to("#hero-inner", {
-        scale: 0.94, opacity: 0.3, y: 36, ease: "none",
-        scrollTrigger: { trigger: "#top", start: "top top", end: "bottom top", scrub: true }
-      });
-
-      gsap.fromTo("#showreel-player",
-        { scale: 0.8, borderRadius: "20px" },
-        {
-          scale: 1, borderRadius: "0px", ease: "none",
-          scrollTrigger: { trigger: "#cinema-pin", start: "top top", end: "+=60%", pin: true, scrub: 0.5 }
-        }
-      );
-    }
-
     var letters = gsap.utils.toArray("#works-stage .works-letter");
     if (letters.length === 5) {
       var scattered = [
-        { x: -24, y: -110, rotation: -12, scale: 0.72, opacity: 0.3 },
-        { x: 18,  y: -55,  rotation: 10,  scale: 1.12, opacity: 0.5 },
-        { x: -12, y: -125, rotation: -8,  scale: 0.78, opacity: 0.35 },
-        { x: 18,  y: -65,  rotation: 12,  scale: 1.1,  opacity: 0.5 },
-        { x: -20, y: -115, rotation: -10, scale: 0.74, opacity: 0.3 }
+        { x: -20, y: -90, rotation: -10, scale: 0.78, opacity: 0.3 },
+        { x: 14,  y: -45, rotation: 8,   scale: 1.08, opacity: 0.5 },
+        { x: -10, y: -100, rotation: -7, scale: 0.82, opacity: 0.35 },
+        { x: 14,  y: -55, rotation: 10,  scale: 1.06, opacity: 0.5 },
+        { x: -16, y: -90, rotation: -8,  scale: 0.78, opacity: 0.3 }
       ];
       letters.forEach(function (el, i) {
         gsap.fromTo(el, scattered[i], {
           x: 0, y: 0, rotation: 0, scale: 1, opacity: 1, ease: "power2.out",
-          scrollTrigger: { trigger: "#works-stage", start: "top 92%", end: "bottom 46%", scrub: 0.45 }
+          scrollTrigger: { trigger: "#works-stage", start: "top 92%", end: "bottom 48%", scrub: 0.4 }
         });
       });
     }
@@ -2061,81 +1693,76 @@ window.addEventListener("DOMContentLoaded", function () {
       var inners = splitIntoMasks(el);
       if (!inners.length) return;
       gsap.fromTo(inners, { yPercent: 112 }, {
-        yPercent: 0, duration: 0.8, ease: "power3.out", stagger: 0.022,
-        scrollTrigger: { trigger: el, start: "top 88%", once: true }
-      });
-    });
-
-    document.querySelectorAll("[data-fade-up]").forEach(function (el) {
-      gsap.fromTo(el, { y: 24, opacity: 0 }, {
-        y: 0, opacity: 1, duration: 0.75, ease: "power3.out",
+        yPercent: 0, duration: 0.75, ease: "power3.out", stagger: 0.02,
         scrollTrigger: { trigger: el, start: "top 90%", once: true }
       });
     });
 
+    document.querySelectorAll("[data-fade-up]").forEach(function (el) {
+      gsap.fromTo(el, { y: 20, opacity: 0 }, {
+        y: 0, opacity: 1, duration: 0.7, ease: "power3.out",
+        scrollTrigger: { trigger: el, start: "top 92%", once: true }
+      });
+    });
+
     document.querySelectorAll("[data-card-reveal]").forEach(function (card) {
-      gsap.fromTo(card, { y: 36, opacity: 0 }, {
-        y: 0, opacity: 1, duration: 0.8, ease: "power3.out",
-        scrollTrigger: { trigger: card, start: "top 88%", once: true }
+      gsap.fromTo(card, { y: 28, opacity: 0 }, {
+        y: 0, opacity: 1, duration: 0.75, ease: "power3.out",
+        scrollTrigger: { trigger: card, start: "top 90%", once: true }
       });
     });
 
     document.querySelectorAll("[data-sep]").forEach(function (sep) {
       gsap.fromTo(sep, { scaleX: 0 }, {
-        scaleX: 1, duration: 0.85, ease: "power3.inOut",
-        scrollTrigger: { trigger: sep, start: "top 94%", once: true }
+        scaleX: 1, duration: 0.8, ease: "power3.inOut",
+        scrollTrigger: { trigger: sep, start: "top 95%", once: true }
       });
     });
-
-    if (!isTouch) {
-      document.querySelectorAll("[data-parallax]").forEach(function (el) {
-        var amt = parseFloat(el.getAttribute("data-parallax")) || -20;
-        gsap.fromTo(el, { y: -amt }, {
-          y: amt, ease: "none",
-          scrollTrigger: { trigger: el.parentElement || el, start: "top bottom", end: "bottom top", scrub: true }
-        });
-      });
-    }
   }
 
-  /* ---------- 9. Desktop Lerp Cursor + Magnetic Pills ---------- */
+  /* ---------- 7. Desktop Lerp Cursor + Magnetic Pills ---------- */
   var pill = document.getElementById("cursor-pill");
   if (pill && !isTouch) {
-    var mx = -100, my = -100, cx = -100, cy = -100;
+    var mx = -100, my = -100, cx = -100, cy = -100, pillVisible = false;
     document.addEventListener("mousemove", function (e) { mx = e.clientX; my = e.clientY; }, { passive: true });
     (function lerpCursor() {
-      cx += (mx - cx) * 0.15;
-      cy += (my - cy) * 0.15;
-      pill.style.left = cx.toFixed(1) + "px";
-      pill.style.top = cy.toFixed(1) + "px";
+      if (pillVisible) {
+        cx += (mx - cx) * 0.16;
+        cy += (my - cy) * 0.16;
+        pill.style.left = cx.toFixed(1) + "px";
+        pill.style.top = cy.toFixed(1) + "px";
+      }
       requestAnimationFrame(lerpCursor);
     })();
 
     document.querySelectorAll("[data-cursor]").forEach(function (el) {
       el.addEventListener("mouseenter", function () {
+        pillVisible = true;
+        cx = mx; cy = my;
         pill.textContent = el.getAttribute("data-cursor");
         pill.classList.toggle("is-light", el.getAttribute("data-cursor-light") === "1");
-        if (hasGsap) window.gsap.to(pill, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(1.7)" });
+        if (hasGsap) window.gsap.to(pill, { scale: 1, opacity: 1, duration: 0.32, ease: "back.out(1.6)" });
       });
       el.addEventListener("mouseleave", function () {
-        if (hasGsap) window.gsap.to(pill, { scale: 0, opacity: 0, duration: 0.2, ease: "power2.in" });
+        if (hasGsap) window.gsap.to(pill, { scale: 0, opacity: 0, duration: 0.18, ease: "power2.in", onComplete: function () { pillVisible = false; } });
+        else pillVisible = false;
       });
     });
 
     document.querySelectorAll("[data-magnetic]").forEach(function (btn) {
       btn.addEventListener("mousemove", function (e) {
         var r = btn.getBoundingClientRect();
-        var dx = (e.clientX - (r.left + r.width / 2)) * 0.24;
-        var dy = (e.clientY - (r.top + r.height / 2)) * 0.24;
-        if (hasGsap) window.gsap.to(btn, { x: dx, y: dy, duration: 0.26, ease: "power2.out" });
+        var dx = (e.clientX - (r.left + r.width / 2)) * 0.22;
+        var dy = (e.clientY - (r.top + r.height / 2)) * 0.22;
+        if (hasGsap) window.gsap.to(btn, { x: dx, y: dy, duration: 0.24, ease: "power2.out" });
       });
       btn.addEventListener("mouseleave", function () {
-        if (hasGsap) window.gsap.to(btn, { x: 0, y: 0, duration: 0.5, ease: "elastic.out(1, 0.45)" });
+        if (hasGsap) window.gsap.to(btn, { x: 0, y: 0, duration: 0.45, ease: "elastic.out(1, 0.45)" });
       });
     });
   }
 
-  /* ---------- 10. Mobile Drawer & Case Study Sheet ---------- */
+  /* ---------- 8. Mobile Drawer & Case Study Sheet ---------- */
   var menuBtn = document.getElementById("menu-toggle");
   var drawer = document.getElementById("mob-drawer");
   function setDrawer(open) {
