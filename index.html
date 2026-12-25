@@ -1406,7 +1406,9 @@ window.addEventListener("DOMContentLoaded", function () {
     var bgCanvas = document.createElement("canvas");
     var bctx = bgCanvas.getContext("2d");
     var rw = 0, rh = 0, dpr = Math.min(window.devicePixelRatio || 1, 1.4);
-    var trails = [];
+    var strokes = [];
+    var lastPt = null;
+    var pointerInside = false;
 
     function resizeHero() {
       var r = heroEl.getBoundingClientRect();
@@ -1419,79 +1421,117 @@ window.addEventListener("DOMContentLoaded", function () {
     resizeHero();
     window.addEventListener("resize", resizeHero);
 
-    function addBlob(x, y, rad) {
-      trails.push({ x: x, y: y, r: rad || 125, life: 1.0 });
-      if (trails.length > 36) trails.shift();
+    function paintTo(x, y) {
+      if (!lastPt) {
+        lastPt = { x: x, y: y };
+        strokes.push({ x1: x, y1: y, x2: x, y2: y, w: isTouch ? 68 : 96, life: 1.0 });
+        return;
+      }
+      var dist = Math.hypot(x - lastPt.x, y - lastPt.y);
+      if (dist < 2) return;
+      // Brush thickness reacts like real paint: slower = fuller stroke, faster = sleeker
+      var baseW = isTouch ? 68 : 108;
+      var w = Math.max(baseW * 0.55, Math.min(baseW * 1.15, baseW - dist * 0.45));
+      strokes.push({
+        x1: lastPt.x, y1: lastPt.y,
+        x2: x, y2: y,
+        w: w,
+        life: 1.0,
+        // Small organic bristle dabs along the stroke edge
+        dabX: (Math.random() - 0.5) * w * 0.24,
+        dabY: (Math.random() - 0.5) * w * 0.24
+      });
+      if (strokes.length > 90) strokes.shift();
+      lastPt = { x: x, y: y };
     }
+
+    heroEl.addEventListener("mouseenter", function () { pointerInside = true; lastPt = null; });
+    heroEl.addEventListener("mouseleave", function () { pointerInside = false; lastPt = null; });
     heroEl.addEventListener("mousemove", function (e) {
+      pointerInside = true;
       var r = heroEl.getBoundingClientRect();
-      addBlob(e.clientX - r.left, e.clientY - r.top, 125);
+      paintTo(e.clientX - r.left, e.clientY - r.top);
+    }, { passive: true });
+    heroEl.addEventListener("touchstart", function (e) {
+      if (!e.touches.length) return;
+      lastPt = null;
+      var r = heroEl.getBoundingClientRect();
+      paintTo(e.touches[0].clientX - r.left, e.touches[0].clientY - r.top);
     }, { passive: true });
     heroEl.addEventListener("touchmove", function (e) {
       if (!e.touches.length) return;
       var r = heroEl.getBoundingClientRect();
-      addBlob(e.touches[0].clientX - r.left, e.touches[0].clientY - r.top, 85);
+      paintTo(e.touches[0].clientX - r.left, e.touches[0].clientY - r.top);
     }, { passive: true });
+    heroEl.addEventListener("touchend", function () { lastPt = null; }, { passive: true });
 
     var hTime = 0, lastHTs = performance.now();
     function renderHero(ts) {
       var dt = Math.min(0.05, (ts - lastHTs) / 1000);
       lastHTs = ts;
       if (heroVisible) {
-        hTime += dt;
-        if (trails.length < 3 && Math.floor(hTime * 6) !== Math.floor((hTime - dt) * 6)) {
-          addBlob(rw * 0.5 + Math.cos(hTime * 0.6) * rw * 0.22, rh * 0.48 + Math.sin(hTime * 0.95) * rh * 0.14, isTouch ? 80 : 105);
-        }
+        if (strokes.length === 0) {
+          ctx.clearRect(0, 0, rw, rh);
+        } else {
+          hTime += dt;
 
-        // Pure monochrome liquid-silver silk waves on jet black (noth.in editorial palette)
-        bctx.fillStyle = "#060606";
-        bctx.fillRect(0, 0, rw, rh);
-        var grad = bctx.createRadialGradient(
-          rw * (0.5 + 0.18 * Math.cos(hTime * 0.5)),
-          rh * (0.5 + 0.14 * Math.sin(hTime * 0.7)),
-          10,
-          rw * 0.5,
-          rh * 0.5,
-          Math.max(rw, rh) * 0.65
-        );
-        grad.addColorStop(0, "rgba(255,255,255,0.22)");
-        grad.addColorStop(0.45, "rgba(180,180,180,0.08)");
-        grad.addColorStop(1, "rgba(0,0,0,0)");
-        bctx.fillStyle = grad;
-        bctx.fillRect(0, 0, rw, rh);
+          // Pure monochrome editorial dark world revealed ONLY under painted strokes
+          bctx.fillStyle = "#060606";
+          bctx.fillRect(0, 0, rw, rh);
+          var grad = bctx.createRadialGradient(
+            rw * (0.5 + 0.14 * Math.cos(hTime * 0.45)),
+            rh * (0.5 + 0.12 * Math.sin(hTime * 0.6)),
+            10, rw * 0.5, rh * 0.5, Math.max(rw, rh) * 0.65
+          );
+          grad.addColorStop(0, "rgba(255,255,255,0.22)");
+          grad.addColorStop(0.45, "rgba(180,180,180,0.08)");
+          grad.addColorStop(1, "rgba(0,0,0,0)");
+          bctx.fillStyle = grad;
+          bctx.fillRect(0, 0, rw, rh);
 
-        // Flowing monochrome silk contour ribbons
-        for (var l = 0; l < 7; l++) {
-          bctx.beginPath();
-          for (var wx = 0; wx <= rw; wx += 24) {
-            var wy = rh * (0.28 + l * 0.08) + Math.sin(wx * 0.005 + hTime * 1.1 + l * 0.7) * 55 + Math.cos(wx * 0.009 - hTime * 0.8) * 20;
-            if (wx === 0) bctx.moveTo(wx, wy); else bctx.lineTo(wx, wy);
+          for (var l = 0; l < 7; l++) {
+            bctx.beginPath();
+            for (var wx = 0; wx <= rw; wx += 24) {
+              var wy = rh * (0.28 + l * 0.08) + Math.sin(wx * 0.005 + hTime * 1.1 + l * 0.7) * 55 + Math.cos(wx * 0.009 - hTime * 0.8) * 20;
+              if (wx === 0) bctx.moveTo(wx, wy); else bctx.lineTo(wx, wy);
+            }
+            bctx.strokeStyle = "rgba(255,255,255," + (0.09 + l * 0.025).toFixed(3) + ")";
+            bctx.lineWidth = 1.25;
+            bctx.stroke();
           }
-          bctx.strokeStyle = "rgba(255,255,255," + (0.09 + l * 0.025).toFixed(3) + ")";
-          bctx.lineWidth = 1.25;
-          bctx.stroke();
-        }
 
-        mctx.clearRect(0, 0, rw, rh);
-        for (var i = trails.length - 1; i >= 0; i--) {
-          var b = trails[i];
-          b.life -= dt * 0.75;
-          if (b.life <= 0) { trails.splice(i, 1); continue; }
-          var rad = b.r * (0.45 + 0.55 * b.life);
-          var mg = mctx.createRadialGradient(b.x, b.y, rad * 0.15, b.x, b.y, rad);
-          mg.addColorStop(0, "rgba(0,0,0," + Math.min(1, b.life * 1.3) + ")");
-          mg.addColorStop(0.7, "rgba(0,0,0," + (b.life * 0.7) + ")");
-          mg.addColorStop(1, "rgba(0,0,0,0)");
-          mctx.fillStyle = mg;
-          mctx.beginPath(); mctx.arc(b.x, b.y, rad, 0, Math.PI * 2); mctx.fill();
-        }
+          // Crisp, opaque, continuous brush-paint mask (no watery blur!)
+          mctx.clearRect(0, 0, rw, rh);
+          mctx.lineCap = "round";
+          mctx.lineJoin = "round";
+          for (var i = strokes.length - 1; i >= 0; i--) {
+            var s = strokes[i];
+            s.life -= dt * 0.55;
+            if (s.life <= 0) { strokes.splice(i, 1); continue; }
+            // Stays solid & crisp like paint while fresh, then smoothly contracts
+            var scale = s.life > 0.35 ? 1 : (s.life / 0.35);
+            var alpha = s.life > 0.25 ? 1 : (s.life / 0.25);
+            mctx.strokeStyle = "rgba(0,0,0," + alpha.toFixed(3) + ")";
+            mctx.lineWidth = Math.max(1, s.w * scale);
+            mctx.beginPath();
+            mctx.moveTo(s.x1, s.y1);
+            mctx.lineTo(s.x2, s.y2);
+            mctx.stroke();
+            if (s.dabX) {
+              mctx.fillStyle = "rgba(0,0,0," + (alpha * 0.9).toFixed(3) + ")";
+              mctx.beginPath();
+              mctx.arc(s.x2 + s.dabX, s.y2 + s.dabY, Math.max(1, s.w * 0.26 * scale), 0, Math.PI * 2);
+              mctx.fill();
+            }
+          }
 
-        ctx.clearRect(0, 0, rw, rh);
-        ctx.globalCompositeOperation = "source-over";
-        ctx.drawImage(maskCanvas, 0, 0, rw, rh);
-        ctx.globalCompositeOperation = "source-in";
-        ctx.drawImage(bgCanvas, 0, 0, rw, rh);
-        ctx.globalCompositeOperation = "source-over";
+          ctx.clearRect(0, 0, rw, rh);
+          ctx.globalCompositeOperation = "source-over";
+          ctx.drawImage(maskCanvas, 0, 0, rw, rh);
+          ctx.globalCompositeOperation = "source-in";
+          ctx.drawImage(bgCanvas, 0, 0, rw, rh);
+          ctx.globalCompositeOperation = "source-over";
+        }
       }
       requestAnimationFrame(renderHero);
     }
